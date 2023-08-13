@@ -1,0 +1,54 @@
+<h2 mat-dialog-title class="text-center" [translate]="'inventory.storage'">Inventory tartalma</h2>
+<mat-dialog-content class="text-center">
+
+    <div class="example-header">
+        <mat-form-field>
+            <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Szűrés">
+        </mat-form-field>
+    </div>
+    <mat-table [dataSource]="dataSource" matSort>
+
+        <!-- ID Column -->
+        <ng-container matColumnDef="name">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.name}} </mat-cell>
+        </ng-container>
+
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="count">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Név </mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.count}} </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Név </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <button mat-icon-button (click)="copyMessage(row.name)" matTooltip="Másol"
+                    matTooltipPosition="above">
+                    <mat-icon color="accent">file_copy</mat-icon>
+
+                </button>
+            </mat-cell>
+
+        </ng-container>
+
+
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;">
+        </mat-row>
+    </mat-table>
+
+    <mat-paginator [pageSizeOptions]="[8,25,50]"></mat-paginator>
+
+
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions class="center">
+    <div class="dialog-buttons">
+        <button mat-raised-button class="button-upper-case" color="primary" [mat-dialog-close]="true">
+            <mat-label [translate]="'action.close'">Ok</mat-label>
+        </button>
+    </div>
+</mat-dialog-actions>

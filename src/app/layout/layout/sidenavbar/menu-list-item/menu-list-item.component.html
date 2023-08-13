@@ -1,0 +1,19 @@
+<a mat-list-item [ngStyle]="{'padding-left': (depth * 10) + 'px'}" (click)="onItemSelected(item)" [ngClass]="{'active': item.route ? getActiveLink(item.route): false,
+  'expanded': expanded}">
+  <mat-icon *ngIf="!item.fontAwesome && item.iconName" class="margin-right-5 text-left" style="width: 25px;">
+    {{item.iconName}}
+  </mat-icon>
+  <i *ngIf="item.fontAwesome && item.iconName" [class]="'margin-right-5 text-left fs20 fa '+item.iconName"
+    style="width: 25px;"></i>
+  <mat-label>{{item.displayName | translate}}</mat-label>
+  <span *ngIf="item.children && item.children.length">
+    <span></span>
+    <mat-icon [@indicatorRotate]="expanded ? 'expanded': 'collapsed'">
+      expand_more
+    </mat-icon>
+  </span>
+</a>
+<div *ngIf="expanded" class="expanded">
+  <app-menu-list-item *ngFor="let child of item.children" [item]="child" [depth]="depth+1">
+  </app-menu-list-item>
+</div>

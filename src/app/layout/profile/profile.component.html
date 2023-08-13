@@ -1,0 +1,124 @@
+<ct-base-page [allowNavigateBack]="true" (navigateBack)="navigateToParent()">
+  <ct-page-header-title>
+    <span [translate]="'profile-form.title'"></span>
+  </ct-page-header-title>
+  <ct-page-content>
+
+
+    <div class="row margin-top-15">
+      <div class="col-lg-5">
+        <form [formGroup]="editForm">
+          <mat-form-field appearance="outline" floatLabel="auto" class="width-100">
+            <mat-label class="secondary-color" [translate]="'label.username'">
+              Administrator</mat-label>
+            <input matInput name="username" formControlName="username">
+            <mat-icon matSuffix color="primary">how_to_reg</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" floatLabel="auto" class="width-100">
+            <mat-label [translate]="'label.email'">Email</mat-label>
+            <input matInput name="email" formControlName="email" placeholder="{{'label.email' | translate}}">
+            <mat-icon matSuffix color="primary">mail_outline</mat-icon>
+
+            <mat-error *ngIf="editForm.controls.email.hasError('required')" [translate]="'warning.inputfield.required'">
+              You must enter a value
+            </mat-error>
+            <mat-error
+              *ngIf="editForm.controls.email.hasError('pattern') && !editForm.controls.email.hasError('required')"
+              [translate]="'warning.inputfield.validator.email'">
+              Please enter a valid email address</mat-error>
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline" floatLabel="auto" *ngIf="getLocale()=='en'" class="width-100">
+            <mat-label [translate]="'label.first-name'">First name
+            </mat-label>
+            <input matInput name="firstName" formControlName="firstName" placeholder="First name">
+            <mat-icon matSuffix color="primary">person</mat-icon>
+            <mat-error
+              *ngIf="editForm.controls.firstName.hasError('required') && !editForm.controls.firstName.hasError('pattern')"
+              [translate]="'warning.inputfield.required'">You must enter a
+              value
+            </mat-error>
+            <mat-error
+              *ngIf="editForm.controls.firstName.hasError('pattern') && !editForm.controls.firstName.hasError('required')"
+              [translate]="'warning.inputfield.validator.invalid-character'">
+              This field contains an unsupported character</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" floatLabel="auto" class="width-100">
+            <mat-label [translate]="'label.last-name'">Last name
+            </mat-label>
+            <input matInput name="lastName" formControlName="lastName" placeholder="Last name">
+            <mat-icon matSuffix color="primary">person_outline</mat-icon>
+            <mat-error
+              *ngIf="editForm.controls.lastName.hasError('required') && !editForm.controls.lastName.hasError('pattern')"
+              [translate]="'warning.inputfield.required'">You must enter a
+              value
+            </mat-error>
+            <mat-error
+              *ngIf="editForm.controls.lastName.hasError('pattern') && !editForm.controls.lastName.hasError('required')"
+              [translate]="'warning.inputfield.validator.invalid-character'">
+              This field contains an unsupported character</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" floatLabel="auto" *ngIf="getLocale()=='hu'" class="width-100">
+            <mat-label [translate]="'label.first-name'">First name
+            </mat-label>
+            <input matInput name="firstName" formControlName="firstName" placeholder="First name">
+            <mat-icon matSuffix color="primary">person</mat-icon>
+            <mat-error
+              *ngIf="editForm.controls.firstName.hasError('required') && !editForm.controls.firstName.hasError('pattern')"
+              [translate]="'warning.inputfield.required'">You must enter a
+              value
+            </mat-error>
+            <mat-error
+              *ngIf="editForm.controls.firstName.hasError('pattern') && !editForm.controls.firstName.hasError('required')"
+              [translate]="'warning.inputfield.validator.invalid-character'">
+              This field contains an unsupported character</mat-error>
+          </mat-form-field>
+          <div class="margin-bottom-20 margin-left-5">
+            <button mat-raised-button (click)="onChangePassword()">
+              <mat-icon color="primary">vpn_key</mat-icon>
+              <mat-label [translate]="'action.change-password'">Change password</mat-label>
+            </button>
+          </div>
+
+        </form>
+      </div>
+      <div class="col-lg-1"></div>
+      <div class="col-lg-5">
+        <div class="mat-list-container" *ngIf="ownedProjectList && ownedProjectList.length > 0">
+          <mat-label [translate]="'project.available-projects'" class="mat-label-min"></mat-label>
+          <mat-list class="margin-top-10 margin-bottom-15">
+            <ng-container *ngFor="let o of ownedProjectList">
+              <mat-list-item class="permission-list" routerLink="/project-details/{{o.projectId}}">
+                <mat-icon *ngIf="o.owner" color="primary" matTooltip="{{'project.owner' | translate}}" matTooltipPosition="above">
+                  person
+                </mat-icon>
+                <mat-icon *ngIf="!o.owner" color="primary" matTooltip="{{'project.delegated' | translate}}" matTooltipPosition="above">
+                  share
+                </mat-icon>
+                <mat-label class="primary-color">{{o.project.name}}</mat-label>
+              </mat-list-item>
+            </ng-container>
+          </mat-list>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <div class="spinner" *ngIf="spinnerLoad">
+          <mat-spinner></mat-spinner>
+        </div>
+      </div>
+    </div>
+  </ct-page-content>
+  <ct-page-footer>
+    <div class="row">
+
+      <button mat-raised-button (click)="navigateToParent()" class="margin-right-5" style="margin-right: 10px;">
+        <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+      </button>
+      <button mat-raised-button color="primary" (click)="save()" class="margin-right-5" [disabled]="!editForm.valid">
+        <mat-label [translate]="'action.save'">Save</mat-label>
+      </button>
+    </div>
+  </ct-page-footer>
+</ct-base-page>

@@ -1,0 +1,15 @@
+<h2 mat-dialog-title class="text-center">{{unbanTitle}}</h2>
+<mat-dialog-content class="text-center">
+Biztons benne, hogy lenullázza a kiválasztott játékos vagyonát?
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions class="center">
+    <div class="dialog-buttons">
+        <button mat-raised-button class="button-upper-case" [mat-dialog-close]="false">
+            <mat-label [translate]="'action.back'">No</mat-label>
+        </button>
+        <button mat-raised-button class="button-upper-case" color="primary" [mat-dialog-close]="true">
+            <mat-label [translate]="'action.save'">Yes</mat-label>
+        </button>
+    </div>
+</mat-dialog-actions>

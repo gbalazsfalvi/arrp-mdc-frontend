@@ -1,0 +1,29 @@
+<mat-form-field appearance="outline" class="width-100" [ngClass]="{'no-editable': !editable}">
+  <mat-icon *ngIf="icon" color="primary" class="margin-right-5" matPrefix>{{icon}}</mat-icon>
+  <mat-label [translate]="name"> Name</mat-label>
+  <mat-select [formControl]="control" (selectionChange)="onSelectChange($event)" [required]="isRequired">
+    <mat-option *ngFor="let item of list" [value]="item">
+      <mat-label [translate]="item.name"></mat-label>
+    </mat-option>
+  </mat-select>
+  <mat-icon matSuffix color="warn" (click)="onClear()" *ngIf="control.value" style="cursor: pointer;">
+    close
+  </mat-icon>
+  <mat-error *ngIf="control.hasError('required')" [translate]="'warning.inputfield.required'">
+    You must enter a value
+  </mat-error>
+  <mat-error *ngIf="control.hasError('pattern')" [translate]="'warning.inputfield.validator.format'">
+    Invalid format
+  </mat-error>
+  <mat-error *ngIf="control.hasError('minlength')" [translate]="'warning.inputfield.validator.min-length'"
+    [translateParams]="{min: minLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError('maxlength')" [translate]="'warning.inputfield.validator.max-length'"
+    [translateParams]="{max: maxLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError(customErrorPattern)" [translate]="customErrorText">
+    Error
+  </mat-error>
+</mat-form-field>

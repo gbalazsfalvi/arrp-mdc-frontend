@@ -1,0 +1,217 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList">
+    <ct-page-header-title>
+        <span>Szerver statisztika</span>
+        <button style="margin-left: 20px;background-color: #ffffff7a;" mat-mini-fab color="base"
+            aria-label="Example icon button with a delete icon" matTooltip="Frissítés" (click)="refreshServer()"
+            matTooltipPosition="above">
+            <mat-icon>refresh</mat-icon>
+        </button>
+    </ct-page-header-title>
+    <ct-page-content>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="ct-digdown-stats-table" style="margin-left: 10px;">
+                    <div class="ct-digdown-stats-row">
+                        <div class="ct-digdown-stats-cell">
+                            <div class="ct-digdown-stats-table">
+                                <div class="ct-digdown-stats-header">
+                                    <div class="ct-digdown-stats-title"><span>Összes játékos</span></div>
+                                    <div class="ct-digdown-stats-sum">{{numberWithCommas(totalResponse?.totalUsers)}}
+                                    </div>
+                                </div>
+                                <div class="ct-digdown-stats-row">
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title"><span>Férfi</span>
+                                        </div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalMale)}}
+                                        </div>
+
+                                    </div>
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title">Nő</div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalFemale)}}</div>
+                                    </div>
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title">Ismeretlen</div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalUnknown)}}</div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="ct-digdown-stats-table">
+                    <div class="ct-digdown-stats-row">
+                        <div class="ct-digdown-stats-cell">
+                            <div class="ct-digdown-stats-table">
+                                <div class="ct-digdown-stats-header">
+                                    <div class="ct-digdown-stats-title"><span>Összes pénz</span></div>
+                                    <div class="ct-digdown-stats-sum">{{numberWithCommas(totalResponse?.totalBank +
+                                        totalResponse?.totalMoney)}}$</div>
+                                </div>
+                                <div class="ct-digdown-stats-row">
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title"><span>BANK</span>
+                                        </div>
+                                        <div class="ct-digdown-stats-title"> {{numberWithCommas(totalResponse?.totalBank
+                                            )
+                                            }}$
+                                        </div>
+
+                                    </div>
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title">KÉSZPÉNZ</div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalMoney ) }}$</div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="row" style="margin-top: 20px;">
+            <div class="col-lg-4">
+                <div class="ct-digdown-stats-table" style="margin-left: 10px;">
+                    <div class="ct-digdown-stats-row">
+                        <div class="ct-digdown-stats-cell">
+                            <div class="ct-digdown-stats-table">
+                                <div class="ct-digdown-stats-header">
+                                    <div class="ct-digdown-stats-title"><span>Összes jármű</span></div>
+                                    <div class="ct-digdown-stats-sum">{{numberWithCommas(totalResponse?.totalCars)}}
+                                    </div>
+                                </div>
+                                <div class="ct-digdown-stats-row">
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title"><span>Eltárolt</span>
+                                        </div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalStored)}}
+                                        </div>
+
+                                    </div>
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title">Kivett</div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalCars - totalResponse?.totalStored)}}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="ct-digdown-stats-table" style="margin-left: 10px;">
+                    <div class="ct-digdown-stats-row">
+                        <div class="ct-digdown-stats-cell">
+                            <div class="ct-digdown-stats-table">
+                                <div class="ct-digdown-stats-header">
+                                    <div class="ct-digdown-stats-title"><span>Összes munka</span></div>
+                                    <div class="ct-digdown-stats-sum">{{numberWithCommas(totalResponse?.totalJobs)}}
+                                    </div>
+                                </div>
+                                <div class="ct-digdown-stats-row">
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title"><span>Munkanélküliek</span>
+                                        </div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalUnemployed)}}
+                                        </div>
+
+                                    </div>
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title">Munkával rendelkezők</div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalUsers -
+                                            totalResponse?.totalUnemployed)}}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="ct-digdown-stats-table" style="margin-left: 10px;">
+                    <div class="ct-digdown-stats-row">
+                        <div class="ct-digdown-stats-cell">
+                            <div class="ct-digdown-stats-table">
+                                <div class="ct-digdown-stats-header">
+                                    <div class="ct-digdown-stats-title"><span>Összes ház</span></div>
+                                    <div class="ct-digdown-stats-sum">{{numberWithCommas(totalResponse?.totalHouses)}}
+                                    </div>
+                                </div>
+                                <div class="ct-digdown-stats-row">
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title"><span>Interioros</span>
+                                        </div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalHouses -
+                                            totalResponse?.totalUnique)}}
+                                        </div>
+
+                                    </div>
+                                    <div class="ct-digdown-stats-cell">
+                                        <div class="ct-digdown-stats-title">Egyedi</div>
+                                        <div class="ct-digdown-stats-title">
+                                            {{numberWithCommas(totalResponse?.totalUnique)}}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="row" style="margin-top: 20px;text-align: center;">
+            <div class="col-lg-4"></div>
+            <app-pie-chart style="text-align: center;" [totalMale]="totalResponse?.totalMale"
+                [totalFemale]="totalResponse?.totalFemale" [totalUnknown]="totalResponse?.totalUnknown"></app-pie-chart>
+        </div>
+        <hr>
+        <div class="row" style="margin-top: 40px;text-align: center;">
+            <div class="col-lg-2"></div>
+            <app-bank-stats [moneyStats]="moneyStats" [bankStats]="bankStats"></app-bank-stats>
+        </div>
+        <hr>
+        <div class="row" style="margin-top: 40px;text-align: center;">
+            <div class="col-lg-2"></div>
+            <app-money-stats [moneyStats]="moneyStats" [bankStats]="bankStats"></app-money-stats>
+        </div>
+        <hr>
+        <div class="row" style="margin-top: 40px;text-align: center;">
+            <div class="col-lg-2"></div>
+            <app-online-stats [onlineStats]="onlineStats"></app-online-stats>
+        </div>
+        <hr>
+        <div class="row" style="margin-top: 40px;text-align: center;">
+            <div class="col-lg-2"></div>
+            <app-user-amount-stats [userStats]="userStats"></app-user-amount-stats>
+        </div>
+
+    </ct-page-content>
+    <ct-page-footer>
+
+    </ct-page-footer>
+</ct-base-page>

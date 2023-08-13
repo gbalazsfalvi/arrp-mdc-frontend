@@ -1,0 +1,13 @@
+<h1 mat-dialog-title [translate]="'action.upload'" class="text-center width-100">Export</h1>
+<div mat-dialog-content class="text-center">
+  <span [translate]="'label.upload-in-progress'">Upload in progress
+    Please wait!</span>
+
+  <div class="width-100 text-center margin-top-15" *ngIf="observable$ | async as upload">
+    <span *ngIf="upload.loadedSize > 0"
+      class="secondary-color">{{upload.loadedSizeLabel}}/{{upload.totalSizeLabel}}</span>
+    <mat-progress-bar [mode]="upload?.state === 'PENDING' || upload?.state === 'DONE' ? 'indeterminate' : 'determinate'"
+      [value]="upload?.progress">
+    </mat-progress-bar>
+  </div>
+</div>

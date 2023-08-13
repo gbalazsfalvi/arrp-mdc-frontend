@@ -1,0 +1,23 @@
+/* Predefined Colors */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-button {
+  width: 8px;
+  height:5px;
+}
+::-webkit-scrollbar-track {
+  background:#eee;
+  border: thin solid lightgray;
+  box-shadow: 0px 0px 3px var(--primary);
+  border-radius:10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border: thin solid var(--primary);
+  border-radius:10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}

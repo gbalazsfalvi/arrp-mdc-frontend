@@ -1,0 +1,90 @@
+<div class="mat-elevation-z8">
+
+    <div class="row margin-top-10">
+        <button style="margin: 15px; height: 50%;" mat-raised-button (click)="loadDataSource()">
+            <mat-icon>refresh</mat-icon>
+            <mat-label [translate]="'action.refresh'">Refresh</mat-label>
+        </button>
+        <ct-search class="col-lg-3 margin-top-10" [control]="labelForm" placeholder="{{'label.name' | translate}}">
+        </ct-search>
+        <ct-search class="col-lg-3 margin-top-10" [control]="ownerForm" placeholder="{{'job.owner' | translate}}">
+        </ct-search>
+        
+    </div>
+    <mat-table [dataSource]="dataSource.data" matSort [class.isMobile]="isMobile">
+        <!-- Checkbox Column default -->
+        <ng-container matColumnDef="select">
+            <mat-header-cell *matHeaderCellDef>
+                <mat-checkbox (change)="$event ? masterToggle() : null" [checked]="hasValue() && isAllSelected()"
+                    [indeterminate]="hasValue() && !isAllSelected()">
+                </mat-checkbox>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? onToggleSelect(row) : null"
+                    [checked]="isSelected(row)">
+                </mat-checkbox>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="owner">
+            <mat-header-cell *matHeaderCellDef>
+                <mat-label [translate]="'job.owner'">owner</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span  class="mobile-label" [translate]="'ID'">ID</span>
+                <mat-label>{{element.owner}}</mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="name">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.name'">name</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span  class="mobile-label" [translate]="'label.name'">ID</span>
+                <mat-label><b>{{element.id}}</b></mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="lastUpdated">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.lastUpdated'">lastUpdated</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.lastUpdated'">ID</span>
+                <mat-label>
+                    <ct-display-date [date]="element.lastUpdated"></ct-display-date>
+                </mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+
+
+
+        <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>
+                <mat-label [translate]="'label.actions'">Actions</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <!-- <button mat-icon-button  (click)="onEdit(row)"
+                  matTooltip="{{'action.edit-label' | translate }}" matTooltipPosition="above">
+                  <mat-icon color="accent">edit</mat-icon>
+    
+                </button>-->
+                <span class="mobile-label" [translate]="'label.actions'">ID</span>
+
+                <button mat-icon-button (click)="viewInventory(row)" matTooltip="{{'inventory.view' | translate }}"
+                    matTooltipPosition="above">
+                    <mat-icon color="base">storage</mat-icon>
+
+                </button>
+            </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClicked(row)"
+            [ngClass]="{ 'selected': isSelected(row), 'selected-hover': !isSelected(row)}">
+        </mat-row>
+    </mat-table>
+    <mat-paginator [length]="dataSource.totalCount" showFirstLastButtons>
+    </mat-paginator>
+</div>

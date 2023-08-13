@@ -1,0 +1,52 @@
+// .mat-column-select {
+//   overflow: initial;
+//   width: max-content;
+//   max-width: 3rem;
+// }
+
+// .mat-row {
+//   &:hover {
+//     background-color: var(--secondary-active);
+//     .mat-cell {
+//       color: var(--secondary-foreground);
+//       span,
+//       small {
+//         color: var(--secondary-foreground);
+//       }
+//     }
+//     * > .mat-icon {
+//       color: var(--secondary-foreground);
+//     }
+//   } // .mat-row:hover
+
+//   &.selected {
+//     background-color: var(--secondary);
+//     &:hover {
+//       background-color: var(--secondary-active);
+//     }
+
+//     .mat-cell {
+//       color: var(--secondary-foreground);
+//       span,
+//       small {
+//         color: var(--secondary-foreground);
+//       }
+//     }
+//     .mat-icon {
+//       color: var(--secondary-foreground);
+//     }
+//   } // .mat-row.selected
+// }
+
+.table-toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+
+    // margin: 0px 10px 0 10px;
+    button {
+        margin-right: 5px;
+    }
+}

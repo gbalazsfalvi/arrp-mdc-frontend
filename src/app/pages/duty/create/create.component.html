@@ -1,0 +1,29 @@
+<form [formGroup]="banListFormGroup" style="margin: 20px;">
+
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="border-block">
+                <ct-select-box class="margin-top-10" [control]="banListFormGroup.controls.name" [list]="adminList" name="label.name">
+                </ct-select-box>
+                <ct-input-text class="margin-top-10" [control]="banListFormGroup.controls.count" name="Perc">
+                </ct-input-text>
+                <ct-date [control]="banListFormGroup.controls.dateForm" name="label.from-date"></ct-date>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+<div class="stepper-buttons button-margin" style="margin: 15px;">
+    <span class="margin-right-5">
+        <button mat-flat-button color="warn" (click)="navigateToParent()">
+            <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+        </button>
+    </span>
+    <span class="margin-right-5">
+        <button [disabled]=this.banListFormGroup.invalid mat-flat-button color="primary" (click)="onSave()">
+            <mat-label [translate]="'action.save'">save</mat-label>
+        </button>
+    </span>
+</div>

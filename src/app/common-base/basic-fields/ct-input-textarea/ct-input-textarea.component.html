@@ -1,0 +1,27 @@
+<mat-form-field appearance="outline" class="width-100" [ngClass]="{'no-editable': !editable}">
+  <mat-label [translate]="name">Note</mat-label>
+  <textarea matInput [formControl]="control" #baseText cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="15000"
+    [required]="isRequired"></textarea>
+  <mat-hint *ngIf="maxLength" align="end">{{baseText.value.length}} / {{maxLength}}</mat-hint>
+  <mat-error *ngIf="control.hasError('required')" [translate]="'warning.inputfield.required'">
+    You must enter a value
+  </mat-error>
+  <mat-error *ngIf="control.hasError('pattern')">
+    <mat-label *ngIf="!customErrorText" [translate]="'warning.inputfield.validator.format'"></mat-label>
+    <mat-label *ngIf="customErrorText && !customErrorPattern" [translate]="customErrorText"></mat-label>
+    <mat-label *ngIf="customErrorText && customErrorPattern" [translate]="'warning.inputfield.validator.format'">
+    </mat-label>
+  </mat-error>
+  <mat-error *ngIf="control.hasError('minlength') && !control.hasError('required')"
+    [translate]="'warning.inputfield.validator.min-length'" [translateParams]="{min: minLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError('maxlength')  && !control.hasError('required')"
+    [translate]="'warning.inputfield.validator.max-length'" [translateParams]="{max: maxLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError(customErrorPattern)  && !control.hasError('required')"
+    [translate]="customErrorText">
+    Error
+  </mat-error>
+</mat-form-field>

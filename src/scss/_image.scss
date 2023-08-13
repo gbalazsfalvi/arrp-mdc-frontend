@@ -1,0 +1,33 @@
+.img-effect {
+  max-width: 100%;
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+.img-hovereffect {
+  width: 100%;
+  height: 100%;
+  float: left;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+  cursor: default;
+  background-color: black;
+}
+
+.img-hovereffect .img-effect {
+  display: block;
+  position: relative;
+  -webkit-transition: all 0.4s linear;
+  transition: all 0.4s linear;
+}
+
+.img-hovereffect:hover .img-effect {
+  filter: brightness(50%);
+  opacity: 0.5;
+  -ms-transform: scale(1.2);
+  -webkit-transform: scale(1.2);
+  transform: scale(1.2);
+}

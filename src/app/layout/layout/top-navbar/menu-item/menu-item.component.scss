@@ -1,0 +1,29 @@
+.mat-button {
+  font-size: 0.65em;
+}
+
+.mat-button:hover {
+  background-color: rgba(var(--secondary-active-rgb), 0.5);
+  color: white;
+  text-shadow: none;
+}
+
+.mat-menu-item {
+  font-size: 0.8em;
+}
+.mat-menu-item:hover {
+  background-color: rgba(var(--primary-active-rgb), 0.5);
+  color: white;
+}
+
+.active {
+  background-color: rgba(var(--primary-active-rgb), 0.2);
+  color: rgb(131, 113, 113);
+}
+.active:hover {
+  background-color: rgba(var(--primary-active-rgb), 0.5);
+  color: white;
+  mat-icon {
+    color: white;
+  }
+}

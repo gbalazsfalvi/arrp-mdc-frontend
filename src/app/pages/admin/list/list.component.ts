@@ -1,0 +1,193 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { Router, ActivatedRoute } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmDeleteComponent } from 'src/app/common-base/confirm-delete/confirm-delete.component';
+import { BaseList } from 'src/app/shared/common/datasource-template/base-list';
+import { PageAdminSearch, ResetAdminPasswordRequest } from 'src/app/shared/openapi';
+import { Admin } from 'src/app/shared/service/admin/admin.model';
+import { AdminService } from 'src/app/shared/service/admin/admin.service';
+import { AdminState } from 'src/app/shared/service/admin/admin.store';
+import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
+import { LoaderService } from 'src/app/shared/service/loader.service';
+import { NotificationService } from 'src/app/shared/service/notification.service';
+
+@Component({
+  selector: 'app-list',
+  templateUrl: './list.component.html',
+  styleUrls: ['./list.component.scss']
+})
+export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> {
+
+  searchValueForm: FormControl = new FormControl();
+  initSearch: PageAdminSearch = null;
+  detailedSearch = false;
+  detailedSearchParams: PageAdminSearch = null;
+  isVeryBig;
+  isSuperAdmin: boolean;
+  constructor(
+    private service: AdminService,
+    private dialog: MatDialog,
+    private router: Router,
+    private route: ActivatedRoute,
+    private translate: TranslateService,
+    private notify: NotificationService,
+    private loaderService: LoaderService,
+    public profileService: AdminProfileService) {
+    super(service, router);
+  }
+
+  initColumns(): string[] {
+    return ['select', 'id', 'username', 'fullName', 'role', 'email', 'created', 'actions'];
+  }
+
+  initColumnsOnDevice(): string[] {
+    return this.initColumns();
+  }
+
+  initDataSource(): void {
+    this.isVeryBig = this.profileService.isVeryBig();
+    this.isSuperAdmin = this.profileService.isSuperAdmin();
+
+    this.breadcrumbItemList = [
+      { name: 'menu.admin-management.admin', path: '/admins', translate: true }
+    ];
+    this.sort.active = 'username';
+    this.sort.direction = 'asc';
+    this.paginator.pageIndex = 0;
+    this.paginator.pageSize = 10;
+
+    // this.onLangChange();
+    this.loadDataSource();
+  }
+
+  searchParams(): PageAdminSearch {
+    if (this.detailedSearchParams) {
+      return this.detailedSearchParams;
+    }
+    return {
+    };
+  }
+
+  initFilter(): void {
+  }
+  filterValueChange($event) {
+    this.detailedSearchParams = $event;
+    this.loadDataSource();
+  }
+
+  onCreate() {
+    this.savePage();
+    this.router.navigate([`create`], { relativeTo: this.route });
+  }
+
+  onEdit(row: Admin) {
+    this.savePage();
+    this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
+  }
+
+  reset(element: Admin) {
+    this.loaderService.load(true);
+
+    const unblockSub = this.service.reset(element.id).subscribe((response) => {
+      alert('Generált jelszó: '+ response.generatedPassword)
+      const successMessage = this.translate.instant('notification.admin.reset.success');
+      this.notify.successMessage(successMessage);
+      this.loadDataSource();
+      this.service.removeAllActive();
+    },
+      () => {
+        const contactAdminOnError = this.translate.instant('notification.global.alert.contact-admin');
+        const errorMessage = this.translate.instant('notification.admin.reset.error');
+        this.notify.errorMessage(`${errorMessage}\n${contactAdminOnError}`);
+      });
+    this.subManager.add(unblockSub);
+
+  }
+  isAllSelectedAdmin(admin: AdminProfileService) {
+    const lengthOfCurrentPage = this.dataSource.data.length;
+    let i = 0;
+    for (const row of this.dataSource.data) {
+      if (this.isSelected(row) && row.id !== admin.getAdminId()) {
+        i++;
+      }
+    }
+    return i > 1;
+  }
+  masterToggleAdmin(admin: AdminProfileService) {
+    this.isAllSelectedAdmin(admin) ? this.clearSelection() : this.masterSelectionAdmin(admin);
+  }
+  masterSelectionAdmin(admin: AdminProfileService) {
+    this.dataSource.data.forEach(element => {
+      if (!this.isSelected(element) && element.id !== admin.getAdminId()) {
+        this.service.addActive(element.id);
+      }
+    });
+  }
+  onDeleteRow(row: Admin) {
+    this.deleteAdmins([row]);
+  }
+  disableInRowIfLoggedAdmin(admin: Admin) {
+
+    return this.profileService.getAdminId() === admin.id || !this.isVeryBig;
+  }
+  onRowClicked(row) {
+    if (!this.disableInRowIfLoggedAdmin(row)) {
+      super.onRowClicked(row);
+    }
+  }
+  onDelete() {
+    this.deleteAdmins(this.getSelected());
+  }
+  disableIfLoggedAdmin() {
+    let isLoggedAdmin = false;
+    this.service.getActives().forEach(admin => {
+      if (admin && this.profileService.getAdminId() === admin.id) {
+        isLoggedAdmin = true;
+      }
+    });
+    return isLoggedAdmin;
+  }
+  deleteAdmins(admins: Admin[]) {
+    const deleteTitle = this.translate.instant('admin.delete.title');
+    const dialogRef = this.dialog.open(ConfirmDeleteComponent, {
+      width: '500px',
+      height: '200px',
+      disableClose: true,
+      data: deleteTitle
+    });
+    const dialogSub = dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loaderService.load(true);
+        const ids = admins.map(a => a.id);
+
+        const deleteParSub = this.service.delete(ids).subscribe((response) => {
+          this.loaderService.load(false);
+
+          if (response.rc === 0) {
+            this.notify.successMessage('notification.admin.delete.success');
+
+          } else {
+            this.notify.errorMessage('notification.admin.delete.error');
+
+          }
+
+          this.loadDataSource();
+          this.clearSelection();
+        }, () => this.loaderService.load(false));
+        this.subManager.add(deleteParSub);
+      }
+    }, () => {
+      this.loaderService.load(false);
+      this.notify.errorMessage('notification.admin.delete.error');
+    }, () => this.loaderService.load(false));
+    this.subManager.add(dialogSub);
+  }
+  /* private onLangChange() {
+    const langChangeSub = this.translate.onLangChange.subscribe(() => {
+      this.selectedLanguage = localStorage.getItem('locale');
+    });
+    this.subManager.add(langChangeSub);
+  } */
+}

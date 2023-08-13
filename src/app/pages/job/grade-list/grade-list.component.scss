@@ -1,0 +1,16 @@
+
+.mat-column-select {
+    $width: 10%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  
+.mat-column-grade {
+    $width: 10%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }

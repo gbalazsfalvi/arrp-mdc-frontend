@@ -1,0 +1,24 @@
+<div class="padding-right-20">
+    <p class="base-color" [translate]="'login.verificationcode.sent'">Your verification code has been sent!</p>
+    <p [translate]="'login.verificationcode.resend'">If your code does not arrive shortly, click here:
+      <button mat-button (click)="resend()">
+        <mat-label [translate]="'action.resend'">Resend</mat-label>
+      </button>
+    </p>
+    <form [formGroup]="validateForm" (keyup.enter)="doVerify()">
+      <mat-form-field appearance="outline" class="width-100">
+        <mat-label [translate]="'login.verification-code'">Verification code</mat-label>
+        <input matInput [textMask]="{mask: mask}" formControlName="otpCode"
+          placeholder="{{'login.verification-code'|translate}}" autofocus>
+        <mat-error *ngIf="validateForm.controls.otpCode.hasError('required')">
+          <mat-label [translate]="'warning.inputfield.required'">You must enter a value</mat-label>
+        </mat-error>
+      </mat-form-field>
+    </form>
+  </div>
+  <div class="padding-5">
+    <img class="base-loader" [ngClass]="loaderClass" alt="loader" *ngIf="spinnerLoad">
+    <button *ngIf="!spinnerLoad" class="width-100" mat-raised-button color="primary" (click)="doVerify()" [disabled]="spinnerLoad || validateForm.invalid">
+      <mat-label [translate]="'login.verificationcode.submit'">Submit verification code</mat-label>
+    </button>
+  </div>

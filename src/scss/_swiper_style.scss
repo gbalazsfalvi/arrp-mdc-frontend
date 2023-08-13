@@ -1,0 +1,25 @@
+
+
+// ::ng-deep :root {
+//   --swiper-theme-color: var(--primary);
+// }
+
+@keyframes MOVE-BG {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-7%);
+  }
+}
+
+.button-prev,
+.button-next {
+  opacity: 0.5;
+}
+
+.button-prev:hover,
+.button-next:hover {
+  transition: all 0.2s ease-in-out;
+  opacity: 1;
+}

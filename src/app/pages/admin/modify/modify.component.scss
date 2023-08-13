@@ -1,0 +1,21 @@
+.border-block {
+    h2 {
+        color: var(--primary);
+        text-align: center;
+    }
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.button-margin {
+    display: flex;
+    align-items: center;
+    button {
+        margin-top: 10px;
+        margin-right: 5px;
+        margin-bottom: 5px;
+    }
+}

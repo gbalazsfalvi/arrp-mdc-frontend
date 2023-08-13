@@ -1,0 +1,96 @@
+.layout-wrapper {
+  position: absolute;
+  top: 0;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+}
+
+.layout-footer {
+  position: absolute;
+  bottom: 0;
+  height: 30px;
+  width: 100%;
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: var(--secondary-active);
+}
+img.logo-horizontal {
+  content: url("../../../assets/arlogo.png");
+  // content: url($logo-horizontal);
+  width: 45px;
+}
+.copyright-footer {
+  color: white;
+  padding: 0 10px;
+  font-size: 0.8em;
+  font-weight: 300;
+}
+
+.main-content {
+  background: #f5f5f5;
+}
+
+.white-background {
+  background-color: white;
+}
+
+mat-sidenav {
+  background-color: rgba(var(--secondary-rgb), 1);
+  color: rgba(var(--secondary-active-rgb), 1);
+  width: 300px;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.timer {
+  margin-right: 15px;
+}
+
+.fixed-top-navbar {
+  position: fixed;
+  z-index: 15;
+  right: 0;
+  left: 0;
+  padding-left: 0;
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition-property: padding-left;
+  &.pushed {
+    padding-left: (300px - 21px);
+  }
+}
+
+.side-navigation {
+  border: none;
+  border-color: transparent;
+}
+
+.middle-content {
+  margin-top: 79px;
+}
+
+.menu-toggle {
+  // min-width: 36px;
+  // max-width: 36px;
+  margin: 0 16px 0 20px;
+  padding: 0;
+  color: var(--secondary-active-rgb);
+  mat-icon {
+    color: var(--primary-active-rgb) !important;
+    cursor: pointer;
+  }
+  &:hover {
+    cursor: pointer;
+
+    background: var(--primary);
+    mat-icon {
+      color: white !important;
+    }
+  }
+}
+

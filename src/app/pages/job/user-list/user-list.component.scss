@@ -1,0 +1,104 @@
+@media (min-width: 600px) {
+  .mat-column-select {
+    $width: 4%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-identifier {
+    $width: 25%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-firstName {
+    $width: 8%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-lastName {
+    $width: 7%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-sex {
+    $width: 4%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-job {
+    $width: 8%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-jobGrade {
+    $width: 5%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-jobGrade {
+    $width: 5%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  .mat-column-permissionLevel {
+    $width: 5%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+}
+
+.example-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 500px;
+  min-width: 300px;
+}
+
+.mat-table {
+  overflow: auto;
+  max-height: 500px;
+}
+
+.mobile-label {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .mobile-label {
+    width: 110px;
+    display: inline-block;
+    font-weight: bold;
+  }
+
+  .mat-header-row {
+    display: none;
+  }
+
+  .mat-row {
+    flex-direction: column;
+    align-items: start;
+    padding: 8px 24px;
+  }
+  mat-cell:first-of-type,
+  mat-header-cell:first-of-type,
+  mat-footer-cell:first-of-type {
+    padding-left: 2px;
+  }
+}

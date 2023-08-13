@@ -1,0 +1,7 @@
+  <mat-form-field appearance="outline" floatLabel="never" class="width-100">
+    <mat-icon color="primary" class="margin-right-5" matPrefix>search</mat-icon>
+    <input [placeholder]="placeholder" matInput [formControl]="control">
+    <mat-icon matSuffix color="warn" (click)="onClear()" *ngIf="control.value" style="cursor: pointer;">
+      close
+    </mat-icon>
+  </mat-form-field>

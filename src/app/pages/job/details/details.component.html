@@ -1,0 +1,32 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList">
+    <ct-page-header-title>
+        <span [translate]="'menu.admin-management.job'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        
+        <mat-tab-group>
+            <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon class="example-tab-icon margin-right-5">file_copy</mat-icon>
+                  <span class="primary-color" [translate]="'label.grades'"></span>
+                </ng-template>
+                <ng-template matTabContent>
+                 <app-grade-list></app-grade-list>
+                </ng-template>
+              </mat-tab>
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon class="example-tab-icon margin-right-5">people</mat-icon>
+                  <span class="primary-color" [translate]="'label.players'"></span>
+                </ng-template>
+                <ng-template matTabContent>
+                 <app-user-list></app-user-list>
+                </ng-template>
+              </mat-tab>
+          </mat-tab-group>
+            
+    </ct-page-content>
+    <ct-page-footer>
+        
+    </ct-page-footer>
+</ct-base-page>

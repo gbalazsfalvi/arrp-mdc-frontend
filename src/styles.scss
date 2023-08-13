@@ -1,0 +1,50 @@
+@import "~@fortawesome/fontawesome-free/css/all.css";
+@import "~material-icons/iconfont/material-icons.css";
+@import "~@angular/material/theming";
+@include mat-core();
+@import "scss/theme";
+
+@import "scss/typography";
+@import "scss/layout";
+@import "scss/spinner";
+@import "scss/toolbar";
+@import "scss/table";
+@import "scss/grid";
+@import "scss/scrollbar";
+@import "scss/button";
+@import "scss/font_size";
+@import "scss/image";
+@import "scss/dialog";
+@import "scss/mat_list";
+@import "scss/css_tools";
+@import "scss/mat_tooltip";
+@import "scss/css_svg_size";
+@import "scss/card";
+@import "scss/colors";
+@import "scss/anime1";
+@import "scss/swiper_style";
+@import "scss/mat_form_field";
+
+// Define an custom theme.
+$app-primary: mat-palette($app-custom-primary);
+$app-secondary: mat-palette($app-custom-secondary);
+$app-warn: mat-palette($app-custom-warn);
+$app-theme: mat-light-theme($app-primary, $app-secondary, $app-warn);
+@include angular-material-theme($app-theme);
+
+// Define an dark theme.
+$dark-primary: mat-palette($mat-blue-grey);
+$dark-accent: mat-palette($mat-amber, A200, A100, A400);
+$dark-warn: mat-palette($mat-deep-orange);
+$dark-theme: mat-dark-theme($dark-primary, $dark-accent, $dark-warn);
+//@include angular-material-theme($dark-theme);
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+.mat-row:hover{
+  background-color: var(--primary);
+  cursor: pointer;
+}

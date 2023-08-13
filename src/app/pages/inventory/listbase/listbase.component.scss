@@ -1,0 +1,24 @@
+
+.mat-column-select {
+    $width: 10%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+  
+.mat-column-name {
+    $width: 20%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }
+
+  .mat-column-owner {
+    $width: 40%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+  }

@@ -1,0 +1,45 @@
+<div class="areachart-wrapper dark" style="margin: 10px;">
+    <div class="margin-20">
+        <h1 style="color: azure;">Adminisztrátorok összevetése</h1>
+        <p style="color: azure;">Válassz egy intervallumot (opcionálisan 3 nap)</p>
+    </div>
+    <div class="row">
+        <div class="col-lg-3">
+            <ct-date [control]="fromDateForm" name="label.from-date" (changeFunction)="onAdminChange()"></ct-date>
+        </div>
+        <div class="col-lg-3">
+            <ct-date [control]="toDateForm" name="label.to-date" (changeFunction)="onAdminChange()"></ct-date>
+        </div>
+    </div>
+    <ngx-charts-bar-vertical-2d style="margin-top: 30px;" [view]="view" [scheme]="colorScheme" [results]="multi"
+        [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
+        [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel"
+        [yAxisLabel]="yAxisLabel" [legendPosition]="'below'" [legendTitle]="legendTitle" [animations]="true"
+        [legend]="true" [dataLabelFormatting]="formatDataLabel" [barPadding]="2">
+    </ngx-charts-bar-vertical-2d>
+</div>
+<hr>
+<div class="margin-20">
+    <h1>Statisztika a megadott intervallumon</h1>
+    <p>Duty idő a kiválasztott intervallumon</p>
+    <div class="row">
+        <div class="col-lg-3">
+            <ct-date [control]="fromStatAllForm" name="label.from-date"></ct-date>
+        </div>
+        <div class="col-lg-3">
+            <ct-date [control]="toStatAllForm" name="label.to-date"></ct-date>
+        </div>
+        <button mat-raised-button color="primary" (click)="viewStatistics()" style="height: 80%; margin-top: 10px;">
+            <mat-icon>insert_chart</mat-icon>
+            <mat-label color="primary">Megtekintés</mat-label>
+        </button>
+        <div class="col-lg-12"></div>
+        <button mat-raised-button  color="base" (click)="select7()">
+            <mat-label >7 nap</mat-label>
+        </button>
+        <button mat-raised-button  color="base"  (click)="select30()">
+            <mat-label >30 nap</mat-label>
+        </button>
+    </div>
+    
+</div>

@@ -1,0 +1,20 @@
+.message {
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.new-project {
+  $size: 120px;
+  border-radius: 50%;
+  width: $size;
+  height: $size;
+  background-color: var(--primary);
+  mat-icon {
+    width: $size;
+    font-size: $size;
+    color: white;
+  }
+}

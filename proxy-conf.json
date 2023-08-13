@@ -1,0 +1,10 @@
+{
+  "/service": {
+    "target": "http://localhost:8080/translator",
+    "secure": false,
+    "headers": {
+      "X-Forwarded-For": "127.0.0.1",
+      "Origin-Token": "kVK1ij1e1sd3CKCRPvPlS70TzbA="
+    }
+  }
+}

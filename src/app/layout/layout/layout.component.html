@@ -1,0 +1,74 @@
+<mat-sidenav-container class="layout-wrapper">
+  <mat-sidenav class="side-navigation" mode="side" [opened]="sideNav.state.opened" [mode]="sideNav.state.display"
+    (closedStart)="onSideNavCloseStart()">
+    <mat-toolbar class="white-background" style="position: absolute; z-index: 2;">
+      <mat-toolbar-row>
+        <img class="logo-horizontal margin-right-5" alt="Logo">
+        AR - Admin panel
+
+      </mat-toolbar-row>
+
+    </mat-toolbar>
+    <mat-divider></mat-divider>
+
+    <div class="margin-top-60" style="position: relative;z-index: 1;">
+      <app-sidenavbar></app-sidenavbar>
+
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content class="main-content">
+    <mat-toolbar class="fixed-top-navbar white-background mat-elevation-z1"
+      [class.pushed]="sideNav.state.opened && sideNav.state.display!=='over'">
+      <mat-toolbar-row>
+        <button mat-icon-button (click)="onMenuToggled()" class="menu-toggle margin-left-55">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <!-- This fills the remaining space of the current row -->
+        <span class="fill-remaining-space"></span>
+
+
+        <img class="base-loader" [ngClass]="loaderClass" alt="loader" *ngIf="loaderService.isLoad() | async">
+        <span class="fill-remaining-space"></span>
+
+
+
+        <span class="timer"><small>{{ timer | date: 'mm:ss' }}</small></span>
+        <span><small>{{getAdminUsername}}</small></span>
+
+        <app-change-lang [showTitle]="true"></app-change-lang>
+        <app-change-theme [options]="options$ | async" (themeChange)="themeChangeHandler($event)">
+        </app-change-theme>
+        <button color="primary" mat-icon-button [matMenuTriggerFor]="menu">
+          <mat-icon>person</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="openProfile()">
+            <mat-icon>person</mat-icon>
+            <mat-label>Profile</mat-label>
+          </button>
+          <!-- <button mat-menu-item (click)="changeLangService.changeLanguage()">
+            <mat-icon>language</mat-icon>
+            <mat-label *ngIf="changeLangService.getCurrentLanguage() === 'en'">Magyar</mat-label>
+            <mat-label *ngIf="changeLangService.getCurrentLanguage() === 'hu'">English</mat-label>
+          </button> -->
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>exit_to_app</mat-icon>
+            <mat-label>Logout</mat-label>
+          </button>
+        </mat-menu>
+      </mat-toolbar-row>
+
+    </mat-toolbar>
+    <div class="middle-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+<div class="layout-footer copyright-footer">
+  <div class="text-left white-color">
+    American Reality &copy; Benton
+  </div>
+  <div class="text-right white-color">
+    <small>Admin Panel</small>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="wrap-menu">
+  <span *ngFor="let item of navItems">
+    <!-- Handle branch node buttons here -->
+    <span *ngIf="item.children && item.children.length > 0">
+      <button mat-button [matMenuTriggerFor]="menu.childMenu"
+        [ngClass]="{'active': getActiveLink(item.route)}">
+        <mat-icon *ngIf="!item.fontAwesome && item.iconName" class="margin-right-2 fs20">{{item.iconName}}</mat-icon>
+        <i *ngIf="item.fontAwesome && item.iconName" [class]="'margin-right-3 fs16 fa '+item.iconName"></i>
+        <mat-label class="text-uppercase">{{item.displayName | translate}}</mat-label>
+        <!-- <mat-icon>expand_more</mat-icon> -->
+      </button>
+      <app-menu-item #menu [items]="item.children"></app-menu-item>
+    </span>
+    <!-- Leaf node buttons here -->
+    <span *ngIf="!item.children || item.children.length === 0">
+      <button mat-button [routerLink]="item.route" [ngClass]="{'active': getActiveLink(item.route)}">
+        <mat-icon *ngIf="!item.fontAwesome && item.iconName" class="margin-right-2 fs20">{{item.iconName}}</mat-icon>
+        <i *ngIf="item.fontAwesome && item.iconName" [class]="'margin-right-3 fs16 fa '+item.iconName"></i>
+        <mat-label class="text-uppercase">{{item.displayName | translate}}</mat-label>
+      </button>
+    </span>
+  </span>
+</div>

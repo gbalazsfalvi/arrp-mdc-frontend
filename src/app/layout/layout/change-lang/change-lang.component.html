@@ -1,0 +1,11 @@
+<button color="primary" mat-icon-button [matMenuTriggerFor]="langMenu">
+  <mat-icon>language</mat-icon>
+</button>
+<mat-menu #langMenu="matMenu">
+  <button mat-menu-item (click)="changeLanguage('en')" [disabled]="currentLang==='en'">
+    <mat-label>English</mat-label>
+  </button>
+  <button mat-menu-item (click)="changeLanguage('hu')" [disabled]="currentLang==='hu'">
+    <mat-label>Magyar</mat-label>
+  </button>
+</mat-menu>

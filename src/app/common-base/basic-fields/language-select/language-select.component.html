@@ -1,0 +1,25 @@
+<mat-form-field appearance="outline" class="width-100" [ngClass]="{'no-editable': !editable}" floatLabel="auto">
+  <mat-icon *ngIf="icon && prefix" matPrefix color="primary">{{icon}}</mat-icon>
+  <mat-icon *ngIf="icon && !prefix" matSuffix color="primary">{{icon}}</mat-icon>
+  <mat-label [translate]="name"> Name</mat-label>
+  <input type="text" placeholder="{{name | translate}}" matInput [formControl]="control" [matAutocomplete]="autoList"
+    (click)="onFocus()" [required]="isRequired" autocomplete="nope">
+  <mat-autocomplete autoActiveFirstOption #autoList="matAutocomplete" [displayWith]="displayName"
+    (optionSelected)="onSelected($event)">
+    <mat-option *ngFor="let item of list" [value]="item" style="display: flex;align-items: center;">
+      <span class="text-uppercase lang-circle">{{item.alpha2}}</span>
+      <span>
+        {{item.name}}
+      </span>
+    </mat-option>
+  </mat-autocomplete>
+  <mat-icon matSuffix color="warn" (click)="onClear()" *ngIf="control.value" style="cursor: pointer;">
+    close
+  </mat-icon>
+  <mat-icon matSuffix style="cursor: pointer" (click)="onFocus()">
+    keyboard_arrow_down
+  </mat-icon>
+  <mat-error *ngIf="control.hasError('required')" [translate]="'warning.inputfield.required'">
+    You must enter a value
+  </mat-error>
+</mat-form-field>

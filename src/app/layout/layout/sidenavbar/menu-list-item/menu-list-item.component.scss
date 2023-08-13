@@ -1,0 +1,35 @@
+
+
+:host {
+  display: block;
+  outline: none;
+
+  .mat-list-item.active {
+    background-color: var(--primary);
+    color: white;
+  }
+  &:hover,
+  &:focus {
+    > .mat-list-item:not(.expanded) {
+      background-color: var(--primary) !important;
+      color: white;
+    }
+    > .mat-list-item .expanded {
+      background-color: var(--primary) !important;
+      color: white;
+    }
+  }
+}
+
+.mat-list-item {
+  padding: 8px 0;
+  color: white;
+  .routeIcon {
+    margin-right: 0px;
+    color: white;
+  }
+}
+
+.expanded {
+  background-color: var(--secondary-active);;
+}

@@ -1,0 +1,40 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList" [allowNavigateBack]="true" (navigateBack)="navigateToParent()">
+    <ct-page-header-title>
+        <span [translate]="'banlist.create-title'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <form [formGroup]="banListFormGroup">
+
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="border-block">
+                        <h2 [translate]="'banlist.create-info'">Follow</h2>
+                        <h3>Pl.: license:00513853cf25c7a821f929a9ae1a7b95915ebe8e</h3>
+                        <ct-input-text class="margin-top-10" [control]="banListFormGroup.controls.license"
+                            name="License">
+                        </ct-input-text>
+                        <ct-input-text class="margin-top-10" [control]="banListFormGroup.controls.reason"
+                            name="banlist.reason">
+                        </ct-input-text>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="stepper-buttons button-margin">
+            <span class="margin-right-5">
+                <button mat-flat-button color="warn" (click)="navigateToParent()">
+                    <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+                </button>
+            </span>
+            <span class="margin-right-5">
+                <button [disabled]=this.banListFormGroup.invalid mat-flat-button color="primary" (click)="onSave()">
+                    <mat-label [translate]="'action.save'">Create</mat-label>
+                </button>
+            </span>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

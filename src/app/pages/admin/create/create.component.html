@@ -1,0 +1,50 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList" [allowNavigateBack]="true" (navigateBack)="navigateToParent()">
+    <ct-page-header-title>
+        <span [translate]="'admin.create-form.title'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <form [formGroup]="adminFormGroup">
+
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="border-block">
+                        <h2 [translate]="'admin.create-form.details'">Admin details</h2>
+
+                        <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.username"
+                            name="label.username" customErrorPattern="adminNameExist">
+                        </ct-input-text>
+                        <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.firstName"
+                            name="label.first-name">
+                        </ct-input-text>
+
+                        <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.lastName"
+                            name="label.last-name">
+                        </ct-input-text>
+                        <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.email"
+                            name="label.email">
+                        </ct-input-text>
+                        <ct-select-box class="margin-top-10" [control]="adminFormGroup.controls.permission" [list]="permissionList"
+                            name="label.permission-level">
+                        </ct-select-box>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="stepper-buttons button-margin">
+            <span class="margin-right-5">
+                <button mat-flat-button color="warn" (click)="navigateToParent()">
+                    <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+                </button>
+            </span>
+            <span class="margin-right-5">
+                <button [disabled]=this.adminFormGroup.invalid mat-flat-button color="primary" (click)="onSave()">
+                    <mat-label [translate]="'action.save'">Create</mat-label>
+                </button>
+            </span>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

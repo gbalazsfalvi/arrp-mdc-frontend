@@ -1,0 +1,41 @@
+<div class="example-container">
+    <h4 [translate]="translationKeys['available.title']"></h4>
+    <mat-form-field floatLabel="auto" class="width-95">
+      <mat-icon matSuffix color="primary">search</mat-icon>
+      <input matInput name="availableItemsFilter" [formControl]="availableItemsFilter"
+        placeholder="{{'action.search' | translate}}">
+    </mat-form-field>
+    <div cdkDropList #availableItemsList="cdkDropList" [cdkDropListData]="availableItems"
+      [cdkDropListConnectedTo]="[selectedItemsList]" class="example-list" (cdkDropListDropped)="drop($event)">
+      <div class="example-box" *ngFor="let item of availableItems" cdkDrag>{{item.name}}</div>
+    </div>
+  </div>
+  <div class="control-buttons">
+    <button class="block-button" (click)="selectAll()" mat-button mat-raised-button color="secondary"
+      [disabled]="availableItems.length === 0" matTooltip="{{ translationKeys['available.button.title'] | translate }}"
+      matTooltipPosition="above">
+      <mat-label>&gt;&gt;</mat-label>
+    </button>
+    <button (click)="selectNone()" mat-button mat-raised-button color="secondary" [disabled]="selectedItems.length === 0"
+      matTooltip="{{ translationKeys['selected.button.title'] | translate }}" matTooltipPosition="below">
+      <mat-label>&lt;&lt;</mat-label>
+    </button>
+  </div>
+  <div class="example-container">
+    <h4 [translate]="translationKeys['selected.title']"
+      [ngClass]="{'invalid-text': required && selectedItems.length===0}">
+    </h4>
+    <mat-form-field floatLabel="auto" class="width-95">
+      <mat-icon matSuffix color="primary">search</mat-icon>
+      <input matInput name="selectedItemsFilter" [formControl]="selectedItemsFilter"
+        placeholder="{{'action.search' | translate}}">
+    </mat-form-field>
+    <div cdkDropList #selectedItemsList="cdkDropList" [cdkDropListData]="selectedItems"
+      [cdkDropListConnectedTo]="[availableItemsList]" class="example-list" (cdkDropListDropped)="drop($event)">
+      <div class="example-box" *ngFor="let item of selectedItems" cdkDrag [cdkDragDisabled]="item.disabled">{{item.name}}</div>
+    </div>
+    <mat-error *ngIf="required && selectedItems.length===0" [translate]="'warning.inputfield.required'">
+      Is required
+    </mat-error>
+  </div>
+  

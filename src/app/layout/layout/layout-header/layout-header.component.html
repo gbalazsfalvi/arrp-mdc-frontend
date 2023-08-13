@@ -1,0 +1,46 @@
+<div class="row primary-background">
+  <div class="col-lg-12 padding-5 white-color fs14 row">
+
+
+    <div class="col-lg-9 padding-0 padding-top-10">
+      <div class="row">
+        <div class="col-lg-auto">
+          <div class="row">
+            <mat-label style="display: flex;justify-items: center;">
+              <mat-icon class="fs18">phone</mat-icon>
+              <span>{{phone1}}</span>
+            </mat-label>
+            <div class="margin-left-10 margin-right-10"></div>
+            <mat-label style="display: flex;justify-items: center;">
+              <mat-icon class="fs18">stay_current_portrait</mat-icon>
+              <span>{{phone2}}</span>
+            </mat-label>
+          </div>
+        </div>
+
+        <div class="col-lg-auto" *ngIf="!isMobile">
+          <mat-label style="display: flex;justify-items: center;">
+            <mat-icon class="fs18">location_on</mat-icon>
+            <span class="text-uppercase">{{agencyTown}}, {{agencyStreet}}</span>
+          </mat-label>
+        </div>
+        <div class="col-lg-auto" *ngIf="!isMobile">
+          <mat-label style="display: flex;justify-items: center;">
+            <mat-icon class="fs18">mail_outline</mat-icon>
+            <span>{{email}}</span>
+          </mat-label>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 padding-0 padding-top-10" *ngIf="!isMobile">
+      <mat-label style="display: flex;justify-items: center;">
+        <mat-icon class="fs18" color="primary">mail_outline</mat-icon>
+        <span [translate]="'layout.header.title'" [translateParams]="{shortName:shortName}">{{shortName}} prodaja,
+          zamena, iznajmljivanje nekretnina</span>
+      </mat-label>
+    </div>
+
+
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<h2 mat-dialog-title class="text-center">{{unbanTitle}}</h2>
+<mat-dialog-content class="text-center">
+    <ct-input-text class="margin-top-10 no-editable" [control]="banListFormGroup.controls.license" name="License">
+    </ct-input-text>
+    <ct-input-text class="margin-top-10" [control]="banListFormGroup.controls.reason" name="banlist.reason">
+    </ct-input-text>
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions class="center">
+    <div class="dialog-buttons">
+        <button mat-raised-button class="button-upper-case" [mat-dialog-close]="false">
+            <mat-label [translate]="'action.back'">No</mat-label>
+        </button>
+        <button mat-raised-button class="button-upper-case" color="primary" [mat-dialog-close]="banListFormGroup.controls.reason.value">
+            <mat-label [translate]="'action.save'">Yes</mat-label>
+        </button>
+    </div>
+</mat-dialog-actions>

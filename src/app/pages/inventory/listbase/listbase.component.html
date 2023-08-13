@@ -1,0 +1,41 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList">
+    <ct-page-header-title>
+        <span [translate]="'menu.admin-management.inventory'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        
+        <mat-tab-group>
+            <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon class="example-tab-icon margin-right-5">group</mat-icon>
+                  <span class="primary-color" [translate]="'label.fractions'"></span>
+                </ng-template>
+                <ng-template matTabContent>
+                    <app-other-list></app-other-list>
+                </ng-template>
+              </mat-tab>
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon class="example-tab-icon margin-right-5">directions_car</mat-icon>
+                  <span class="primary-color" [translate]="'label.trunk'"></span>
+                </ng-template>
+                <ng-template matTabContent>
+                    <app-list-trunks></app-list-trunks>
+                </ng-template>
+              </mat-tab>
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  <mat-icon class="example-tab-icon margin-right-5">location_city</mat-icon>
+                  <span class="primary-color" [translate]="'label.motel'"></span>
+                </ng-template>
+                <ng-template matTabContent>
+                 <app-list-motel></app-list-motel>
+                </ng-template>
+              </mat-tab>
+          </mat-tab-group>
+            
+    </ct-page-content>
+    <ct-page-footer>
+        
+    </ct-page-footer>
+</ct-base-page>

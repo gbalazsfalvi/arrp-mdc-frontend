@@ -1,0 +1,193 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { Router, ActivatedRoute } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { ConfirmDeleteComponent } from 'src/app/common-base/confirm-delete/confirm-delete.component';
+import { BaseList } from 'src/app/shared/common/datasource-template/base-list';
+import { PageAdminSearch } from 'src/app/shared/openapi';
+import { PageUserSearch } from 'src/app/shared/openapi/model/pageUserSearch';
+import { Admin } from 'src/app/shared/service/admin/admin.model';
+import { AdminService } from 'src/app/shared/service/admin/admin.service';
+import { AdminState } from 'src/app/shared/service/admin/admin.store';
+import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
+import { BanListService } from 'src/app/shared/service/banlist/banlist.service';
+import { LoaderService } from 'src/app/shared/service/loader.service';
+import { NotificationService } from 'src/app/shared/service/notification.service';
+import { User } from 'src/app/shared/service/user/user.model';
+import { UserService } from 'src/app/shared/service/user/user.service';
+import { UserState } from 'src/app/shared/service/user/user.store';
+import { ConfirmUnbanComponent } from '../../banlist/confirm-unban/confirm-unban.component';
+import { ConfirmBanComponent } from '../confirm-ban/confirm-ban.component';
+import { ConfirmSetmoneyComponent } from '../confirm-setmoney/confirm-setmoney.component';
+
+@Component({
+  selector: 'app-list',
+  templateUrl: './list.component.html',
+  styleUrls: ['./list.component.scss']
+})
+export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
+
+  identifierForm: FormControl = new FormControl();
+  firstNameForm: FormControl = new FormControl();
+  lastNameForm: FormControl = new FormControl();
+
+  initSearch: PageAdminSearch = null;
+  detailedSearch = false;
+  detailedSearchParams: PageUserSearch = null;
+  isSuperadmin: boolean;
+  isTucsok: boolean;
+
+  constructor(
+    private service: UserService,
+    private banService: BanListService,
+    private dialog: MatDialog,
+    private router: Router,
+    private route: ActivatedRoute,
+    private translate: TranslateService,
+    private notify: NotificationService,
+    private loaderService: LoaderService,
+    public profileService: AdminProfileService) {
+    super(service, router);
+  }
+
+  initColumns(): string[] {
+    return ['select', 'identifier', 'firstName', 'lastName','permissionLevel','job','dateOfBirth','sex','money','bank','actions'];
+  }
+
+  initColumnsOnDevice(): string[] {
+    return this.initColumns();
+  }
+  formatNumber(num) {
+    return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
+  }
+  initDataSource(): void {
+    this.isSuperadmin = this.profileService.isSuperAdmin();
+    this.isTucsok = this.profileService.isTucsok();
+    this.breadcrumbItemList = [
+      { name: 'menu.admin-management.user', path: '/users', translate: true }
+    ];
+    this.sort.active = 'identifier';
+    this.sort.direction = 'asc';
+    this.paginator.pageIndex = 0;
+    this.paginator.pageSize = 20;
+
+    // this.onLangChange();
+    this.loadDataSource();
+  }
+
+  onEdit(row: User){
+    this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
+  }
+  onSetMoney(row: User) {
+    const unbanTitle = this.translate.instant('user.setmoney.title');
+    const dialogRef = this.dialog.open(ConfirmSetmoneyComponent, {
+      width: '500px',
+      disableClose: true,
+      data: row.id
+    });
+    const dialogSub = dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        
+        const deleteParSub = this.service.setMoney(
+          {
+            secCode: 4321,
+            identifier: row.id
+          }
+        ).subscribe((response) => {
+          this.loaderService.load(false);
+
+          if (response.rc === 0) {
+            this.notify.successMessage('notification.setmoney.create.success');
+
+          } else {
+            this.notify.errorMessage('notification.setmoney.create.error');
+
+          }
+
+          this.loadDataSource();
+          this.clearSelection();
+        }, () => this.loaderService.load(false));
+        this.subManager.add(deleteParSub);
+      }
+    }, () => {
+      this.loaderService.load(false);
+      this.notify.errorMessage('notification.setmoney.delete.error');
+    }, () => this.loaderService.load(false));
+    this.subManager.add(dialogSub);
+  }
+  onBan(row: User) {
+    const unbanTitle = this.translate.instant('action.ban');
+    const dialogRef = this.dialog.open(ConfirmBanComponent, {
+      width: '500px',
+      disableClose: true,
+      data: row.id
+    });
+    const dialogSub = dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+
+        const deleteParSub = this.banService.create(
+          {ban:{
+            id: 'license:'+row.id,
+            reason: result + ' (' + this.profileService.getUsername() + ')'
+          }}
+        ).subscribe((response) => {
+          this.loaderService.load(false);
+
+          if (response.rc === 0) {
+            this.notify.successMessage('notification.ban.create.success');
+
+          } else {
+            this.notify.errorMessage('notification.ban.create.error');
+
+          }
+
+          this.loadDataSource();
+          this.clearSelection();
+        }, () => this.loaderService.load(false));
+        this.subManager.add(deleteParSub);
+      }
+    }, () => {
+      this.loaderService.load(false);
+      this.notify.errorMessage('notification.unban.delete.error');
+    }, () => this.loaderService.load(false));
+    this.subManager.add(dialogSub);
+  }
+  searchParams(): PageUserSearch {
+   
+    return {
+      ids: this.identifierForm.value ?  [this.identifierForm.value] : null,
+      // admin: true,
+      firstName: this.firstNameForm.value ? this.firstNameForm.value : null,
+      lastName: this.lastNameForm.value ? this.lastNameForm.value : null,
+    };
+  }
+
+  initFilter(): void {
+    this.searchControlInit(this.identifierForm);
+    this.searchControlInit(this.lastNameForm);
+    this.searchControlInit(this.firstNameForm);
+
+  }
+  filterValueChange($event) {
+    this.detailedSearchParams = $event;
+    this.loadDataSource();
+  }
+
+  onCreate() {
+    this.savePage();
+    this.router.navigate([`create`], { relativeTo: this.route });
+  }
+
+  disableInRowIfLoggedAdmin(admin: Admin) {
+
+    return this.profileService.getAdminId() === admin.id;
+  }
+  onRowClicked(row) {
+    if (!this.disableInRowIfLoggedAdmin(row)) {
+      super.onRowClicked(row);
+    }
+  }
+
+
+}

@@ -1,0 +1,127 @@
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+.left {
+  float: left;
+}
+
+.center {
+  display: inline-block;
+}
+
+.right {
+  float: right;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-left {
+  text-align: left !important;
+}
+.text-right {
+  text-align: right !important;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+.text-nowrap {
+  white-space: nowrap;
+}
+
+.text-wrap {
+  white-space: pre-line;
+}
+
+.text-break {
+  word-break: break-all;
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+}
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+.no-editable {
+  pointer-events: none;
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+.page-content {
+  margin: 15px;
+  padding-bottom: 15px;
+  background-color: #fff;
+}
+
+.page-content-transparent {
+  margin: 0 15px;
+  background-color: transparent;
+}
+
+.mat-expansion-panel-body {
+  padding: 0 24px !important;
+}
+
+.mat-expansion-panel-header {
+  .mat-expansion-indicator::after {
+    color: #fff;
+  }
+
+  &:hover {
+    .mat-expansion-indicator::after {
+      color: var(--primary);
+    }
+  }
+}
+a {
+  color: inherit; /* blue colors for links too */
+  text-decoration: inherit; /* no underline */
+}
+hr {
+  border: none !important;
+  border-bottom: 1px solid lightgray !important;
+}
+
+@media only screen and (max-width: 500px) {
+  h1 {
+    font-size: 22px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  h4 {
+    font-size: 16px;
+  }
+}
+
+.main-page-content {
+  display: flex !important;
+  justify-self: center !important;
+  justify-content: center !important;
+  justify-items: center !important;
+  margin-left: 1rem;
+  // margin-right: 1rem;
+  .content-page {
+    width: 100%;
+    max-width: 1300px !important;
+    padding-right: 15px;
+  }
+}

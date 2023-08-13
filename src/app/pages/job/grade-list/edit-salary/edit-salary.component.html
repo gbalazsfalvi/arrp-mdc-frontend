@@ -1,0 +1,17 @@
+<h2 mat-dialog-title class="text-center">{{'label.salary' | translate}}</h2>
+<mat-dialog-content class="text-center">
+    
+    <ct-input-text class="margin-top-10" [control]="salaryFormGroup.controls.salary" name="label.salary">
+    </ct-input-text>
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions class="center">
+    <div class="dialog-buttons">
+        <button mat-raised-button class="button-upper-case" [mat-dialog-close]="false">
+            <mat-label [translate]="'action.back'">No</mat-label>
+        </button>
+        <button mat-raised-button class="button-upper-case" color="primary" [mat-dialog-close]="salaryFormGroup.controls.salary.value">
+            <mat-label [translate]="'action.save'">Yes</mat-label>
+        </button>
+    </div>
+</mat-dialog-actions>

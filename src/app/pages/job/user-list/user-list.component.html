@@ -1,0 +1,136 @@
+<div class="mat-elevation-z8">
+
+    <mat-table [dataSource]="dataSource.data" matSort [class.isMobile]="isMobile">
+        <!-- Checkbox Column default -->
+        <ng-container matColumnDef="select">
+            <mat-header-cell *matHeaderCellDef>
+                <mat-checkbox (change)="$event ? masterToggle() : null" [checked]="hasValue() && isAllSelected()"
+                    [indeterminate]="hasValue() && !isAllSelected()">
+                </mat-checkbox>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? onToggleSelect(row) : null"
+                    [checked]="isSelected(row)">
+                </mat-checkbox>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="identifier">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label>ID</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'ID'">ID</span>
+
+                <mat-label><b>{{element.id}}</b></mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="firstName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.first-name'">FirstName</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.first-name'">FirstName</span>
+
+                <mat-label>{{element.firstName}}</mat-label>
+                <span class="margin-left-5"></span>
+                <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="primary">person</mat-icon>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="lastName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.last-name'">Name</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.last-name'">Last</span>
+
+                <mat-label>{{element.lastName}}</mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="jobGrade">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.job.grade'">Job grade</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.job.grade'">Job title</span>
+
+                <mat-label>{{element.jobGrade}}</mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="dateOfBirth">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.date-of-birth'">Date of birth</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.date-of-birth'">JDate of birth</span>
+
+                <mat-label>{{element.dateOfBirth}}</mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="sex">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.sex'">Sex</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.sex'">Sex</span>
+
+                <mat-label>{{element.sex == 'm' ? 'Férfi' : ''}}</mat-label>
+                <mat-label>{{element.sex == 'f' ? 'Nő' : ''}}</mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="money">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.money'">Money</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.money'">Money</span>
+                <mat-label>{{formatNumber(element.money)}}</mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="bank">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+                <mat-label [translate]="'label.bank'">Bank</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+                <span class="mobile-label" [translate]="'label.bank'">bank</span>
+
+                <mat-label>{{formatNumber(element.bank)}}</mat-label>
+                <span class="margin-left-5"></span>
+            </mat-cell>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+            <mat-header-cell *matHeaderCellDef>
+                <mat-label [translate]="'label.actions'">Actions</mat-label>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <span class="mobile-label" [translate]="'label.actions'">actions</span>
+
+                <button mat-icon-button (click)="onEdit(row)" [disabled]="!isSuperAdmin"
+                    matTooltip="{{'action.edit' | translate }}" matTooltipPosition="above">
+                    <mat-icon color="accent">edit</mat-icon>
+
+                </button>
+                <button mat-icon-button (click)="onBan(row)" matTooltip="{{'action.ban' | translate }}"
+                    [disabled]="!isTucsok" matTooltipPosition="above">
+                    <mat-icon color="warn">block</mat-icon>
+
+                </button>
+            </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClicked(row)"
+            [ngClass]="{ 'selected': isSelected(row), 'selected-hover': !isSelected(row)}">
+        </mat-row>
+    </mat-table>
+    <mat-paginator [length]="dataSource.totalCount" showFirstLastButtons>
+    </mat-paginator>
+</div>

@@ -1,0 +1,102 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+html,
+body {
+  // font-family: "Poppins", Arial, Tahoma, sans-serif;
+  // font-family: Poppins Regular, sans-serif;
+  font-family: Montserrat Regular;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+div,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+p,
+label,
+mat-label,
+* {
+  font-family: Montserrat Regular;
+  // font-family: Poppins Regular, sans-serif;
+  //  font-family: "Poppins", Arial, Tahoma, sans-serif;
+}
+
+img {
+  pointer-events: none;
+}
+
+.header-title-underline {
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.header-title-underline::after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 160px;
+  margin: 0 auto;
+  height: 2px;
+  background-color: var(--primary);
+}
+
+/* poppins-regular - latin */
+@font-face {
+  font-family: "Montserrat Regular";
+  font-style: normal;
+  font-weight: normal;
+  src: local("Poppins Regular"), url("../assets/font/montserrat/Montserrat-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Poppins Regular";
+  font-style: normal;
+  font-weight: normal;
+  src: local("Montserrat"), url("../assets/font/poppins/Poppins-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Parisienne regular";
+  font-style: normal;
+  font-weight: normal;
+  src: local("parisienne"), url("../assets/font/parisienne/parisienne.woff") format("woff");
+}
+.heading1,
+h1.heading1 {
+  font-family: "Poppins", Arial, Tahoma, sans-serif;
+  font-size: 45px;
+  line-height: 55px;
+  font-weight: 600;
+}
+
+@media only screen and (max-width: 500px) {
+  .heading1,
+  h1.heading1 {
+    font-size: 22px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  h4 {
+    font-size: 16px;
+  }
+}

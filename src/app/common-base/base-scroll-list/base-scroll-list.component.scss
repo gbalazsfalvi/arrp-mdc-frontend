@@ -1,0 +1,19 @@
+
+mat-list {
+  min-height: 160px;
+  max-height: 160px;
+  max-width: 100%;
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+  background-color: whitesmoke;
+  overflow: auto;
+}
+
+.mat-list-container {
+  min-height: 160px;
+  max-height: 215px;
+}
+
+.mat-label-min {
+  font-size: 12px;
+}

@@ -1,0 +1,17 @@
+<mat-form-field appearance="outline" class="width-100" [ngClass]="{'no-editable': !editable}">
+  <mat-label [translate]="name">Date</mat-label>
+  <input matInput [matDatepicker]="datePicker" placeholder="{{name | translate}}" [formControl]="control" [min]="min" (change)="onSelectChange($event)"
+    [max]="max" [required]="isRequired">
+  <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+  <mat-datepicker #datePicker></mat-datepicker>
+  <mat-error *ngIf="control.hasError('required') && !control.hasError('matDatepickerParse')">
+    <mat-label [translate]="'warning.inputfield.required'"> Field is required</mat-label>
+  </mat-error>
+  <mat-error *ngIf="control.hasError('matDatepickerParse')">
+    <mat-label [translate]="'warning.inputfield.validator.invalid-date'">The date is invalid</mat-label>
+  </mat-error>
+  <mat-error *ngIf="control.hasError('matDatepickerMax')" [translate]="'warning.inputfield.validator.date-max-invalid'">
+    max</mat-error>
+  <mat-error *ngIf="control.hasError('matDatepickerMin')" [translate]="'warning.inputfield.validator.date-min-invalid'">
+    min</mat-error>
+</mat-form-field>

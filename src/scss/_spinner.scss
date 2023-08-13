@@ -1,0 +1,58 @@
+.spinner-container {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  .mat-spinner {
+    position: absolute;
+  }
+}
+
+.base-loader {
+  max-width: 100px !important;
+  vertical-align: middle;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.loader-spinner-blue {
+  content: url("../assets/loaders/blue.svg");
+}
+
+.loader-spinner-green {
+  content: url("../assets/loaders/green.svg");
+}
+
+.loader-spinner-ocean {
+  content: url("../assets/loaders/ocean.svg");
+}
+
+.loader-spinner-rose {
+  content: url("../assets/loaders/rose.svg");
+}
+
+.loader-spinner-orange {
+  content: url("../assets/loaders/orange.svg");
+}
+
+.loader-spinner-yellow {
+  content: url("../assets/loaders/yellow.svg");
+}
+
+.loader-spinner-deepOcean {
+  content: url("../assets/loaders/deepOcean.svg");
+}
+
+.loader-spinner-wood {
+  content: url("../assets/loaders/wood.svg");
+}
+
+.loader-spinner-purple {
+  content: url("../assets/loaders/purple.svg");
+}

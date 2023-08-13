@@ -1,0 +1,17 @@
+.card {
+  border-radius: 5px;
+  border: 1px solid #eee;
+  margin: 0 0 16px;
+  // padding: 16px;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 17px rgba(0, 0, 0, 0.35);
+}
+
+.card-header {
+  border-top: 5px solid var(--primary);
+}

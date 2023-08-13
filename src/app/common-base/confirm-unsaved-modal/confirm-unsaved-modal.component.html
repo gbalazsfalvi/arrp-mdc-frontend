@@ -1,0 +1,19 @@
+<h2 mat-dialog-title class="text-center primary-color" [translate]="'dialog.confirm-unsaved.title'">
+    Unsaved content</h2>
+<mat-dialog-content class="text-center">
+    <div>
+        <mat-label [translate]="'dialog.confirm-unsaved.text'">You haven't completed your post yet. Want to leave
+            without
+            finishing?</mat-label>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions class="center">
+    <div class="dialog-buttons">
+        <button mat-raised-button [mat-dialog-close]="false">
+            <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+        </button>
+        <button mat-raised-button color="primary" [mat-dialog-close]="true">
+            <mat-label [translate]="'action.yes'">Yes</mat-label>
+        </button>
+    </div>
+</mat-dialog-actions>

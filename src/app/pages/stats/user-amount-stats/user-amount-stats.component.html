@@ -1,0 +1,12 @@
+<!-- <ngx-charts-bar-vertical [view]="view" [scheme]="colorScheme" [results]="single" [gradient]="gradient"
+    [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="true" [showXAxisLabel]="showXAxisLabel"
+    [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel">
+</ngx-charts-bar-vertical> -->
+
+<ngx-charts-bar-vertical style="margin: 10px;" [view]="view" [scheme]="colorScheme" [results]="single"
+    [gradient]="gradient" [showDataLabel]="true" [dataLabelFormatting]="formatDataLabel" [legendPosition]="'below'"
+    [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend" [showXAxisLabel]="showXAxisLabel" [animations]="true"
+    [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel" [yAxisLabel]="yAxisLabel" [legendTitle]="'Dátumok'" [yScaleMin]="minValue"
+    [gradient]="true" [yScaleMax]="maxValue" 
+    [barPadding]="40.1">
+</ngx-charts-bar-vertical>

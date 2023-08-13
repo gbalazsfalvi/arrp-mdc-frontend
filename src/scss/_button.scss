@@ -1,0 +1,104 @@
+.button {
+  border: none !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  max-width: 100% !important;
+  padding: 18px 30px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  vertical-align: top !important;
+  white-space: normal !important;
+  text-overflow: ellipsis !important;
+  border-radius: 58px !important;
+  box-shadow: none !important;
+  font-family: Poppins, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
+
+.button-transparent,
+.button-transparent:focus {
+  margin: 0 auto;
+  background: #fff; /* fallback color for old browsers */
+  background: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: all 0.3s ease-out;
+}
+
+.button-base,
+.button-base:focus {
+  color: #333333 !important;
+  background-color: #fff !important;
+}
+
+.button-base:hover {
+  color: #fff !important;
+  background-color: var(--secondary) !important;
+}
+
+.button-primary,
+.button-primary:focus {
+  color: #333333 !important;
+  background-color: #fff !important;
+}
+
+.button-primary:hover {
+  color: #fff !important;
+  background-color: var(--primary) !important;
+}
+
+.button-secondary,
+.button-secondary:focus {
+  color: #fff !important;
+  background-color: var(--primary) !important;
+}
+
+.button-secondary:hover {
+  background-color: var(--secondary) !important;
+}
+
+.button-secondary2,
+.button-secondary2:focus {
+  color: #fff !important;
+  background-color: var(--secondary) !important;
+}
+
+.button-secondary2:hover {
+  background-color: var(--primary) !important;
+}
+
+.button-secondary3,
+.button-secondary3:focus {
+  color: #fff !important;
+  background-color: var(--secondary) !important;
+}
+
+.button-secondary3:hover {
+  color: #333333 !important;
+  background-color: #fff !important;
+}
+
+.button-base:disabled,
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-secondary2:disabled,
+.button-secondary3:disabled {
+  color: var(--secondary-foreground) !important;
+  background-color: var(--secondary-disabled) !important;
+}
+
+// .ripple {
+//   background-position: center !important;
+//   transition: background 0.8s !important;
+// }
+// .ripple:hover {
+//   background: #47a7f5 radial-gradient(circle, transparent 1%, #47a7f5 1%) center/15000% !important;
+// }
+// .ripple:active {
+//   background-color: #6eb9f7 !important;
+//   background-size: 100% !important;
+//   transition: background 0s !important;
+// }

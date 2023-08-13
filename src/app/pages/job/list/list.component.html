@@ -1,0 +1,100 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList">
+    <ct-page-header-title>
+        <span [translate]="'menu.admin-management.job'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <mat-toolbar style="background-color: #f5f5f5;">
+            <div class="table-toolbar width-100">
+                <button mat-raised-button (click)="loadDataSource()">
+                    <mat-icon>refresh</mat-icon>
+                    <mat-label [translate]="'action.refresh'">Refresh</mat-label>
+                </button>
+                <br>
+                <span class="fill-remaining-space"></span>
+            </div>
+            
+        </mat-toolbar>
+        <div class="row margin-top-10">
+            <div class="col-lg-3">
+                <ct-search class="col-lg-6 margin-top-10" [control]="valueForm"
+                    placeholder="{{'label.name' | translate}}">
+                </ct-search>
+                
+            </div>
+            <div class="col-lg-5">
+                <ct-search class="col-lg-6 margin-top-10" [control]="labelForm"
+                placeholder="{{'job.label' | translate}}">
+                </ct-search>
+                
+            </div>
+        </div>
+        
+            
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="mat-elevation-z8">
+
+            <mat-table [dataSource]="dataSource.data" matSort>
+                <!-- Checkbox Column default -->
+                <ng-container matColumnDef="select">
+                    <mat-header-cell *matHeaderCellDef>
+                        <mat-checkbox (change)="$event ? masterToggle() : null" [checked]="hasValue() && isAllSelected()"
+                            [indeterminate]="hasValue() && !isAllSelected()">
+                        </mat-checkbox>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                        <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? onToggleSelect(row) : null"
+                            [checked]="isSelected(row)">
+                        </mat-checkbox>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="name">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.name'">name</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label><b>{{element.id}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="label">
+                    <mat-header-cell *matHeaderCellDef >
+                        <mat-label [translate]="'job.label'">Reason</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label>{{element.label}}</mat-label>
+                        <span class="margin-left-5"></span>
+                        <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="primary">person</mat-icon>
+                    </mat-cell>
+                </ng-container>
+                
+               
+                <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef>
+                        <mat-label [translate]="'label.actions'">Actions</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                        <button mat-icon-button  (click)="onEdit(row)"
+                          matTooltip="{{'action.edit-label' | translate }}" matTooltipPosition="above" [disabled]="!isSuperadmin">
+                          <mat-icon *ngIf="isSuperadmin" color="accent">edit</mat-icon>
+                          <mat-icon *ngIf="!isSuperadmin" color="disabled">edit</mat-icon>
+
+                        </button>
+                        <button mat-icon-button  (click)="onDetails(row)"
+                          matTooltip="{{'project.details' | translate }}" matTooltipPosition="above">
+                          <mat-icon color="base">not_listed_location</mat-icon>
+            
+                        </button>
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClicked(row)"
+                    [ngClass]="{ 'selected': isSelected(row), 'selected-hover': !isSelected(row)}">
+                </mat-row>
+            </mat-table>
+            <mat-paginator [length]="dataSource.totalCount" showFirstLastButtons>
+            </mat-paginator>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

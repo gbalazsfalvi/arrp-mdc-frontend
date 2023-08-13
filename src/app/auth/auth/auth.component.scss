@@ -1,0 +1,82 @@
+
+.login-container {
+  color: white;
+  padding: 20px;
+  background-size: cover;
+  width: 100%;
+  height: 100%;
+  // background-image: url("../../assets/images/login/crypttalk_inuse.jpg");
+  // background-image: url("../../assets/#{$login-background}");
+  background-color: whitesmoke;
+  background-repeat: no-repeat;
+  display: block;
+  position: absolute;
+  z-index: 1;
+  -webkit-transform: translate(0%, 0%);
+  transform: translate(0%, 0%);
+}
+
+.login-page-container {
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+}
+
+.logo {
+  content: url("../../../assets/arkep.png");
+  max-width: 300px !important;
+  max-height: 300px !important;
+  vertical-align: middle;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  // background-image: url("../../assets/#{$login-mask}");
+  // background: rgba(32, 74, 104, 0.666);
+  // background: rgba(18, 47, 73, 0.666);
+  z-index: -1;
+  transition: background 0.3s ease;
+  transition-property: background;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+  transition-delay: 0s;
+}
+
+
+.copyright {
+  padding: 20px;
+  font-size: 0.8em;
+  color: var(--primary) !important;
+  text-align: center;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  cursor: pointer;
+  span {
+    color: var(--primary);
+    margin-left: 5px;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: -moz-none;
+    -o-user-select: none;
+    user-select: none;
+  }
+}

@@ -1,0 +1,16 @@
+<h2 mat-dialog-title class="text-center">{{deleteTitle}}</h2>
+<mat-dialog-content class="text-center">
+  <mat-label [translate]="'warning.delete-dialog.sure-questions'">Are you sure you want to delete the
+    selected rows?</mat-label>
+</mat-dialog-content>
+<hr>
+<mat-dialog-actions class="center">
+  <div class="dialog-buttons">
+    <button mat-raised-button class="button-upper-case" [mat-dialog-close]="false">
+      <mat-label [translate]="'action.no'">No</mat-label>
+    </button>
+    <button mat-raised-button class="button-upper-case" color="primary" [mat-dialog-close]="true">
+      <mat-label [translate]="'action.yes'">Yes</mat-label>
+    </button>
+  </div>
+</mat-dialog-actions>

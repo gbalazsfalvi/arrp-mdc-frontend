@@ -1,0 +1,24 @@
+<mat-form-field appearance="outline" class="width-100" [ngClass]="{'no-editable': !editable}">
+  <mat-label [translate]="name"> Name</mat-label>
+  <input matInput type="number" placeholder="{{name | translate}}" [formControl]="control" [min]="minLength" [max]="maxLength"
+    (change)="onSelectChange($event)" (keyup)="onSelectChange($event)" [required]="isRequired">
+  <mat-hint *ngIf="total"><strong [translate]="'notification.reseller.user-limit-label'"
+      [translateParams]="{new: new,original:original,total:total}"></strong> </mat-hint>
+  <mat-error *ngIf="control.hasError('required')" [translate]="'warning.inputfield.required'">
+    You must enter a value
+  </mat-error>
+  <mat-error *ngIf="control.hasError('minlength') && !control.hasError('required')"
+    [translate]="'warning.inputfield.validator.min-length'" [translateParams]="{min: minLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError('maxlength')  && !control.hasError('required')"
+    [translate]="'warning.inputfield.validator.max-length'" [translateParams]="{max: maxLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError('min')" [translate]="'warning.inputfield.validator.min-value'">
+    The value is lower than the minimum
+  </mat-error>
+  <mat-error *ngIf="control.hasError('max')" [translate]="'warning.inputfield.validator.max-value'">
+    The value is lower than the minimum
+  </mat-error>
+</mat-form-field>

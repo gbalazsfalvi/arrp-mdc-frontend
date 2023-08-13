@@ -1,0 +1,140 @@
+
+
+.header-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0px;
+  // padding-top: 36px;
+}
+
+.header-image-wrapper .bg-anime {
+  -webkit-animation-name: MOVE-BG;
+  -webkit-animation-duration: 15s;
+  -webkit-animation-timing-function: ease-in-out;
+  -webkit-animation-iteration-count: infinite;
+  -webkit-animation-direction: alternate;
+  -moz-animation-name: MOVE-BG;
+  -moz-animation-duration: 15s;
+  -moz-animation-timing-function: ease-in-out;
+  -moz-animation-iteration-count: infinite;
+  -moz-animation-direction: alternate;
+  -ms-animation-name: MOVE-BG;
+  -ms-animation-duration: 15s;
+  -ms-animation-timing-function: ease-in-out;
+  -ms-animation-iteration-count: infinite;
+  -ms-animation-direction: alternate;
+  animation-name: MOVE-BG;
+  animation-duration: 15s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.header-image-wrapper .bg {
+  width: 110%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  // background-image: url(../assets/images/home/homepage.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.header-image-wrapper .mask {
+  background: rgba(0, 0, 0, 0.534);
+  background-image: url("../assets/images/home/mask.png");
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+@keyframes MOVE-BG {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-7%);
+  }
+}
+
+.header-image-wrapper .header-image-content.home-page {
+  max-height: 180px;
+}
+
+.header-image-wrapper .header-image-content.offset-bottom {
+  padding-bottom: 80px;
+  height: 180px;
+}
+
+.header-image-wrapper .header-image-content {
+  position: relative;
+  color: #fff;
+  z-index: 1;
+  box-sizing: border-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.header-image-wrapper .header-image-content .title {
+  font-size: 40px;
+  text-transform: uppercase;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.header-image-wrapper .header-image-content .desc {
+  margin: 0;
+  font-size: 24px;
+  font-style: italic;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.mt-4,
+.my-4 {
+  margin-top: 1.5rem !important;
+}
+
+.anime {
+  -webkit-animation-name: ANIME-BG;
+  -webkit-animation-duration: 15s;
+  -webkit-animation-timing-function: ease-in-out;
+  -webkit-animation-iteration-count: infinite;
+  -webkit-animation-direction: alternate;
+  -moz-animation-name: ANIME-BG;
+  -moz-animation-duration: 15s;
+  -moz-animation-timing-function: ease-in-out;
+  -moz-animation-iteration-count: infinite;
+  -moz-animation-direction: alternate;
+  -ms-animation-name: ANIME-BG;
+  -ms-animation-duration: 15s;
+  -ms-animation-timing-function: ease-in-out;
+  -ms-animation-iteration-count: infinite;
+  -ms-animation-direction: alternate;
+  animation-name: ANIME-BG;
+  animation-duration: 15s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes ANIME-BG {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-7%);
+  }
+}

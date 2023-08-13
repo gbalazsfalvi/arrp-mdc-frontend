@@ -1,0 +1,9 @@
+<div class="mat-list-container">
+  <mat-label *ngIf="label" [translate]="label" class="mat-label-min"></mat-label>
+  <mat-list class="margin-top-10 margin-bottom-15">
+    <mat-list-item *ngFor="let label of labels" class="margin-bottom-5 margin-top-4">
+      <mat-icon *ngIf="icon" color="primary">{{icon}}</mat-icon>
+      <mat-label class="primary-color">{{label}}</mat-label>
+    </mat-list-item>
+  </mat-list>
+</div>

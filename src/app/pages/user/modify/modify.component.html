@@ -1,0 +1,61 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList" [allowNavigateBack]="true" (navigateBack)="navigateToParent()">
+    <ct-page-header-title>
+        <span [translate]="'user.edit-form.title'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <form [formGroup]="userFormGroup">
+            <div class="border-block margin-10">
+                <h2 [translate]="'user.edit-form.title'">Admin details</h2>
+                <h3>CSAK OFFLINE!!!!!</h3>
+                <div class="row">
+                    <div class="col-lg-5">
+                        <ct-input-text class="margin-top-10 no-editable" [control]="userFormGroup.controls.id"
+                            name="ID">
+                        </ct-input-text>
+                        <ct-input-text class="margin-top-10" [control]="userFormGroup.controls.firstName"
+                            name="label.first-name">
+                        </ct-input-text>
+
+                        <ct-input-text class="margin-top-10" [control]="userFormGroup.controls.lastName"
+                            name="label.last-name">
+                        </ct-input-text>
+                        <ct-input-text class="margin-top-10  " [control]="userFormGroup.controls.job" name="label.job">
+                        </ct-input-text>
+                        <ct-input-number class="margin-top-10 " [control]="userFormGroup.controls.jobGrade"
+                            name="label.job-grade">
+                        </ct-input-number>
+
+
+                    </div>
+                    <div class="col-lg-5">
+
+                        <ct-select-box class="margin-top-10" [control]="userFormGroup.controls.sex" [list]="sexList"
+                            name="label.sex">
+                        </ct-select-box>
+                        <ct-input-number class="margin-top-10  " [control]="userFormGroup.controls.warning"
+                            name="label.warning">
+                        </ct-input-number>
+                        <ct-input-text class="margin-top-10  " [control]="userFormGroup.controls.dateOfBirth"
+                            name="label.dateOfBirth">
+                        </ct-input-text>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="stepper-buttons button-margin">
+            <span class="margin-right-5">
+                <button mat-flat-button color="warn" (click)="navigateToParent()">
+                    <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+                </button>
+            </span>
+            <span class="margin-right-5">
+                <button [disabled]=this.userFormGroup.invalid mat-flat-button color="primary" (click)="onSave()">
+                    <mat-label [translate]="'action.save'">Create</mat-label>
+                </button>
+            </span>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

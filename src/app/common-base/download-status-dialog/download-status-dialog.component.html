@@ -1,0 +1,18 @@
+<h1 mat-dialog-title [translate]="'action.export'" class="text-center width-100">Export</h1>
+<div mat-dialog-content class="text-center">
+  <span [translate]="'label.download-in-progress'">Download in progress
+    Please wait!</span>
+
+  <div class="width-100 text-center margin-top-15" *ngIf="observable$ | async as download">
+    <span *ngIf="download.loadedSize > 0"
+      class="secondary-color">{{download.loadedSizeLabel}}/{{download.totalSizeLabel}}</span>
+    <mat-progress-bar [mode]="download?.state === 'PENDING' ? 'indeterminate' : 'determinate'"
+      [value]="download?.progress">
+    </mat-progress-bar>
+    <!-- <span *ngIf="download.loadedSize > 0 && download?.state === 'DONE'"
+      class="secondary-color">{{download.loadedSizeLabel}}/{{download.totalSizeLabel}}</span>
+    <mat-progress-bar *ngIf="download?.state === 'DONE'" [mode]="download?.state === 'PENDING' ? 'indeterminate' : 'determinate'"
+      [value]="download?.progress">
+    </mat-progress-bar> -->
+  </div>
+</div>

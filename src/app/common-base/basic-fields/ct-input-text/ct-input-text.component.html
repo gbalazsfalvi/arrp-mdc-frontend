@@ -1,0 +1,27 @@
+<mat-form-field appearance="outline" class="width-100" [ngClass]="{'no-editable': !editable}">
+  <mat-label [translate]="name"> Name</mat-label>
+  <mat-icon *ngIf="icon && prefix" matPrefix color="primary">{{icon}}</mat-icon>
+  <mat-icon *ngIf="icon && !prefix" matSuffix color="primary">{{icon}}</mat-icon>
+  <input matInput placeholder="{{name | translate}}" [formControl]="control" [required]="isRequired">
+  <mat-error *ngIf="control.hasError('required')" [translate]="'warning.inputfield.required'">
+    You must enter a value
+  </mat-error>
+  <mat-error *ngIf="control.hasError('pattern')">
+    <mat-label *ngIf="!customErrorText" [translate]="'warning.inputfield.validator.format'"></mat-label>
+    <mat-label *ngIf="customErrorText && !customErrorPattern" [translate]="customErrorText"></mat-label>
+    <mat-label *ngIf="customErrorText && customErrorPattern" [translate]="'warning.inputfield.validator.format'">
+    </mat-label>
+  </mat-error>
+  <mat-error *ngIf="control.hasError('minlength') && !control.hasError('required')"
+    [translate]="'warning.inputfield.validator.min-length'" [translateParams]="{min: minLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError('maxlength')  && !control.hasError('required')"
+    [translate]="'warning.inputfield.validator.max-length'" [translateParams]="{max: maxLength}">
+    Error
+  </mat-error>
+  <mat-error *ngIf="control.hasError(customErrorPattern)  && !control.hasError('required')"
+    [translate]="customErrorText">
+    Error
+  </mat-error>
+</mat-form-field>

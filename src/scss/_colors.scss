@@ -1,0 +1,105 @@
+.primary-background {
+  background-color: var(--primary);
+}
+
+.primary-active-background {
+  background-color: var(--primary-active);
+}
+
+.primary-light-background {
+  background-color: var(--primary-light);
+}
+
+.secondary-background {
+  background-color: var(--secondary);
+}
+
+.secondary-active-background {
+  background-color: var(--secondary-active);
+}
+
+.white-background {
+  background-color: white;
+}
+
+.base-background {
+  background-color:  var(--base-color);
+}
+
+.dimmed-background {
+  background-color: var(--dimmed-color);
+}
+
+.base-color {
+  color:  var(--base-color);
+}
+
+.primary-light-color {
+  color: var(--primary-light);
+}
+
+.primary-color {
+  color: var(--primary);
+}
+
+.primary-active-color {
+  color: var(--primary-active);
+}
+
+.secondary-color {
+  color: var(--secondary);
+}
+
+.secondary-active-color {
+  color: var(--secondary-active);
+}
+
+.secondary-light-color {
+  color: var(--secondary-light);
+}
+
+.secondary-light-background {
+  background-color: var(--secondary-light);
+}
+
+.danger-color {
+  color: var(--danger);
+}
+
+.danger-background {
+  background-color: var(--danger);
+}
+
+.warning-color {
+  color: var(--warning);
+}
+
+.warning-background {
+  background-color: var(--warning);
+}
+
+.white-color {
+  color: white;
+}
+
+.remove-li-decorations {
+  list-style-type: none;
+}
+
+.gold-color {
+  background-image: linear-gradient(
+    to right,
+    var(--primary-active) 22%,
+    var(--primary-light) 45%,
+    var(--primary-light) 50%,
+    var(--primary) 55%,
+    var(--primary-active) 78%
+  );
+  color: transparent;
+  background-clip: text;
+  font-weight: bold;
+}
+
+.dimmed-color {
+  color: var(--dimmed-color);
+}

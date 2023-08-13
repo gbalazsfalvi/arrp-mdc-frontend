@@ -1,0 +1,38 @@
+$app-custom-primary: (
+  100: var(--primary-light),
+  500: var(--primary),
+  // $secondary
+  700: var(--primary-active),
+  // $secondary-active
+  contrast:
+    (
+      100: $dark-primary-text,
+      500: $light-primary-text,
+      700: $light-primary-text,
+    ),
+);
+
+$app-custom-secondary: (
+  100: var(--secondary-light),
+  500: var(--secondary),
+  // $primary
+  700: var(--secondary-active),
+  // $primary-active
+  contrast:
+    (
+      100: $dark-primary-text,
+      500: $light-primary-text,
+      700: $light-primary-text,
+    ),
+);
+
+$app-custom-warn: (
+  100: rgb(var(--danger-rgb), 0.9),
+  500: var(--danger),
+  700: var(--danger-active),
+  contrast: (
+    100: $dark-primary-text,
+    500: $light-primary-text,
+    700: $light-primary-text,
+  ),
+);

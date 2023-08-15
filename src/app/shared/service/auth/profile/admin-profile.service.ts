@@ -7,7 +7,7 @@ import { AdminProfile, AdminProfileModel } from './admin-profiles';
   providedIn: 'root'
 })
 export class AdminProfileService {
-  
+
   profileModel: AdminProfileModel;
   constructor() {
     this.profileModel = new AdminProfileModel();
@@ -28,20 +28,20 @@ export class AdminProfileService {
     this.profileModel = new AdminProfileModel();
     resetStores();
   }
-  public isVeryBig(){
+  public isVeryBig() {
     return this.profileModel.role == 10;
   }
   public getRole() {
     return this.profileModel.role;
   }
 
-  public isSuperAdmin(){
+  public isSuperAdmin() {
     return this.profileModel.role == 10 || this.profileModel.role == 8;
   }
-  public isTucsok(){
-    return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6 ;
+  public isTucsok() {
+    return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6;
   }
-  public isBirka(){
+  public isBirka() {
     return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6 || this.profileModel.role == 4;
   }
 
@@ -51,6 +51,10 @@ export class AdminProfileService {
 
   public getUsername(): string {
     return this.profileModel.username;
+  }
+
+  public getJob(): string {
+    return this.profileModel.job;
   }
   public getAuthOtp(): string {
     return this.profileModel.authOtp;

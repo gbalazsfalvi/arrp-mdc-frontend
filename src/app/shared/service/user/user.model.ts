@@ -9,6 +9,7 @@ import { UserState } from './user.store';
 
 export interface User extends Identifiable<UserState> {
   id?: string;
+  idToShow?: string;
   firstName?: string;
   lastName?: string;
   money?: number;
@@ -20,6 +21,8 @@ export interface User extends Identifiable<UserState> {
   dateOfBirth?: string;
   sex?: string;
   warning?: number;
+  licenses?: string[];
+  phoneNumber?: string;
 }
 export function toUsers(dtos: UserDTO[]): User[] {
   return dtos.map(dto => toUser(dto));
@@ -30,7 +33,7 @@ export function toUser(userDTO: UserDTO): User {
     firstName: userDTO.firstName,
     lastName: userDTO.lastName,
     money: userDTO.money,
-    bank:userDTO.bank,
+    bank: userDTO.bank,
     robankle: userDTO.bank,
     group: userDTO.group,
     permissionLevel: userDTO.permissionLevel,
@@ -38,7 +41,10 @@ export function toUser(userDTO: UserDTO): User {
     jobGrade: userDTO.jobGrade,
     dateOfBirth: userDTO.dateOfBirth,
     sex: userDTO.sex,
-    warning: userDTO.warning
+    warning: userDTO.warning,
+    licenses: userDTO.licenses,
+    phoneNumber: userDTO.phoneNumber,
+    idToShow: userDTO.identifier.slice(0, 16)
   } as User;
 }
 

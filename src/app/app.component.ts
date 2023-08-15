@@ -55,7 +55,7 @@ export class AppComponent extends BaseComponent implements OnInit {
     const currentLanguage = localStorage.getItem('locale') || environment.defaultLanguage;
     this.translate.use(currentLanguage);
     this.translate.get('brand.title').subscribe((text: string) => {
-      const titleMessage = 'AR Admin'
+      const titleMessage = 'MDT Admin'
       this.title.setTitle(titleMessage);
     });
   }

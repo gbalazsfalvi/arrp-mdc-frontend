@@ -4,7 +4,7 @@
     <mat-toolbar class="white-background" style="position: absolute; z-index: 2;">
       <mat-toolbar-row>
         <img class="logo-horizontal margin-right-5" alt="Logo">
-        AR - Admin panel
+        AR - MDT panel
 
       </mat-toolbar-row>
 
@@ -35,7 +35,7 @@
         <span class="timer"><small>{{ timer | date: 'mm:ss' }}</small></span>
         <span><small>{{getAdminUsername}}</small></span>
 
-        <app-change-lang [showTitle]="true"></app-change-lang>
+        <!-- <app-change-lang [showTitle]="true"></app-change-lang> -->
         <app-change-theme [options]="options$ | async" (themeChange)="themeChangeHandler($event)">
         </app-change-theme>
         <button color="primary" mat-icon-button [matMenuTriggerFor]="menu">
@@ -69,6 +69,6 @@
     American Reality &copy; Benton
   </div>
   <div class="text-right white-color">
-    <small>Admin Panel</small>
+    <small>MDT Panel</small>
   </div>
 </div>

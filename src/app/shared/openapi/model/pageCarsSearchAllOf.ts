@@ -24,5 +24,13 @@ export interface PageCarsSearchAllOf {
      * Description to any object with pattern, maximum length is 255. 
      */
     carname?: string;
+    /**
+     * Description to any object with pattern, maximum length is 255. 
+     */
+    firstName?: string;
+    /**
+     * Description to any object with pattern, maximum length is 255. 
+     */
+    lastName?: string;
 }
 

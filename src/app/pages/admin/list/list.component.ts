@@ -39,7 +39,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
 
   initColumns(): string[] {
-    return ['select', 'id', 'username', 'fullName', 'role', 'email', 'created', 'actions'];
+    return ['select', 'id', 'username', 'fullName', 'role', 'created', 'actions'];
   }
 
   initColumnsOnDevice(): string[] {
@@ -86,16 +86,30 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
     this.savePage();
     this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
   }
-
+  copyMessage(val: string) {
+    const selBox = document.createElement('textarea');
+    selBox.style.position = 'fixed';
+    selBox.style.left = '0';
+    selBox.style.top = '0';
+    selBox.style.opacity = '0';
+    selBox.value = val;
+    document.body.appendChild(selBox);
+    selBox.focus();
+    selBox.select();
+    document.execCommand('copy');
+    document.body.removeChild(selBox);
+    this.notify.successMessage("Sikeresen vágólapra másolva");
+  }
   reset(element: Admin) {
     this.loaderService.load(true);
 
     const unblockSub = this.service.reset(element.id).subscribe((response) => {
-      alert('Generált jelszó: '+ response.generatedPassword)
+      alert('Generált jelszó: ' + response.generatedPassword)
       const successMessage = this.translate.instant('notification.admin.reset.success');
       this.notify.successMessage(successMessage);
       this.loadDataSource();
       this.service.removeAllActive();
+      this.copyMessage(response.generatedPassword)
     },
       () => {
         const contactAdminOnError = this.translate.instant('notification.global.alert.contact-admin');
@@ -130,7 +144,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
   disableInRowIfLoggedAdmin(admin: Admin) {
 
-    return this.profileService.getAdminId() === admin.id || !this.isVeryBig;
+    return admin.role == 10 || this.profileService.getAdminId() === admin.id || !this.isSuperAdmin;
   }
   onRowClicked(row) {
     if (!this.disableInRowIfLoggedAdmin(row)) {

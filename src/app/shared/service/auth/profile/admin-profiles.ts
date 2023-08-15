@@ -14,6 +14,7 @@ export interface AdminProfile {
   ownedPermissions?: OwnedPermission[];
   language?: string;
   theme?: string;
+  job?: string;
 }
 
 const STORAGE_KEY = 'adminProfile';
@@ -32,6 +33,7 @@ export class AdminProfileModel {
   language: string;
   theme: string;
   role: number;
+  job?: string;
 
 
   constructor() {
@@ -56,11 +58,12 @@ export class AdminProfileModel {
       ownedPermissions: this.ownedPermissions,
       language: this.language,
       theme: this.theme,
-      role: this.role
+      role: this.role,
+      job: this.job
     });
   }
 
-  public save(adminProfile: AdminProfile) {    
+  public save(adminProfile: AdminProfile) {
     Object.assign(this, adminProfile);
     this.saveToSession();
   }
@@ -84,6 +87,7 @@ export class AdminProfileModel {
     this.language = undefined;
     this.theme = undefined;
     this.role = undefined;
+    this.job = undefined;
   }
 
   isBase64(str): boolean {

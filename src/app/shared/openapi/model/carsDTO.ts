@@ -28,5 +28,13 @@ export interface CarsDTO {
      * Description to any object with pattern, maximum length is 255. 
      */
     carname?: string;
+    /**
+     * Normal string name with numbers and mostly UTF-8 characters.
+     */
+    firstName?: string;
+    /**
+     * Normal string name with numbers and mostly UTF-8 characters.
+     */
+    lastName?: string;
 }
 

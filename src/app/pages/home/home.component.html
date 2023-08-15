@@ -12,83 +12,59 @@
 <div class="main-page-content margin-top-10 margin-bottom-10">
   <div class="content-page">
     <br>
-    <h1 style="text-align: center;">Köszöntelek az AR Admin Panel oldalon</h1>
+    <h1 style="text-align: center;">Köszöntelek az AR Rendvédelmi Panel oldalon</h1>
     <!-- <app-project-list></app-project-list> -->
-    <div style="display: flex;flex-direction: row;width:100%">
+
+    <div style="display: flex;flex-direction: row;width:100%; margin-top: 10px;">
+      <mat-card style="width: 100%;">
+        <mat-card-title>Leírás</mat-card-title>
+        <mat-card-subtitle>Az oldal az American Reality rendvédelmi szerveinek készült.</mat-card-subtitle>
+        <mat-card-content>
+          <p>Az oldal használata értelemszerű. Több ,hierarchikus jogosultsági szint lett felvéve. Ezek a következők:
+          </p>
+          <ul>
+            <li><b> DEV</b> - Az oldal fejlesztő(i), karbantartók - rendszergazdák
+            </li>
+            <li><b> Adminisztrátor </b> - Az oldal adminisztratív részéért felelős személyek, feladatuk a leaderek
+              kinevezése, menedzselése.</li>
+            <li><b>Leader</b> - Saját frakcióját tudja menedzselni, részletes adatok megtekintésére alkalmas.</li>
+            <li><b>Szerkesztő</b> - Büntetőpontokat képes törölni, alapvető dolgok szerkesztésére képes. A városlakók
+              adatait korlátozottan látja.</li>
+            <li><b>Tag</b> - Csak megtekintés, alapvető rendvédelmi feladatok ellátására alkalmas. A városlakók adatait
+              csak a szükséges szintig látja.</li>
+          </ul>
+        </mat-card-content>
+        <mat-card-actions align="end">
+        </mat-card-actions>
+      </mat-card>
+    </div>
+    <div style="display: flex;flex-direction: row;width:100%; margin-top: 10px;">
+      <mat-card style="width: 100%;">
+        <mat-card-title style="color: red;">Szabályzat</mat-card-title>
+        <mat-card-subtitle>A szabályzat nem ismerete nem mentesít a büntetés végrehajtása alól.</mat-card-subtitle>
+        <mat-card-content>
+          <ol>
+            <li>Bármilyen HIBA kihasználása, nem jelentése örökban-t von maga után.</li>
+            <li>TILOS felvenni a rendszerbe 1 hétnél korábban felvett, vagy RANG1 szintű rendvédelmi tagot.</li>
+            <li>Az MDT-ben megszerzett információ magáncélra való felhasználása, annak továbbadása <u><b>szigorúan
+                  tilos!</b></u></li>
+            <li>A belépési adatok továbbadása <u><b>szigorúan tilos, örökban jár érte!</b></u></li>
+            <li>A biztonsági kód továbbadása <u><b>szigorúan tilos, örökban jár érte!</b></u></li>
+
+          </ol>
+          <b>Amennyiben valamelyik szabályt megszegik, kollektíven az adott frakció legalább 1 hónap kitiltást kap az MDT használatáról!</b>
+
+        </mat-card-content>
+        <mat-card-actions align="end">
+        </mat-card-actions>
+      </mat-card>
+    </div>
+    <div style="display: flex;flex-direction: row;width:100%; margin-top: 10px;">
       <mat-card style="width: 100%;">
         <mat-card-title>Online játékosok</mat-card-title>
         <mat-card-subtitle>{{currentNumber}}<br>Összes regisztrált játékos: {{allNumber}}</mat-card-subtitle>
         <mat-card-content>
-          <div class="example-header">
-            <mat-form-field style="margin-right: 20px;">
-              <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Szűrés">
-            </mat-form-field>
-            <button mat-mini-fab color="base" (click)="refreshIcon()" style="opacity: 60%;">
-              <mat-icon>refresh</mat-icon>
-            </button>
-          </div>
-          <div class="example-container mat-elevation-z8">
 
-            <mat-table [dataSource]="dataSource" [class.isMobile]="isMobile" matSort>
-
-              <!-- ID Column -->
-              <ng-container matColumnDef="id">
-                <mat-header-cell *matHeaderCellDef mat-sort-header>ID</mat-header-cell>
-                <mat-cell *matCellDef="let row">
-                  <span class="mobile-label">ID</span>
-                  {{row.id}}
-                </mat-cell>
-              </ng-container>
-
-
-              <!-- Name Column -->
-              <ng-container matColumnDef="name">
-                <mat-header-cell *matHeaderCellDef mat-sort-header> Név </mat-header-cell>
-                <mat-cell *matCellDef="let row">
-                  <span class="mobile-label" [translate]="'label.name'">username</span>
-                  {{row.name}}
-                </mat-cell>
-              </ng-container>
-
-              <!-- Color Column -->
-              <ng-container matColumnDef="identifier">
-                <mat-header-cell *matHeaderCellDef mat-sort-header> License </mat-header-cell>
-                <mat-cell *matCellDef="let row" [style.color]="row.color">
-                  <span class="mobile-label" [translate]="'License'">ID</span>
-                  {{row.identifiers ? row.identifiers[0] : row.identifier}}
-                </mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="ping">
-                <mat-header-cell *matHeaderCellDef mat-sort-header> Ping </mat-header-cell>
-                <mat-cell *matCellDef="let row" [style.color]="row.color"> <span class="mobile-label"
-                    [translate]="'Ping'">Ping</span>
-                  {{row.ping}} </mat-cell>
-              </ng-container>
-              <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-              <mat-row *matRowDef="let row; columns: displayedColumns;">
-              </mat-row>
-            </mat-table>
-
-            <mat-paginator [pageSizeOptions]="[10,25,50,100]"></mat-paginator>
-          </div>
-          <!-- <div class="mat-elevation-z8">
-
-            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-
-         
-              <ng-container matColumnDef="name">
-                <th mat-header-cell *matHeaderCellDef> No. </th>
-                <td mat-cell *matCellDef="let element"> {{element.name}} </td>
-              </ng-container>
-            
-            
-              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-            </table>
-            <mat-paginator [length]="dataSource.length" showFirstLastButtons>
-            </mat-paginator>
-          </div> -->
         </mat-card-content>
         <mat-card-actions align="end">
         </mat-card-actions>

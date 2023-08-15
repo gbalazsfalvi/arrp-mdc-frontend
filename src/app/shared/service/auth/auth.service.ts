@@ -61,6 +61,7 @@ export class AuthService {
         ownedPermissions: response.adminProfile.ownedPermissions,
         language: response.adminProfile.language.toString().toLowerCase(),
         theme: response.adminProfile.theme,
+        job: response.adminProfile.job
       }
       this.profileService.updateProfile(profile);
       return response;

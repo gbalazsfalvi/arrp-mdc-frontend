@@ -4,9 +4,7 @@ import { ListComponent } from './list/list.component';
 
 const routes: Routes = [
     { path: '', component: ListComponent },
-
-
-];
+    { path: ':id', component: ListComponent }];
 
 @NgModule({
     imports: [RouterModule.forChild(routes)],

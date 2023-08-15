@@ -77,14 +77,15 @@
         </ng-container>
         <ng-container matColumnDef="role">
           <mat-header-cell *matHeaderCellDef>
-            <mat-label [translate]="'label.role'">Name</mat-label>
+            <mat-label [translate]="'Jogosultság'">Name</mat-label>
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
-            <span class="mobile-label" [translate]="'label.role'">Role</span>
-            <mat-label>{{element.role == 4 ? 'Birka(1)' : ''}}</mat-label>
-            <mat-label>{{element.role == 6 ? 'Tucsok(2)' : ''}}</mat-label>
-            <mat-label>{{element.role == 8 ? 'SuperBig(3)' : ''}}</mat-label>
-            <mat-label>{{element.role == 10 ? 'VeryBigBig(4)' : ''}}</mat-label>
+            <span class="mobile-label" [translate]="'Jogosultság'">Role</span>
+            <mat-label>{{element.role == 2 ? 'Tag(1)' : ''}}</mat-label>
+            <mat-label>{{element.role == 4 ? 'Szerkesztő(2)' : ''}}</mat-label>
+            <mat-label>{{element.role == 6 ? 'Leader(3)' : ''}}</mat-label>
+            <mat-label>{{element.role == 8 ? 'Adminisztrátor(4)' : ''}}</mat-label>
+            <mat-label>{{element.role == 10 ? 'DEV(5)' : ''}}</mat-label>
 
             <span class="margin-left-5"></span>
           </mat-cell>

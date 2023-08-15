@@ -19,6 +19,7 @@ export interface PageUserSearch {
      */
     value?: string;
     ids?: Array<string>;
+    oneId?: string;
     /**
      * Normal string name with numbers and mostly UTF-8 characters.
      */
@@ -31,6 +32,7 @@ export interface PageUserSearch {
      * Normal string name with numbers and mostly UTF-8 characters.
      */
     job?: string;
+    jobs?: Array<string>;
     admin?: boolean;
 }
 

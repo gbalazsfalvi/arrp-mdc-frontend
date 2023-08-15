@@ -1,14 +1,14 @@
 <div class="login-container" @list>
     <div class="login-page-container" @item>
       <mat-card class="text-center padding-20" style="width: 340px;">
-        <mat-card-title class="secondary-color padding-10" @item>
+        <mat-card-title class="secondary-color padding-20" @item>
           <mat-label [translate]="'login.welcome-text'" [translateParams]="{brand: brand}">
             Welcome to Crypttalk Administration website!
           </mat-label>
         </mat-card-title>
         <img @item alt="horizontal-logo" class="logo margin-bottom-10">
         <router-outlet></router-outlet>
-        <div class="center">
+        <!-- <div class="center">
           <div class="language">
             <mat-icon class="lang-icon" color="primary">language</mat-icon>
             <span *ngIf="changeLangService.getCurrentLanguage() === 'hu'"
@@ -16,9 +16,9 @@
             <span *ngIf="changeLangService.getCurrentLanguage() === 'en'"
               (click)="changeLangService.changeLanguage('hu')">Magyar</span>
           </div>
-        </div>
+        </div> -->
         <div class="copyright base-color">
-          <span @item>Copyright {{vendor}} &copy; {{copyright}}</span>
+          <span style="font-size: 13px;" @item>Copyright <b>{{vendor}}</b> &copy; {{copyright}}</span>
           <!-- <span @item>{{ VERSION }}</span> -->
         </div>
       </mat-card>

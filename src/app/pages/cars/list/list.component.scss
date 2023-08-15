@@ -1,14 +1,14 @@
 @media (min-width: 600px) {
   .mat-column-select {
-    $width: 10%;
+    $width: 6%;
     width: $width !important;
     flex: 0 0 $width !important;
     word-wrap: break-word !important;
     white-space: unset !important;
   }
-
+  
   .mat-column-owner {
-    $width: 30%;
+    $width: 15%;
     width: $width !important;
     flex: 0 0 $width !important;
     word-wrap: break-word !important;

@@ -1,67 +1,21 @@
 @media (min-width: 600px) {
   .mat-column-select {
-    $width: 4%;
+    $width: 6%;
     width: $width !important;
     flex: 0 0 $width !important;
     word-wrap: break-word !important;
     white-space: unset !important;
   }
+
   .mat-column-identifier {
-    $width: 25%;
+    $width: 13%;
     width: $width !important;
     flex: 0 0 $width !important;
     word-wrap: break-word !important;
     white-space: unset !important;
   }
-  .mat-column-firstName {
-    $width: 8%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-  }
-  .mat-column-lastName {
-    $width: 7%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-  }
-  .mat-column-sex {
-    $width: 4%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-  }
-  .mat-column-job {
-    $width: 8%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-  }
-  .mat-column-jobGrade {
-    $width: 5%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-  }
-  .mat-column-jobGrade {
-    $width: 5%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-  }
-  .mat-column-permissionLevel {
-    $width: 5%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-  }
+
+
 }
 
 .example-container {
@@ -95,6 +49,7 @@
     align-items: start;
     padding: 8px 24px;
   }
+
   mat-cell:first-of-type,
   mat-header-cell:first-of-type,
   mat-footer-cell:first-of-type {

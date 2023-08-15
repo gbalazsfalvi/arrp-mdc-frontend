@@ -22,15 +22,16 @@ import { ChangePlateComponent } from '../change-plate/change-plate.component';
 })
 export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
 
-  ownerForm:  FormControl = new FormControl();
+  ownerForm: FormControl = new FormControl();
   plateForm: FormControl = new FormControl();
-
-
+  firstNameForm: FormControl = new FormControl();
+  lastNameForm: FormControl = new FormControl();
+  fixedId = null;
   constructor(
     private service: CarService,
     private dialog: MatDialog,
     private router: Router,
-    
+
     private notify: NotificationService,
     private loaderService: LoaderService,
     private route: ActivatedRoute,
@@ -40,7 +41,7 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
   }
 
   initColumns(): string[] {
-    return ['select', 'owner', 'plate' ,'carname','job' ,'actions'];
+    return ['select', 'owner', 'firstName', 'lastName', 'plate', 'carname', 'job'];
   }
 
   initColumnsOnDevice(): string[] {
@@ -54,27 +55,36 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
-    
+
     // this.onLangChange();
     this.loadDataSource();
+    const fixedId = this.route.snapshot.paramMap.get('id');
+    if (fixedId) {
+      this.ownerForm.setValue(fixedId);
+    }
   }
   searchParams(): PageCarsSearch {
-   
+
     return {
       owner: this.ownerForm.value ? this.ownerForm.value : null,
       plate: this.plateForm.value ? this.plateForm.value : null,
+      firstName: this.firstNameForm.value ? this.firstNameForm.value : null,
+      lastName: this.lastNameForm.value ? this.lastNameForm.value : null,
+
     };
   }
 
   initFilter(): void {
     this.searchControlInit(this.ownerForm);
     this.searchControlInit(this.plateForm);
+    this.searchControlInit(this.lastNameForm);
+    this.searchControlInit(this.firstNameForm);
 
   }
   filterValueChange($event) {
     this.loadDataSource();
   }
-  
+
   disableInRowIfLoggedAdmin(admin: Admin) {
 
     return this.profileService.getAdminId() === admin.id;
@@ -109,7 +119,7 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
         this.loaderService.load(true);
         const ids = cars.map(a => a.id);
 
-        const deleteParSub = this.service.delete({ids}).subscribe((response) => {
+        const deleteParSub = this.service.delete({ ids }).subscribe((response) => {
           this.loaderService.load(false);
 
           if (response.rc === 0) {
@@ -132,7 +142,7 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
     this.subManager.add(dialogSub);
   }
 
-  changePlate(row: Car){
+  changePlate(row: Car) {
     const dialogRef = this.dialog.open(ChangePlateComponent, {
       width: '500px',
       disableClose: true,
@@ -142,7 +152,7 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
       if (result) {
 
         const deleteParSub = this.service.editPlate(
-            {plate: row.id, newPlate: result}
+          { plate: row.id, newPlate: result }
         ).subscribe((response) => {
           this.loaderService.load(false);
 
@@ -165,6 +175,6 @@ export class ListComponent extends BaseList<Car, CarsState, PageCarsSearch> {
     }, () => this.loaderService.load(false));
     this.subManager.add(dialogSub);
   }
-  
+
 
 }

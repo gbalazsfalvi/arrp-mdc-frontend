@@ -51,5 +51,10 @@ export interface UserDTO {
      * Counter quantity.
      */
     warning?: number;
+    /**
+     * Description to any object with pattern, maximum length is 255. 
+     */
+    phoneNumber?: string;
+    licenses?: Array<string>;
 }
 

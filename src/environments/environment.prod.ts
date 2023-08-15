@@ -5,7 +5,7 @@ export const environment = {
   dbSchemaName: 'translatorDb',
   apiBaseUrl: 'service',
   version: 1.0,
-  brand: "Admin Panel",
+  brand: "AR MDT Panel",
   vendor: 'Benton',
   copyright: `2021-${new Date().getFullYear()}`,
 };

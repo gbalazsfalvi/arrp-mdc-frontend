@@ -29,9 +29,9 @@ export interface CreateAdminDTO {
      */
     role: number;
     /**
-     * E-mail address with strict pattern.
+     * Normal string name with numbers and mostly UTF-8 characters.
      */
-    email: string;
+    job?: string;
     /**
      * String password for authentication.
      */

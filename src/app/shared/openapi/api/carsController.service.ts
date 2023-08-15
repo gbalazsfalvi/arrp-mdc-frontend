@@ -34,7 +34,7 @@ import { Configuration }                                     from '../configurat
 })
 export class CarsControllerService {
 
-    protected basePath = 'http://localhost:8080/translator/service';
+    protected basePath = 'http://localhost:8081/translator/service';
     public defaultHeaders = new HttpHeaders();
     public configuration = new Configuration();
     public encoder: HttpParameterCodec;

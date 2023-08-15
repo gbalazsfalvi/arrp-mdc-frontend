@@ -38,6 +38,10 @@ export interface AdminProfile {
      * Role number.
      */
     role?: number;
+    /**
+     * Normal string name with numbers and mostly UTF-8 characters.
+     */
+    job?: string;
     ownedPermissions?: Array<OwnedPermission>;
     /**
      * Password expired boolean value.

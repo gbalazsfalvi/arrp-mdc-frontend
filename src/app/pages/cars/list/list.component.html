@@ -22,13 +22,25 @@
         <div class="row margin-top-10">
             <div class="col-lg-3">
                 <ct-search class="col-lg-6 margin-top-10" [control]="ownerForm"
-                    placeholder="{{'car.owner' | translate}}">
+                    placeholder="{{'Tulaj személyi azonosító' | translate}}">
                 </ct-search>
 
             </div>
-            <div class="col-lg-5">
+            <div class="col-lg-2">
                 <ct-search class="col-lg-6 margin-top-10" [control]="plateForm"
                     placeholder="{{'car.plate' | translate}}">
+                </ct-search>
+
+            </div>
+            <div class="col-lg-3">
+                <ct-search class="col-lg-6 margin-top-10" [control]="firstNameForm"
+                    placeholder="{{'label.first-name' | translate}}">
+                </ct-search>
+
+            </div>
+            <div class="col-lg-3">
+                <ct-search class="col-lg-6 margin-top-10" [control]="lastNameForm"
+                    placeholder="{{'label.last-name' | translate}}">
                 </ct-search>
 
             </div>
@@ -52,6 +64,26 @@
                         </mat-checkbox>
                     </mat-cell>
                 </ng-container>
+                <ng-container matColumnDef="firstName">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.first-name'">FirstName</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.first-name'">FirstName</span>
+                        <mat-label>{{element.firstName}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="lastName">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.last-name'">Name</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.last-name'">Last</span>
+                        <mat-label>{{element.lastName}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
                 <ng-container matColumnDef="owner">
                     <mat-header-cell *matHeaderCellDef mat-sort-header>
                         <mat-label [translate]="'car.owner'">owner</mat-label>
@@ -59,7 +91,7 @@
                     <mat-cell *matCellDef="let element">
                         <span class="mobile-label" [translate]="'car.owner'">username</span>
 
-                        <mat-label><b>{{element.owner}}</b></mat-label>
+                        <mat-label><b>{{element.idToShow}}</b></mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
@@ -95,25 +127,6 @@
                 </ng-container>
 
 
-                <ng-container matColumnDef="actions">
-                    <mat-header-cell *matHeaderCellDef>
-                        <mat-label [translate]="'label.actions'">Actions</mat-label>
-                    </mat-header-cell>
-                    <mat-cell *matCellDef="let row">
-                        <span class="mobile-label" [translate]="'label.actions'">username</span>
-                        <button mat-icon-button (click)="changePlate(row)" matTooltip="{{'action.edit' | translate }}"
-                            matTooltipPosition="above">
-                            <mat-icon color="accent">edit</mat-icon>
-
-                        </button>
-                        <button mat-icon-button (click)="onDeleteRow(row)" matTooltip="{{'action.delete' | translate }}"
-                            matTooltipPosition="above">
-                            <mat-icon color="warn">delete</mat-icon>
-
-                        </button>
-
-                    </mat-cell>
-                </ng-container>
 
                 <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
                 <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClicked(row)"

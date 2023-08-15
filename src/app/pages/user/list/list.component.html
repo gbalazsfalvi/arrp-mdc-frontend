@@ -11,38 +11,38 @@
                     <mat-label [translate]="'action.refresh'">Refresh</mat-label>
                 </button>
                 <br>
-                
+
                 <span class="fill-remaining-space"></span>
             </div>
-            
+
         </mat-toolbar>
         <div class="row margin-top-10">
-            <div class="col-lg-4">
+            <div class="col-lg-2">
                 <ct-search class="col-lg-6 margin-top-10" [control]="identifierForm"
-                    placeholder="ID">
+                    placeholder="{{'Személyi azonosító' | translate}}">
                 </ct-search>
-                
+
             </div>
             <div class="col-lg-2">
                 <ct-search class="col-lg-6 margin-top-10" [control]="firstNameForm"
-                placeholder="{{'label.first-name' | translate}}">
+                    placeholder="{{'label.first-name' | translate}}">
                 </ct-search>
-                
+
             </div>
             <div class="col-lg-2">
                 <ct-search class="col-lg-6 margin-top-10" [control]="lastNameForm"
-                placeholder="{{'label.last-name' | translate}}">
-            </ct-search>
-                
+                    placeholder="{{'label.last-name' | translate}}">
+                </ct-search>
+
             </div>
         </div>
-        
-            
+
+
     </ct-page-content>
     <ct-page-footer>
         <div class="mat-elevation-z8">
 
-            <mat-table [dataSource]="dataSource.data" [class.isMobile]="isMobile"  matSort>
+            <mat-table [dataSource]="dataSource.data" [class.isMobile]="isMobile" matSort>
                 <!-- Checkbox Column default -->
                 <ng-container matColumnDef="select">
                     <mat-header-cell *matHeaderCellDef>
@@ -58,11 +58,11 @@
                 </ng-container>
                 <ng-container matColumnDef="identifier">
                     <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <mat-label>ID</mat-label>
+                        <mat-label>Személyi azonosító</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
                         <span class="mobile-label" [translate]="'ID'">ID</span>
-                        <mat-label><b>{{element.id}}</b></mat-label>
+                        <mat-label><b>{{element.idToShow}}</b></mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
@@ -134,6 +134,32 @@
                         <span class="mobile-label" [translate]="'label.sex'">Sex</span>
                         <mat-label>{{element.sex == 'm' ? 'Férfi' : ''}}</mat-label>
                         <mat-label>{{element.sex == 'f' ? 'Nő' : ''}}</mat-label>
+                        <mat-label>{{element.sex != 'f' && element.sex != 'm' ? 'Ismeretlen' : ''}}</mat-label>
+
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="licenses">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Jogosítványok</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.sex'">Sex</span>
+                        <mat-icon *ngIf="element.licenses.includes('drive')"
+                            matTooltip="{{'Személygépjármű' | translate }}" matTooltipPosition="above" color="accent"
+                            class="fs14 margin-top-5" fontSet="fas" fontIcon="fa-car"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('dmv')" matTooltip="{{'Motor' | translate }}"
+                            matTooltipPosition="above" color="accent" class="fs14 margin-top-5" fontSet="fas"
+                            fontIcon="fa-motorcycle"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('drive_water')" matTooltip="{{'Hajó' | translate }}"
+                            matTooltipPosition="above" color="accent" class="fs14 margin-top-5" fontSet="fas"
+                            fontIcon="fa-ship"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('drive_helicopter')"
+                            matTooltip="{{'Helikopter' | translate }}" matTooltipPosition="above" color="accent"
+                            class="fs14 margin-top-5" fontSet="fas" fontIcon="fa-helicopter"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('drive_helicopter')"
+                            matTooltip="{{'Fegyver' | translate }}" matTooltipPosition="above" color="accent"
+                            class="fs14 margin-top-5" fontSet="fas" fontIcon="fa-fire"></mat-icon>
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
@@ -157,6 +183,16 @@
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
+                <ng-container matColumnDef="phoneNumber">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Telefonszám</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'Telefonszám'">Telefonszám</span>
+                        <mat-label>{{element.phoneNumber ? element.phoneNumber : '-'}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
 
                 <ng-container matColumnDef="actions">
                     <mat-header-cell *matHeaderCellDef>
@@ -164,21 +200,11 @@
                     </mat-header-cell>
                     <mat-cell *matCellDef="let row">
                         <span class="mobile-label" [translate]="'label.actions'">actions</span>
-                        <button mat-icon-button  (click)="onSetMoney(row)" [disabled]="!isSuperadmin"
-                          matTooltip="{{'action.money-off' | translate }}" matTooltipPosition="above">
-                          <mat-icon *ngIf="isSuperadmin" color="warn">money_off</mat-icon>
-                          <mat-icon *ngIf="!isSuperadmin" color="disabled">money_off</mat-icon>
-                        </button>
-                        <button mat-icon-button  (click)="onEdit(row)" [disabled]="!isSuperadmin"
-                          matTooltip="{{'action.edit' | translate }}" matTooltipPosition="above">
-                          <mat-icon *ngIf="isSuperadmin" color="accent">edit</mat-icon>
-                          <mat-icon *ngIf="!isSuperadmin" color="disabled">edit</mat-icon>
-            
-                        </button>
-                        <button mat-icon-button  (click)="onBan(row)" [disabled]="!isTucsok"
-                          matTooltip="{{'action.ban' | translate }}" matTooltipPosition="above">
-                          <mat-icon color="warn">block</mat-icon>
-            
+                        <button mat-icon-button (click)="onCar(row)" [disabled]="!isTucsok"
+                            matTooltip="{{'Járművek' | translate }}" matTooltipPosition="above">
+                            <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5" fontSet="fas"
+                                fontIcon="fa-car-side"></mat-icon>
+
                         </button>
                     </mat-cell>
                 </ng-container>

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source="../translator-backend/springboot/src/main/resources/apis/apis.yaml"
+source="../americanadmin/springboot/src/main/resources/apis/apis.yaml"
 target="src/app/shared/openapi"
 [ -f $target ] && rm $target
 rm -R $target

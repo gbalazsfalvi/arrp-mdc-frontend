@@ -1,42 +1,71 @@
-.mat-column-id {
-    $width: 10%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
+@media (min-width: 600px) {
+    .mat-column-select {
+        $width: 6%;
+        width: $width !important;
+        flex: 0 0 $width !important;
+        word-wrap: break-word !important;
+        white-space: unset !important;
+    }
+
+    .mat-column-identifier {
+        $width: 13%;
+        width: $width !important;
+        flex: 0 0 $width !important;
+        word-wrap: break-word !important;
+        white-space: unset !important;
+    }
+    .mat-column-job {
+        $width: 13%;
+        width: $width !important;
+        flex: 0 0 $width !important;
+        word-wrap: break-word !important;
+        white-space: unset !important;
+    }
+    .mat-column-jobGrade {
+        $width: 6%;
+        width: $width !important;
+        flex: 0 0 $width !important;
+        word-wrap: break-word !important;
+        white-space: unset !important;
+    }
+
 }
-.mat-column-carName {
-    $width: 12%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
+
+.example-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 500px;
+    min-width: 300px;
 }
-.mat-column-identifier {
-    $width: 30%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
+
+.mat-table {
+    overflow: auto;
 }
-.mat-column-model {
-    $width: 12%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
+
+.mobile-label {
+    display: none;
 }
-.mat-column-price {
-    $width: 12%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
-}
-.mat-column-plate {
-    $width: 12%;
-    width: $width !important;
-    flex: 0 0 $width !important;
-    word-wrap: break-word !important;
-    white-space: unset !important;
+
+@media (max-width: 600px) {
+    .mobile-label {
+        width: 110px;
+        display: inline-block;
+        font-weight: bold;
+    }
+
+    .mat-header-row {
+        display: none;
+    }
+
+    .mat-row {
+        flex-direction: column;
+        align-items: start;
+        padding: 8px 24px;
+    }
+
+    mat-cell:first-of-type,
+    mat-header-cell:first-of-type,
+    mat-footer-cell:first-of-type {
+        padding-left: 2px;
+    }
 }

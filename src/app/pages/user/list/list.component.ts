@@ -17,7 +17,6 @@ import { NotificationService } from 'src/app/shared/service/notification.service
 import { User } from 'src/app/shared/service/user/user.model';
 import { UserService } from 'src/app/shared/service/user/user.service';
 import { UserState } from 'src/app/shared/service/user/user.store';
-import { ConfirmUnbanComponent } from '../../banlist/confirm-unban/confirm-unban.component';
 import { ConfirmBanComponent } from '../confirm-ban/confirm-ban.component';
 import { ConfirmSetmoneyComponent } from '../confirm-setmoney/confirm-setmoney.component';
 
@@ -52,7 +51,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
   }
 
   initColumns(): string[] {
-    return ['select', 'identifier', 'firstName', 'lastName','permissionLevel','job','dateOfBirth','sex','money','bank','actions'];
+    return ['select', 'identifier', 'firstName', 'lastName', 'dateOfBirth', 'sex', 'phoneNumber', 'licenses', 'actions'];
   }
 
   initColumnsOnDevice(): string[] {
@@ -70,13 +69,13 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     this.sort.active = 'identifier';
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
-    this.paginator.pageSize = 20;
+    this.paginator.pageSize = 10;
 
     // this.onLangChange();
     this.loadDataSource();
   }
 
-  onEdit(row: User){
+  onEdit(row: User) {
     this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
   }
   onSetMoney(row: User) {
@@ -88,7 +87,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     });
     const dialogSub = dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        
+
         const deleteParSub = this.service.setMoney(
           {
             secCode: 4321,
@@ -116,47 +115,14 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     }, () => this.loaderService.load(false));
     this.subManager.add(dialogSub);
   }
-  onBan(row: User) {
-    const unbanTitle = this.translate.instant('action.ban');
-    const dialogRef = this.dialog.open(ConfirmBanComponent, {
-      width: '500px',
-      disableClose: true,
-      data: row.id
-    });
-    const dialogSub = dialogRef.afterClosed().subscribe(result => {
-      if (result) {
+  onCar(row: User) {
+    this.router.navigate(['cars', row.idToShow]);
 
-        const deleteParSub = this.banService.create(
-          {ban:{
-            id: 'license:'+row.id,
-            reason: result + ' (' + this.profileService.getUsername() + ')'
-          }}
-        ).subscribe((response) => {
-          this.loaderService.load(false);
-
-          if (response.rc === 0) {
-            this.notify.successMessage('notification.ban.create.success');
-
-          } else {
-            this.notify.errorMessage('notification.ban.create.error');
-
-          }
-
-          this.loadDataSource();
-          this.clearSelection();
-        }, () => this.loaderService.load(false));
-        this.subManager.add(deleteParSub);
-      }
-    }, () => {
-      this.loaderService.load(false);
-      this.notify.errorMessage('notification.unban.delete.error');
-    }, () => this.loaderService.load(false));
-    this.subManager.add(dialogSub);
   }
   searchParams(): PageUserSearch {
-   
+
     return {
-      ids: this.identifierForm.value ?  [this.identifierForm.value] : null,
+      oneId: this.identifierForm.value ? this.identifierForm.value : null,
       // admin: true,
       firstName: this.firstNameForm.value ? this.firstNameForm.value : null,
       lastName: this.lastNameForm.value ? this.lastNameForm.value : null,

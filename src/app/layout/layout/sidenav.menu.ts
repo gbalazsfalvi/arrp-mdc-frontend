@@ -14,13 +14,6 @@ export const SIDE_NAV_MENU: NavItem[] = [
     iconName: 'home',
     route: '/home'
   },
-  {
-    displayName: 'Statisztika',
-    fontAwesome: true,
-    iconName: 'fa-chart-bar',
-    route: '/statistics',
-    role: 8,
-  },
   /* {
     displayName: 'menu.search-properties',
     fontAwesome: true,
@@ -41,65 +34,27 @@ export const SIDE_NAV_MENU: NavItem[] = [
     route: '/users'
   },
   {
-    displayName: 'menu.admin-management.banlist',
+    displayName: 'Állomány tagok',
     fontAwesome: true,
-    iconName: 'fa-ban',
-    route: '/banlist',
-    role: 6,
-
+    iconName: 'fa-address-card',
+    route: '/allomany'
   },
   {
-    displayName: 'menu.admin-management.job',
-    fontAwesome: true,
-    iconName: 'fa-user-md',
-    route: '/jobs'
-  },
-  {
-    displayName: 'menu.admin-management.cars',
+    displayName: 'Járművek',
     fontAwesome: true,
     iconName: 'fa-car',
     route: '/cars'
   },
-  {
-    displayName: 'menu.admin-management.carshop',
-    fontAwesome: true,
-    iconName: 'fa-car-side',
-    route: '/car-shop'
-  },
-  {
-    displayName: 'menu.admin-management.bank',
-    fontAwesome: true,
-    iconName: 'fa-piggy-bank',
-    route: '/bank'
-  },
-  {
-    displayName: 'menu.admin-management.inventory',
-    fontAwesome: true,
-    iconName: 'fa-box-open',
-    route: '/inventory',
-  },
+  /*   {
+      displayName: 'menu.admin-management.banlist',
+      fontAwesome: true,
+      iconName: 'fa-ban',
+      route: '/banlist',
+      role: 6,
   
-  {
-    displayName: 'menu.admin-management.duty',
-    fontAwesome: true,
-    iconName: 'fa-chart-line',
-    route: '/duty',
-    role: 10,
-  },
-  {
-    displayName: 'menu.admin-management.pp',
-    fontAwesome: true,
-    iconName: 'fa-money-bill-alt',
-    route: '/premium'
-  },
-  {
-    displayName: 'menu.admin-management.weblog',
-    fontAwesome: true,
-    iconName: 'fa-list-alt',
-    route: '/weblog',
-    role: 8,
-  },
-  
-  
+    }, */
+
+
+
 
 ];

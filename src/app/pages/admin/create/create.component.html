@@ -10,7 +10,6 @@
                 <div class="col-lg-6">
                     <div class="border-block">
                         <h2 [translate]="'admin.create-form.details'">Admin details</h2>
-
                         <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.username"
                             name="label.username" customErrorPattern="adminNameExist">
                         </ct-input-text>
@@ -21,11 +20,13 @@
                         <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.lastName"
                             name="label.last-name">
                         </ct-input-text>
-                        <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.email"
-                            name="label.email">
-                        </ct-input-text>
-                        <ct-select-box class="margin-top-10" [control]="adminFormGroup.controls.permission" [list]="permissionList"
+
+                        <ct-select-box class="margin-top-10" [control]="adminFormGroup.controls.permission"
+                            (changeFunction)="permissionChanged()" [list]="permissionList"
                             name="label.permission-level">
+                        </ct-select-box>
+                        <ct-select-box *ngIf="!isAdmin" class="margin-top-10" [control]="adminFormGroup.controls.job"
+                            [list]="jobList" name="Frakció">
                         </ct-select-box>
                     </div>
                 </div>

@@ -9,6 +9,7 @@ import { BaseResponse } from 'src/app/shared/common/base';
 import { BaseComponent } from 'src/app/shared/common/base-component';
 import { CreateAdminRequest } from 'src/app/shared/openapi';
 import { AdminService } from 'src/app/shared/service/admin/admin.service';
+import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { NotificationService } from 'src/app/shared/service/notification.service';
 import { regexConstants } from 'src/app/shared/validators/regex.constants';
@@ -25,18 +26,34 @@ export class CreateComponent extends BaseComponent implements OnInit {
     firstName: new FormControl(null, [Validators.required, Validators.pattern(regexConstants.name)]),
     lastName: new FormControl(null, [Validators.required, Validators.pattern(regexConstants.name)]),
     permission: new FormControl(null),
-    email: new FormControl(null, [Validators.required, Validators.pattern(regexConstants.emailPattern)]),
+    job: new FormControl(null),
 
   });
 
   sources: string[] = [];
   permissionList = [
-    { name: 'Csotany (1)', value: 4 },
-    { name: 'Tucsok (2)', value: 6},
-    { name: 'SzuperBig (3)', value: 8},
-    { name: 'VeryBigBig (4)', value: 10},
+    { name: 'Tag (1)', value: 2 },
+    { name: 'Szerkesztő (2)', value: 4 },
+    { name: 'Leader (3)', value: 6 },
+    { name: 'Adminisztrátor (4)', value: 8 },
+    { name: 'DEV (5)', value: 10 },
+  ];
+  jobList = [
+    { name: 'Rendőrség', value: 'police' },
+    { name: 'FBI', value: 'fbi' },
+    { name: 'SWAT', value: 'swatty' },
+    { name: 'Noose Police', value: 'noose' },
+    { name: 'Sheriff', value: 'sheriff' },
+    { name: 'Street Patrol Police', value: 'streetpatrol' },
+    { name: 'LS: County Sheriff', value: 'county' },
+    { name: 'San Andreas State Trooper', value: 'sahp' },
+    { name: 'D.O.A', value: 'doa' },
+    { name: 'U.S Rangers', value: 'rangers' },
+    { name: 'C.I.A', value: 'cia' },
 
-  ]; 
+  ];
+  isAdmin = false;
+  jogosultsag = 0;
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -44,7 +61,8 @@ export class CreateComponent extends BaseComponent implements OnInit {
     private translate: TranslateService,
     private notify: NotificationService,
     private dialog: MatDialog,
-    private loaderService: LoaderService
+    private loaderService: LoaderService,
+    private profileService: AdminProfileService
   ) {
     super();
   }
@@ -54,6 +72,30 @@ export class CreateComponent extends BaseComponent implements OnInit {
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.admin', path: '/admins', translate: true },
     ];
+    this.jogosultsag = this.profileService.getRole();
+    if (this.jogosultsag === 10) {
+      this.permissionList = [
+        { name: 'Tag (1)', value: 2 },
+        { name: 'Szerkesztő (2)', value: 4 },
+        { name: 'Leader (3)', value: 6 },
+        { name: 'Adminisztrátor (4)', value: 8 },
+        { name: 'DEV (5)', value: 10 },
+      ];
+    } else if (this.jogosultsag === 8) {
+      this.permissionList = [
+        { name: 'Tag (1)', value: 2 },
+        { name: 'Szerkesztő (2)', value: 4 },
+        { name: 'Leader (3)', value: 6 },
+      ];
+    } else if (this.jogosultsag === 6) {
+      this.permissionList = [
+        { name: 'Tag (1)', value: 2 },
+        { name: 'Szerkesztő (2)', value: 4 },
+      ];
+    } else {
+
+      this.permissionList = [];
+    }
     this.uniqueAdminUsernameValidator();
   }
 
@@ -61,19 +103,29 @@ export class CreateComponent extends BaseComponent implements OnInit {
     this.router.navigate(['../'], { relativeTo: this.route });
   }
 
+  permissionChanged() {
+    if (this.adminFormGroup.get('permission').value.value > 7) {
+      this.isAdmin = true;
+    } else {
+      this.isAdmin = false;
+    }
+  }
+
 
   onSave() {
+    let job = null;
+    if (this.isAdmin) {
+      job = 'ALL'
+    }
     const request: CreateAdminRequest = {
       admin: {
         username: this.adminFormGroup.get('username').value,
         firstName: this.adminFormGroup.get('firstName').value,
         lastName: this.adminFormGroup.get('lastName').value,
-        email: this.adminFormGroup.get('email').value,
         password: 'password',
         role: this.adminFormGroup.get('permission').value.value,
-
+        job: job ? job : this.adminFormGroup.get('job').value.value
       }
-
     };
     this.loaderService.load(true);
     const createSub = this.service.create(request).subscribe((response) => {
@@ -82,8 +134,8 @@ export class CreateComponent extends BaseComponent implements OnInit {
         this.adminFormGroup.reset();
         this.navigateToParent();
         this.loaderService.load(false);
-        alert('Generált jelszó: '+ response.generatedPassword)
-
+        alert('Generált jelszó: ' + response.generatedPassword)
+        this.copyMessage(response.generatedPassword);
       } else {
         this.notify.errorMessageWithRc('notification.admin.create.error', response.rc);
         this.loaderService.load(false);
@@ -93,6 +145,21 @@ export class CreateComponent extends BaseComponent implements OnInit {
       this.loaderService.load(false);
     });
     this.subManager.add(createSub);
+  }
+
+  copyMessage(val: string) {
+    const selBox = document.createElement('textarea');
+    selBox.style.position = 'fixed';
+    selBox.style.left = '0';
+    selBox.style.top = '0';
+    selBox.style.opacity = '0';
+    selBox.value = val;
+    document.body.appendChild(selBox);
+    selBox.focus();
+    selBox.select();
+    document.execCommand('copy');
+    document.body.removeChild(selBox);
+    this.notify.successMessage("Jelszó vágólapra másolva (ctrl + v)");
   }
   uniqueAdminUsernameValidator(): void {
     const control = this.adminFormGroup.get('username');
@@ -115,5 +182,5 @@ export class CreateComponent extends BaseComponent implements OnInit {
 
 
 
-  
+
 }

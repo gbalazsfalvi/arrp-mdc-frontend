@@ -24,4 +24,5 @@ export interface VerifyResponse {
   originalPassword: string;
   password: string;
   uiLanguage: string;
+  job: string;
 }

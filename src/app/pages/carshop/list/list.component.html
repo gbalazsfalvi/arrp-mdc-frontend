@@ -1,6 +1,6 @@
 <ct-base-page [breadcrumbItemList]="breadcrumbItemList">
     <ct-page-header-title>
-        <span [translate]="'menu.admin-management.carshop'"></span>
+        <span [translate]="'Állomány tagok'"></span>
     </ct-page-header-title>
     <ct-page-content>
         <mat-toolbar style="background-color: #f5f5f5;">
@@ -11,87 +11,208 @@
                     <mat-label [translate]="'action.refresh'">Refresh</mat-label>
                 </button>
                 <br>
+
                 <span class="fill-remaining-space"></span>
             </div>
 
         </mat-toolbar>
         <div class="row margin-top-10">
-            <div class="col-lg-6">
-                <ct-search class="col-lg-6 margin-top-10" [control]="ownerForm"
-                    placeholder="Játékos ID">
+            <div class="col-lg-2">
+                <ct-search class="col-lg-6 margin-top-10" [control]="identifierForm"
+                    placeholder="{{'Személyi azonosító' | translate}}">
                 </ct-search>
 
             </div>
-           
+            <div class="col-lg-2">
+                <ct-search class="col-lg-6 margin-top-10" [control]="firstNameForm"
+                    placeholder="{{'label.first-name' | translate}}">
+                </ct-search>
+
+            </div>
+            <div class="col-lg-2">
+                <ct-search class="col-lg-6 margin-top-10" [control]="lastNameForm"
+                    placeholder="{{'label.last-name' | translate}}">
+                </ct-search>
+
+            </div>
+            <div class="col-lg-2">
+                <ct-select-box *ngIf="isSuperadmin" class="margin-top-10" [control]="job" [list]="jobList"
+                    name="Frakció">
+                </ct-select-box>
+            </div>
         </div>
 
 
     </ct-page-content>
     <ct-page-footer>
         <div class="mat-elevation-z8">
-            <mat-table [dataSource]="dataSource.data" matSort [class.isMobile]="isMobile">
+
+            <mat-table [dataSource]="dataSource.data" [class.isMobile]="isMobile" matSort>
                 <!-- Checkbox Column default -->
-
-                <ng-container matColumnDef="id">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <mat-label>ID</mat-label>
-                    </mat-header-cell>
-                    <mat-cell *matCellDef="let element">
-
-                        <mat-label><b>{{element.id}}</b></mat-label>
-                        <span class="margin-left-5"></span>
-                    </mat-cell>
-                </ng-container>
-                <ng-container matColumnDef="carName">
+                <ng-container matColumnDef="select">
                     <mat-header-cell *matHeaderCellDef>
-                        <mat-label>Jármű neve</mat-label>
+                        <mat-checkbox (change)="$event ? masterToggle() : null"
+                            [checked]="hasValue() && isAllSelected()" [indeterminate]="hasValue() && !isAllSelected()">
+                        </mat-checkbox>
                     </mat-header-cell>
-                    <mat-cell *matCellDef="let element">
-
-                        <mat-label><b>{{element.carName}}</b></mat-label>
-                        <span class="margin-left-5"></span>
-                    </mat-cell>
-                </ng-container>
-                <ng-container matColumnDef="model">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <mat-label>MODEL (hash)</mat-label>
-                    </mat-header-cell>
-                    <mat-cell *matCellDef="let element">
-
-                        <mat-label><b>{{element.model}}</b></mat-label>
-                        <span class="margin-left-5"></span>
-                    </mat-cell>
-                </ng-container>
-                <ng-container matColumnDef="plate">
-                    <mat-header-cell *matHeaderCellDef>
-                        <mat-label [translate]="'car.plate'">plate</mat-label>
-                    </mat-header-cell>
-                    <mat-cell *matCellDef="let element">
-                        <mat-label>{{element.plate}}</mat-label>
-                        <span class="margin-left-5"></span>
-                    </mat-cell>
-                </ng-container>
-                <ng-container matColumnDef="price">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <mat-label>Ár</mat-label>
-                    </mat-header-cell>
-                    <mat-cell *matCellDef="let element">
-
-                        <mat-label><b>${{element.price}}</b></mat-label>
-                        <span class="margin-left-5"></span>
+                    <mat-cell *matCellDef="let row">
+                        <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? onToggleSelect(row) : null"
+                            [checked]="isSelected(row)">
+                        </mat-checkbox>
                     </mat-cell>
                 </ng-container>
                 <ng-container matColumnDef="identifier">
                     <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <mat-label>Játékos</mat-label>
+                        <mat-label>Személyi azonosító</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'ID'">ID</span>
+                        <mat-label><b>{{element.idToShow}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="firstName">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.first-name'">FirstName</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.first-name'">FirstName</span>
+                        <mat-label>{{element.firstName}}</mat-label>
+                        <span class="margin-left-5"></span>
+                        <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="primary">person</mat-icon>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="lastName">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.last-name'">Name</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.last-name'">Last</span>
+                        <mat-label>{{element.lastName}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="job">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.job.title'">Job</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.job.title'">Job title</span>
+                        <mat-label>{{element.job}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="jobGrade">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.job.grade'">Job grade</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label>{{element.jobGrade}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="permissionLevel">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.permission-level'">Permission level</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.permission-level'">Job title</span>
+                        <mat-label>{{element.permissionLevel}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="dateOfBirth">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.date-of-birth'">Date of birth</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.date-of-birth'">JDate of birth</span>
+                        <mat-label>{{element.dateOfBirth}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="sex">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.sex'">Sex</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.sex'">Sex</span>
+                        <mat-label>{{element.sex == 'm' ? 'Férfi' : ''}}</mat-label>
+                        <mat-label>{{element.sex == 'f' ? 'Nő' : ''}}</mat-label>
+                        <mat-label>{{element.sex != 'f' && element.sex != 'm' ? 'Ismeretlen' : ''}}</mat-label>
 
-                        <mat-label><b>{{element.identifier}}</b></mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="licenses">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Jogosítványok</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.sex'">Sex</span>
+                        <mat-icon *ngIf="element.licenses.includes('drive')"
+                            matTooltip="{{'Személygépjármű' | translate }}" matTooltipPosition="above" color="accent"
+                            class="fs14 margin-top-5" fontSet="fas" fontIcon="fa-car"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('dmv')" matTooltip="{{'Motor' | translate }}"
+                            matTooltipPosition="above" color="accent" class="fs14 margin-top-5" fontSet="fas"
+                            fontIcon="fa-motorcycle"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('drive_water')" matTooltip="{{'Hajó' | translate }}"
+                            matTooltipPosition="above" color="accent" class="fs14 margin-top-5" fontSet="fas"
+                            fontIcon="fa-ship"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('drive_helicopter')"
+                            matTooltip="{{'Helikopter' | translate }}" matTooltipPosition="above" color="accent"
+                            class="fs14 margin-top-5" fontSet="fas" fontIcon="fa-helicopter"></mat-icon>
+                        <mat-icon *ngIf="element.licenses.includes('drive_helicopter')"
+                            matTooltip="{{'Fegyver' | translate }}" matTooltipPosition="above" color="accent"
+                            class="fs14 margin-top-5" fontSet="fas" fontIcon="fa-fire"></mat-icon>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="money">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.money'">Money</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.money'">Money</span>
+                        <mat-label>{{formatNumber(element.money)}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="bank">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label [translate]="'label.bank'">Bank</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'label.bank'">bank</span>
+                        <mat-label>{{formatNumber(element.bank)}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="phoneNumber">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Telefonszám</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <span class="mobile-label" [translate]="'Telefonszám'">Telefonszám</span>
+                        <mat-label>{{element.phoneNumber ? element.phoneNumber : '-'}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
 
+                <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef>
+                        <mat-label [translate]="'label.actions'">Actions</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                        <span class="mobile-label" [translate]="'label.actions'">actions</span>
+                        <button mat-icon-button (click)="onCar(row)" matTooltip="{{'Járművek' | translate }}"
+                            matTooltipPosition="above">
+                            <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5" fontSet="fas"
+                                fontIcon="fa-car-side"></mat-icon>
+
+                        </button>
+                    </mat-cell>
+                </ng-container>
 
                 <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
                 <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClicked(row)"

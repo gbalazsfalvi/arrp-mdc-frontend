@@ -51,7 +51,7 @@ import { BasePicklistComponent } from './base-picklist/base-picklist.component';
     LanguageSelectComponent,
     DisplayNameComponent,
     BaseScrollListComponent,
-    BasePicklistComponent
+    BasePicklistComponent,
   ],
   imports: [
     SharedModule,
@@ -79,7 +79,7 @@ import { BasePicklistComponent } from './base-picklist/base-picklist.component';
     LanguageSelectComponent,
     DisplayNameComponent,
     BaseScrollListComponent,
-    BasePicklistComponent
+    BasePicklistComponent,
   ],
   providers: [
     { provide: SAVER, useFactory: getSaver }

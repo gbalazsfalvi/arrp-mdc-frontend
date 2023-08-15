@@ -11,14 +11,15 @@ import { NotificationService } from './service/notification.service';
     MaterialModule,
     ReactiveFormsModule,
     FormsModule,
-    TranslateModule
+    TranslateModule,
+
   ],
   exports: [
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
     FormsModule,
-    TranslateModule
+    TranslateModule,
   ],
   declarations: [
   ],

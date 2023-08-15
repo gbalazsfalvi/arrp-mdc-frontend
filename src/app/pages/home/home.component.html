@@ -52,7 +52,8 @@
             <li>A biztonsági kód továbbadása <u><b>szigorúan tilos, örökban jár érte!</b></u></li>
 
           </ol>
-          <b>Amennyiben valamelyik szabályt megszegik, kollektíven az adott frakció legalább 1 hónap kitiltást kap az MDT használatáról!</b>
+          <b>Amennyiben valamelyik szabályt megszegik, kollektíven az adott frakció legalább 1 hónap kitiltást kap az
+            MDT használatáról!</b>
 
         </mat-card-content>
         <mat-card-actions align="end">
@@ -64,6 +65,27 @@
         <mat-card-title>Online játékosok</mat-card-title>
         <mat-card-subtitle>{{currentNumber}}<br>Összes regisztrált játékos: {{allNumber}}</mat-card-subtitle>
         <mat-card-content>
+
+          <!-- <div class="content" role="main">
+            <ckeditor [editor]="Editor" data="<p>Hello from CKEditor5!</p>" (ready)="onReady($event)"
+              (change)="onChange($event)">
+            </ckeditor>
+          </div> -->
+          <h1>TinyMCE 5 Angular Demo</h1>
+          <editor [(ngModel)]="html" [init]="{
+     height: 500,
+     menubar: false,
+     plugins: [
+       'advlist autolink lists link image charmap print preview anchor',
+       'searchreplace visualblocks code fullscreen',
+       'insertdatetime media table paste code help wordcount'
+     ],
+     toolbar:
+       'undo redo | formatselect | bold italic backcolor | \
+       alignleft aligncenter alignright alignjustify | \
+       bullist numlist outdent indent | removeformat | help'
+   }"></editor>
+          <button (click)="addTextBox()">Add Text</button>
 
         </mat-card-content>
         <mat-card-actions align="end">

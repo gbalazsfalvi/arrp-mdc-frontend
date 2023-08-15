@@ -68,7 +68,7 @@ import { MatTreeModule } from '@angular/material/tree';
     MatChipsModule,
     DragDropModule,
     MatButtonToggleModule,
-    MatTreeModule
+    MatTreeModule,
   ],
   exports: [
     MatInputModule,
@@ -103,7 +103,7 @@ import { MatTreeModule } from '@angular/material/tree';
     MatChipsModule,
     DragDropModule,
     MatButtonToggleModule,
-    MatTreeModule
+    MatTreeModule,
   ],
   declarations: [],
   providers: [],

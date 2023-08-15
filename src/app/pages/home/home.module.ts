@@ -5,6 +5,7 @@ import { HomeComponent } from './home.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { ProjectListComponent } from './project-list/project-list.component';
 import { CommonBaseModule } from 'src/app/common-base/common-base.module';
+import { EditorModule } from '@tinymce/tinymce-angular';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import { CommonBaseModule } from 'src/app/common-base/common-base.module';
   imports: [
     HomeRoutingModule,
     SharedModule,
-    CommonBaseModule
+    CommonBaseModule,
+    EditorModule
   ]
 })
 export class HomeModule { }

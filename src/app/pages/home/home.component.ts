@@ -1,28 +1,28 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { BaseComponent } from 'src/app/shared/common/base-component';
 import { UserService } from 'src/app/shared/service/user/user.service';
-import { UserStore } from 'src/app/shared/service/user/user.store';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent extends BaseComponent implements OnInit {
-
+export class HomeComponent extends BaseComponent implements OnInit, OnChanges {
+  html = `Enter text here : <textarea></textarea> <p></p>`;
+  name = "Angular";
+  dataModel = "Hi There";
+  @ViewChild("editor") editor: any;
   displayedColumns = ['id', 'name', 'identifier', 'ping'];
   dataSource: MatTableDataSource<UserData>;
-
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   currentNumber: any;
   allNumber: any;
   allPlayers: any;
   allPlayersList: any;
-
   constructor(private service: UserService) {
     super();
     // Create 100 users
@@ -32,11 +32,17 @@ export class HomeComponent extends BaseComponent implements OnInit {
     // Assign the data to the data source for the table to render
     this.dataSource = new MatTableDataSource(users);
   }
+  ngOnChanges(changes: SimpleChanges): void {
+    throw new Error('Method not implemented.');
+  }
+  
+  addTextBox() {
+    // let content = this.handleSelection();
 
-  /**
-   * Set the paginator and sort after the view init since this component will
-   * be able to query its view for the initialized paginator and sort.
-   */
+    this.html += `<textarea name='text'></textarea>`;
+    console.log(this.html);
+    
+  }
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
     this.sort.active = 'id'

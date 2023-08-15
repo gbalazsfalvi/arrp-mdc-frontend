@@ -6,6 +6,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { ProjectListComponent } from './project-list/project-list.component';
 import { CommonBaseModule } from 'src/app/common-base/common-base.module';
 import { EditorModule } from '@tinymce/tinymce-angular';
+import { RichTextEditorModule } from '@syncfusion/ej2-angular-richtexteditor';
+import { NgxEditorModule } from 'ngx-editor';
 
 
 @NgModule({
@@ -17,7 +19,9 @@ import { EditorModule } from '@tinymce/tinymce-angular';
     HomeRoutingModule,
     SharedModule,
     CommonBaseModule,
-    EditorModule
+    EditorModule,
+    RichTextEditorModule,
+    NgxEditorModule
   ]
 })
 export class HomeModule { }

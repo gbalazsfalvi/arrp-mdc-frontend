@@ -19,7 +19,7 @@ import jsonDoc from './doc';
 })
 export class HomeComponent extends BaseComponent implements OnInit {
   editordoc = jsonDoc;
-
+  html = '<b>fasz</b>'
   editor: Editor;
   toolbar: Toolbar = [
     ['bold', 'italic'],
@@ -112,6 +112,11 @@ export class HomeComponent extends BaseComponent implements OnInit {
       this.dataSource.data = this.allPlayersList;
 
     });
+  }
+  testButton() {
+    console.log(this.html);
+    console.log(this.editor);
+    
   }
 
 }

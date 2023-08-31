@@ -1,0 +1,40 @@
+.mat-column-select {
+    $width: 5%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+}
+
+.image-tooltip {
+    background: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    font-size: 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.image-tooltip:before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    /* Beállított kép szélessége */
+    height: 100px;
+    /* Beállított kép magassága */
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/cf/Eur%C3%B3pai_s%C3%BCn.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-tooltip:hover:before {
+    opacity: 1;
+}

@@ -1,0 +1,154 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList">
+    <ct-page-header-title>
+        <span [translate]="'Büntetési előzmények'"></span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <mat-toolbar style="background-color: #f5f5f5;">
+            <div class="table-toolbar width-100">
+                <button mat-raised-button color="primary" (click)="onCreate()" class="margin-right-10"
+                    [disabled]="!isVeryBig">
+                    <mat-icon>add</mat-icon>
+                    <mat-label [translate]="'action.new'">New</mat-label>
+                </button>
+                <button mat-raised-button (click)="loadDataSource()">
+                    <mat-icon>refresh</mat-icon>
+                    <mat-label [translate]="'action.refresh'">Refresh</mat-label>
+                </button>
+                <span class="fill-remaining-space"></span>
+            </div>
+        </mat-toolbar>
+        <div class="row margin-top-10">
+            <div class="col-lg-2">
+                <ct-search class="col-lg-6 margin-top-10" [control]="searchValueForm"
+                    placeholder="{{'Személyi azonosító' | translate}}">
+                </ct-search>
+            </div>
+            <div class="col-lg-2">
+                <ct-search class="col-lg-6 margin-top-10" [control]="policeSearchValueForm"
+                    placeholder="{{'Eljáró rendőr' | translate}}">
+                </ct-search>
+            </div>
+            <div class="col-lg-2">
+                <ct-search class="col-lg-6 margin-top-10" [control]="jobSearchValueForm"
+                    placeholder="{{'Munka' | translate}}">
+                </ct-search>
+            </div>
+        </div>
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="example-container mat-elevation-z8">
+
+            <mat-table [dataSource]="dataSource.data" matSort>
+                <!-- Checkbox Column default -->
+                <ng-container matColumnDef="select">
+                    <mat-header-cell *matHeaderCellDef>
+                        <mat-checkbox (change)="$event ? masterToggleAdmin(profileService) : null"
+                            [checked]="hasValue()" [indeterminate]="hasValue() && !isAllSelected()">
+                        </mat-checkbox>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                        <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? onToggleSelect(row) : null"
+                            [checked]="isSelected(row)">
+                        </mat-checkbox>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="id">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Személyi szám</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label>{{element.idcard}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="name">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Elkövető neve</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label>{{element.name}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="title">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Helyszín</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label>{{element.title}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="result">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Eredmény</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label>{{element.result}}</mat-label>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="type">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Típus</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <mat-label *ngIf="element.type === 'A'">Helyszíni birság</mat-label>
+                        <mat-label *ngIf="element.type === 'B'">Feljelentés</mat-label>
+                        <mat-label *ngIf="element.type === 'C'">Börtön</mat-label>
+                        <mat-label *ngIf="element.type === 'D'">Állami börtön</mat-label>
+                        <mat-label *ngIf="element.type === 'E'">Egyéb</mat-label>
+
+
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="interventionDate">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>
+                        <mat-label>Eljárás adatok</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let element">
+                        <div class="row">
+                            <mat-label>({{element.policeman}})</mat-label><br>
+                            <div class="col-lg-12"></div>
+                            <ct-display-date [date]="element.interventionDate"></ct-display-date>
+                            <div class="col-lg-12"></div>
+                            <mat-label>{{element.location}}</mat-label><br>
+
+                        </div>
+                        <span class="margin-left-5"></span>
+                    </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef>
+                        <mat-label [translate]="'label.actions'">Actions</mat-label>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row">
+                        <button mat-icon-button (click)="onShow(row)" matTooltip="{{'Részletek' | translate }}"
+                            matTooltipPosition="above">
+                            <mat-icon color="accent">info</mat-icon>
+                        </button>
+                        <button mat-icon-button (click)="onEdit(row)" matTooltip="{{'action.edit' | translate }}"
+                            matTooltipPosition="above">
+                            <mat-icon color="accent">edit</mat-icon>
+                        </button>
+                        <button mat-icon-button (click)="onDeleteRow(row)" matTooltip="{{'action.delete' | translate }}"
+                            matTooltipPosition="above">
+                            <mat-icon color="warn">delete</mat-icon>
+
+                        </button>
+
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onRowClicked(row)"
+                    [ngClass]="{ 'selected': isSelected(row), 'selected-hover': !isSelected(row)}">
+                </mat-row>
+            </mat-table>
+            <mat-paginator [length]="dataSource.totalCount" showFirstLastButtons>
+            </mat-paginator>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

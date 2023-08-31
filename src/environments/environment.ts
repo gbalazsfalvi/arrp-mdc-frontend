@@ -9,7 +9,7 @@ export const environment = {
   dbSchemaName: 'translatorDb',
   apiBaseUrl: 'service',
   version: 1.0,
-  brand: "AR - MDT",
+  brand: "AR - MDC",
   vendor: 'Benton',
   copyright: `2023-${new Date().getFullYear()}`,
 

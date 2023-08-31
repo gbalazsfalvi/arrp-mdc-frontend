@@ -144,13 +144,15 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
   disableInRowIfLoggedAdmin(admin: Admin) {
 
-    return admin.role == 10 || this.profileService.getAdminId() === admin.id || !this.isSuperAdmin;
+    return this.profileService.getAdminId() === admin.id;
   }
+
   onRowClicked(row) {
     if (!this.disableInRowIfLoggedAdmin(row)) {
       super.onRowClicked(row);
     }
   }
+
   onDelete() {
     this.deleteAdmins(this.getSelected());
   }

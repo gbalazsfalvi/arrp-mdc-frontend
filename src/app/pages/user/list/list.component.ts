@@ -117,7 +117,14 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
   }
   onCar(row: User) {
     this.router.navigate(['cars', row.idToShow]);
+  }
 
+  onIntervention(row: User) {
+    this.router.navigate(['intervention', row.idToShow]);
+  }
+
+  onCreateIntervention(row: User) {
+    this.router.navigate(['intervention', row.idToShow, 'create' ]);
   }
   searchParams(): PageUserSearch {
 

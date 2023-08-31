@@ -46,14 +46,14 @@
           <ol>
             <li>Bármilyen HIBA kihasználása, nem jelentése örökban-t von maga után.</li>
             <li>TILOS felvenni a rendszerbe 1 hétnél korábban felvett, vagy RANG1 szintű rendvédelmi tagot.</li>
-            <li>Az MDT-ben megszerzett információ magáncélra való felhasználása, annak továbbadása <u><b>szigorúan
+            <li>Az MDC-ben megszerzett információ magáncélra való felhasználása, annak továbbadása <u><b>szigorúan
                   tilos!</b></u></li>
             <li>A belépési adatok továbbadása <u><b>szigorúan tilos, örökban jár érte!</b></u></li>
             <li>A biztonsági kód továbbadása <u><b>szigorúan tilos, örökban jár érte!</b></u></li>
 
           </ol>
           <b>Amennyiben valamelyik szabályt megszegik, kollektíven az adott frakció legalább 1 hónap kitiltást kap az
-            MDT használatáról!</b>
+            MDC használatáról!</b>
 
         </mat-card-content>
         <mat-card-actions align="end">
@@ -97,14 +97,13 @@
                 </div> -->
               </div>
 
-              <form [formGroup]="form">
-                <div class="editor">
-                  <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
-                  </ngx-editor-menu>
-                  <ngx-editor [editor]="editor" formControlName="editorContent">
-                  </ngx-editor>
-                </div>
-              </form>
+              <div class="editor">
+                <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
+                </ngx-editor-menu>
+                <ngx-editor [editor]="editor" [ngModel]="html">
+                </ngx-editor>
+              </div>
+              <button (click)="testButton()"></button>
 
               <!-- <div class="editor">
                 <ngx-editor [editor]="editor" [(ngModel)]="editordoc">

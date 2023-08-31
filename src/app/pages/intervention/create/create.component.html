@@ -1,0 +1,73 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList" [allowNavigateBack]="true" (navigateBack)="navigateToParent()">
+    <ct-page-header-title>
+        <span>Bűntény hozzáadása</span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <form [formGroup]="adminFormGroup">
+
+
+            <div class="row border-block " style="margin: 5px;">
+
+                <div class="col-lg-6">
+                    <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.idcard"
+                        name="Személyi szám">
+                    </ct-input-text>
+                    <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.name" name="Elkövető neve">
+                    </ct-input-text>
+
+
+                </div>
+                <div class="col-lg-6">
+                    <ct-select-box class="margin-top-10" [control]="adminFormGroup.controls.type" [list]="typeList"
+                        name="Típus">
+                    </ct-select-box>
+                    <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.location" name="Helyszín">
+                    </ct-input-text>
+
+                </div>
+                <div class="col-lg-12">
+                    <hr>
+                </div>
+                <div class="col-lg-6">
+                    <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.title"
+                        name="Bűntény megnevezése">
+                    </ct-input-text>
+                    <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.result"
+                        name="Bűntény kimenetele">
+                    </ct-input-text>
+                    <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.imageLink"
+                        name="Kép hozzáadása (jpg,png) (telefonból is másolható)">
+                    </ct-input-text>
+                </div>
+                <div class="col-lg-6">
+
+                    <ct-input-textarea class="margin-top-10" [control]="adminFormGroup.controls.description"
+                        name="Leírás">
+                    </ct-input-textarea>
+                    <div *ngIf="isImage(adminFormGroup.controls.imageLink.value)">
+                        <p style="color: rgb(61, 83, 16);font-size: 14px;margin: 0 0 0;">Kép előnézet</p>
+                        <img style="height: 30vmin;width:  60vmin;" [src]="adminFormGroup.controls.imageLink.value"
+                            alt="Kiválasztott kép">
+                    </div>
+                </div>
+
+
+
+            </div>
+        </form>
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="stepper-buttons button-margin">
+            <span class="margin-right-5">
+                <button mat-flat-button color="warn" (click)="navigateToParent()">
+                    <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+                </button>
+            </span>
+            <span class="margin-right-5">
+                <button [disabled]=this.adminFormGroup.invalid mat-flat-button color="primary" (click)="onSave()">
+                    <mat-label [translate]="'action.save'">Create</mat-label>
+                </button>
+            </span>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

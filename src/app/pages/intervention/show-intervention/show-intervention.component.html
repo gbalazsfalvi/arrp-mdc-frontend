@@ -1,0 +1,38 @@
+<h2 mat-dialog-title class="text-center">Bűntény</h2>
+<mat-dialog-content class="text-center">
+    <div class="row border-block">
+        <div class="col-lg-6">
+            <p><b>Cím:</b> {{intervention.title}}</p>
+            <p><b>Helyszín:</b> {{intervention.location}}</p>
+            <p><b>Végkimenetel:</b> {{intervention.result}}</p>
+            <div class="col-lg-12">
+                <p><b>Leírás:</b> {{intervention.description}}</p>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <p><b>Elkövető azonosító száma:</b> {{intervention.idcard}}</p>
+            <p><b>Elkövető neve:</b> {{intervention.name}}</p>
+
+            <p><b>Eljáró rendőr:</b> {{intervention.policeman}}</p>
+
+        </div>
+        <div class="col-lg-6">
+
+
+        </div>
+
+    </div>
+    <hr>
+
+    <img  style="height: 30vmin;width:  60vmin;" [src]="intervention.imageLink" alt="Kiválasztott kép">
+    <hr>
+
+</mat-dialog-content>
+<mat-dialog-actions class="center">
+    <div class="dialog-buttons">
+
+        <button mat-raised-button class="button-upper-case" color="primary" [mat-dialog-close]="true">
+            <mat-label>Bezár</mat-label>
+        </button>
+    </div>
+</mat-dialog-actions>

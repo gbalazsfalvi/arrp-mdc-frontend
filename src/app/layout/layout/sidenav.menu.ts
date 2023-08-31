@@ -45,6 +45,18 @@ export const SIDE_NAV_MENU: NavItem[] = [
     iconName: 'fa-car',
     route: '/cars'
   },
+  {
+    displayName: 'Büntetési előzmények',
+    fontAwesome: true,
+    iconName: 'fa-receipt',
+    route: '/intervention'
+  },
+  {
+    displayName: 'Akták',
+    fontAwesome: true,
+    iconName: 'fa-folder-open',
+    route: '/files'
+  },
   /*   {
       displayName: 'menu.admin-management.banlist',
       fontAwesome: true,

@@ -13,7 +13,7 @@ export class LayoutHeaderComponent extends BaseComponent implements OnInit {
   email = 'asd';
   phone1 = '066/123456';
   phone2 = '066/123456';
-  shortName = 'MDT Admin';
+  shortName = 'MDC Admin';
 
   agencyStreet;
   agencyTown;

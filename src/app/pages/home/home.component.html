@@ -33,6 +33,7 @@
             <li><b>Tag</b> - Csak megtekintés, alapvető rendvédelmi feladatok ellátására alkalmas. A városlakók adatait
               csak a szükséges szintig látja.</li>
           </ul>
+          <i>+ 1 jogosultság: <b>Oktató.</b> Lehetősége van hivatalos okmányok kiállítására (mint pl Túsztárgyaló, Akció parancsnok, Helikopter sofőr stb stb ...)</i>
         </mat-card-content>
         <mat-card-actions align="end">
         </mat-card-actions>
@@ -60,61 +61,6 @@
         </mat-card-actions>
       </mat-card>
     </div>
-    <div style="display: flex;flex-direction: row;width:100%; margin-top: 10px;">
-      <mat-card style="width: 100%;">
-        <mat-card-title>Online játékosok</mat-card-title>
-        <mat-card-subtitle>{{currentNumber}}<br>Összes regisztrált játékos: {{allNumber}}</mat-card-subtitle>
-        <mat-card-content>
 
-          <!-- <div class="content" role="main">
-            <ckeditor [editor]="Editor" data="<p>Hello from CKEditor5!</p>" (ready)="onReady($event)"
-              (change)="onChange($event)">
-            </ckeditor>
-          </div> -->
-          <h1>TinyMCE 5 Angular Demo</h1>
-          <!-- <editor [(ngModel)]="html" [init]="{
-     height: 500,
-     menubar: false,
-     plugins: [
-       'advlist autolink lists link image charmap print preview anchor',
-       'searchreplace visualblocks code fullscreen',
-       'insertdatetime media table paste code help wordcount'
-     ],
-     toolbar:
-       'undo redo | formatselect | bold italic backcolor | \
-       alignleft aligncenter alignright alignjustify | \
-       bullist numlist outdent indent | removeformat | help'
-   }"></editor>
-          <button (click)="addTextBox()">Add Text</button> -->
-          <div class="container">
-            <h2 class="title">Full featured editor demo</h2>
-
-            <div class="content">
-              <div class="display">
-                <!-- <div class="logo">
-                  <img src="../assets/ngx-editor.svg" />
-                  <div class="subtitle">Rich Text Editor for angular using ProseMirror</div>
-                </div> -->
-              </div>
-
-              <div class="editor">
-                <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
-                </ngx-editor-menu>
-                <ngx-editor [editor]="editor" [ngModel]="html">
-                </ngx-editor>
-              </div>
-              <button (click)="testButton()"></button>
-
-              <!-- <div class="editor">
-                <ngx-editor [editor]="editor" [(ngModel)]="editordoc">
-                </ngx-editor>
-              </div> -->
-            </div>
-          </div>
-        </mat-card-content>
-        <mat-card-actions align="end">
-        </mat-card-actions>
-      </mat-card>
-    </div>
   </div>
 </div>

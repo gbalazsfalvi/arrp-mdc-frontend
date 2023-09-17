@@ -13,7 +13,7 @@ export class ModifyGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    const hasRole = this.adminProfileService.isVeryBig();
+    const hasRole = this.adminProfileService.isLeader();
     if (hasRole) {
       return true;
     } else {

@@ -42,6 +42,7 @@ export interface AdminProfile {
      * Normal string name with numbers and mostly UTF-8 characters.
      */
     job?: string;
+    trainer?: boolean;
     ownedPermissions?: Array<OwnedPermission>;
     /**
      * Password expired boolean value.

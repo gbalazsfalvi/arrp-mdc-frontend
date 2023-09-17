@@ -51,7 +51,13 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
   }
 
   initColumns(): string[] {
-    return ['select', 'identifier', 'firstName', 'lastName', 'dateOfBirth', 'sex', 'phoneNumber', 'licenses', 'actions'];
+    if(this.profileService?.isLeader()){
+      return ['select', 'identifier', 'firstName', 'lastName', 'dateOfBirth', 'sex', 'phoneNumber', 'licenses', 'actions'];
+
+    }else{
+
+      return ['select', 'identifier', 'firstName', 'lastName', 'dateOfBirth', 'sex', 'licenses', 'actions'];
+    }
   }
 
   initColumnsOnDevice(): string[] {
@@ -61,8 +67,8 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
-    this.isSuperadmin = this.profileService.isSuperAdmin();
-    this.isTucsok = this.profileService.isTucsok();
+    this.isSuperadmin = this.profileService.isAdmin();
+    this.isTucsok = this.profileService.isLeader();
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.user', path: '/users', translate: true }
     ];
@@ -72,6 +78,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     this.paginator.pageSize = 10;
 
     // this.onLangChange();
+    this.initColumns();
     this.loadDataSource();
   }
 

@@ -32,6 +32,7 @@ export interface CreateAdminDTO {
      * Normal string name with numbers and mostly UTF-8 characters.
      */
     job?: string;
+    trainer?: boolean;
     /**
      * String password for authentication.
      */

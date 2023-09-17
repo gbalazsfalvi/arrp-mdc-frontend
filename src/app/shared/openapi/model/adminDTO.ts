@@ -56,5 +56,10 @@ export interface AdminDTO {
      */
     theme?: string;
     ownedPermissions?: Array<OwnedPermission>;
+    /**
+     * Normal string name with numbers and mostly UTF-8 characters.
+     */
+    job?: string;
+    trainer?: boolean;
 }
 

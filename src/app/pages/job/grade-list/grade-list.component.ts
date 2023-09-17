@@ -52,7 +52,7 @@ export class GradeListComponent extends BaseList<JobGrade, JobGradesState, PageJ
   }
 
   initDataSource(): void {
-    this.isSuperAdmin = this.profileService.isSuperAdmin();
+    this.isSuperAdmin = this.profileService.isAdmin();
 
     this.sort.active = 'identifier';
     this.sort.direction = 'asc';

@@ -37,9 +37,14 @@ export interface ModifyAdminDTO {
      */
     lastName?: string;
     /**
+     * Normal string name with numbers and mostly UTF-8 characters.
+     */
+    job?: string;
+    /**
      * Role number.
      */
     role?: number;
+    trainer?: boolean;
     /**
      * E-mail address with strict pattern.
      */

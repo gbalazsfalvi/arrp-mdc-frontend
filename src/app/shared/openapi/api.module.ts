@@ -12,6 +12,7 @@ import { CarsControllerService } from './api/carsController.service';
 import { CarshopControllerService } from './api/carshopController.service';
 import { ClientApiControllerService } from './api/clientApiController.service';
 import { DutyControllerService } from './api/dutyController.service';
+import { FilesControllerService } from './api/filesController.service';
 import { InterventionControllerService } from './api/interventionController.service';
 import { InventoryControllerService } from './api/inventoryController.service';
 import { JobgradesControllerService } from './api/jobgradesController.service';
@@ -19,6 +20,7 @@ import { JobsControllerService } from './api/jobsController.service';
 import { LanguageControllerService } from './api/languageController.service';
 import { ProjectControllerService } from './api/projectController.service';
 import { ProjectDetailsControllerService } from './api/projectDetailsController.service';
+import { TrainerControllerService } from './api/trainerController.service';
 import { UserControllerService } from './api/userController.service';
 
 @NgModule({

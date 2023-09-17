@@ -45,7 +45,7 @@ export class ListComponent extends BaseList<Job, JobsState, PageJobsSearch> {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
-    this.isSuperadmin = this.profileService.isSuperAdmin();
+    this.isSuperadmin = this.profileService.isAdmin();
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.job', path: '/jobs', translate: true }
     ];

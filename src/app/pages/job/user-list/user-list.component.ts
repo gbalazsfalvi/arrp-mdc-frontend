@@ -57,8 +57,8 @@ export class UserListComponent extends BaseList<User, UserState, PageUserSearch>
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
-    this.isSuperAdmin = this.profileService.isSuperAdmin();
-    this.isTucsok = this.profileService.isTucsok();
+    this.isSuperAdmin = this.profileService.isAdmin();
+    this.isTucsok = this.profileService.isLeader();
 
     this.sort.active = 'jobGrade';
     this.sort.direction = 'asc';

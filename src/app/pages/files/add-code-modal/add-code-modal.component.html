@@ -1,0 +1,20 @@
+<h2 mat-dialog-title class="text-center primary-color">
+    Biztonsági kód szükséges</h2>
+<mat-dialog-content class="text-center">
+    <div>
+        <mat-label>Adja meg a biztonsági kódot az aktához való
+            hozzáféréshez</mat-label>
+    </div>
+    <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.code" name="Biztonsági kód">
+    </ct-input-text>
+</mat-dialog-content>
+<mat-dialog-actions class="center">
+    <div class="dialog-buttons">
+        <button mat-raised-button [mat-dialog-close]="false">
+            <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+        </button>
+        <button mat-raised-button color="primary" [mat-dialog-close]="adminFormGroup.controls.code.value">
+            <mat-label [translate]="'action.yes'">Yes</mat-label>
+        </button>
+    </div>
+</mat-dialog-actions>

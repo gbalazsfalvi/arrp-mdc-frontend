@@ -21,6 +21,22 @@ import { NotificationService } from 'src/app/shared/service/notification.service
 export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> {
 
   searchValueForm: FormControl = new FormControl();
+  jobSearchForm: FormControl = new FormControl();
+  jobList = [
+    { name: 'Rendőrség', value: 'police' },
+    { name: 'FBI', value: 'fbi' },
+    { name: 'SWAT', value: 'swatty' },
+    { name: 'Noose Police', value: 'noose' },
+    { name: 'Sheriff', value: 'sheriff' },
+    { name: 'Street Patrol Police', value: 'streetpatrol' },
+    { name: 'LS: County Sheriff', value: 'county' },
+    { name: 'San Andreas State Trooper', value: 'sahp' },
+    { name: 'D.O.A', value: 'doa' },
+    { name: 'U.S Rangers', value: 'rangers' },
+    { name: 'C.I.A', value: 'cia' },
+    { name: 'Admin', value: 'ALL' },
+
+  ];
   initSearch: PageAdminSearch = null;
   detailedSearch = false;
   detailedSearchParams: PageAdminSearch = null;
@@ -39,7 +55,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
 
   initColumns(): string[] {
-    return ['select', 'id', 'username', 'fullName', 'role', 'created', 'actions'];
+    return ['select', 'id', 'username', 'fullName', 'job', 'role', 'created', 'actions'];
   }
 
   initColumnsOnDevice(): string[] {
@@ -47,13 +63,13 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
 
   initDataSource(): void {
-    this.isVeryBig = this.profileService.isVeryBig();
-    this.isSuperAdmin = this.profileService.isSuperAdmin();
+    this.isVeryBig = this.profileService.isDev();
+    this.isSuperAdmin = this.profileService.isAdmin();
 
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.admin', path: '/admins', translate: true }
     ];
-    this.sort.active = 'username';
+    this.sort.active = 'id';
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
@@ -63,14 +79,16 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   }
 
   searchParams(): PageAdminSearch {
-    if (this.detailedSearchParams) {
-      return this.detailedSearchParams;
-    }
     return {
-    };
+      usernames: this.searchValueForm.value ? [this.searchValueForm.value] : null,
+      email: this.jobSearchForm.value ? this.jobSearchForm.value.value : null
+    }
   }
 
   initFilter(): void {
+    this.searchControlInit(this.searchValueForm);
+    this.searchControlInit(this.jobSearchForm);
+
   }
   filterValueChange($event) {
     this.detailedSearchParams = $event;
@@ -206,4 +224,23 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
     });
     this.subManager.add(langChangeSub);
   } */
+
+  findMyJob(jobValue) {
+    const jobList = [
+      { name: 'Rendőrség', value: 'police' },
+      { name: 'FBI', value: 'fbi' },
+      { name: 'SWAT', value: 'swatty' },
+      { name: 'Noose Police', value: 'noose' },
+      { name: 'Sheriff', value: 'sheriff' },
+      { name: 'Street Patrol Police', value: 'streetpatrol' },
+      { name: 'LS: County Sheriff', value: 'county' },
+      { name: 'San Andreas State Trooper', value: 'sahp' },
+      { name: 'D.O.A', value: 'doa' },
+      { name: 'U.S Rangers', value: 'rangers' },
+      { name: 'C.I.A', value: 'cia' },
+      { name: 'Admin', value: 'ALL' },
+
+    ];
+    return jobList.find(j => jobValue == j.value).name
+  }
 }

@@ -74,11 +74,11 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
-    this.isSuperadmin = this.profileService.isSuperAdmin();
-    this.isTucsok = this.profileService.isTucsok();
-    if (this.isSuperadmin) {
-      this.allowedJobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia'];
-    }
+    this.isSuperadmin = this.profileService.isAdmin();
+    this.isTucsok = this.profileService.isLeader();
+
+    this.allowedJobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia'];
+
     this.breadcrumbItemList = [
       { name: 'Állomány tagok', path: '/users', translate: true }
     ];
@@ -91,9 +91,18 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     this.loadDataSource();
   }
 
+
+
   onEdit(row: User) {
     this.router.navigate([row.id, 'modify'], { relativeTo: this.route });
   }
+  showDocs(row: User) {
+    this.router.navigate(['trainers', 'list', row.idToShow]);
+  }
+  showDocsCreate(row: User) {
+    this.router.navigate(['trainers', row.idToShow, 'create']);
+  }
+
   onSetMoney(row: User) {
     const unbanTitle = this.translate.instant('user.setmoney.title');
     const dialogRef = this.dialog.open(ConfirmSetmoneyComponent, {
@@ -179,9 +188,9 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     return {
       oneId: this.identifierForm.value ? this.identifierForm.value : null,
       // admin: true,
+      jobs: this.allowedJobs,
       firstName: this.firstNameForm.value ? this.firstNameForm.value : null,
       lastName: this.lastNameForm.value ? this.lastNameForm.value : null,
-      jobs: this.allowedJobs,
       job: this.job.value ? this.job.value.value : null
 
     };
@@ -201,7 +210,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
 
   onCreate() {
     this.savePage();
-    this.router.navigate([`create`], { relativeTo: this.route });
+    this.router.navigate(['trainers', `create`]);
   }
 
   disableInRowIfLoggedAdmin(admin: Admin) {

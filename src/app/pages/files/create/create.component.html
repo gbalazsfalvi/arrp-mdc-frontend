@@ -1,0 +1,58 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList" [allowNavigateBack]="true" (navigateBack)="navigateToParent()">
+    <ct-page-header-title>
+        <span>Új akta</span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <!-- <app-project-list></app-project-list> -->
+        <form [formGroup]="adminFormGroup" class="row">
+            <div class="col-lg-6">
+                <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.title" name="Akta címe">
+                </ct-input-text>
+
+
+            </div>
+            <div class="col-lg-12"></div>
+            <div class="col-lg-2" style="margin-top: 15px;">
+                <mat-slide-toggle #tooltip="matTooltip"
+                    matTooltip="{{'Bekapcsolásával az aktát csak a saját szervezeted tagjai tekinthetik meg. A titkos kód megadásával megoszthatod az aktát.' | translate}}"
+                    matTooltipPosition="above" style="margin-right: 10px;" color="primary"
+                    formControlName="secret">Titkos akta</mat-slide-toggle>
+            </div>
+            <div class="col-lg-4" *ngIf="adminFormGroup.controls.secret.value">
+                <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.code" name="Megosztási kód">
+                </ct-input-text>
+            </div>
+        </form>
+
+
+        <div class="row padding-10">
+            <div class="border-block col-lg-10 ">
+                <form [formGroup]="form">
+                    <div class="editor">
+                        <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
+                        </ngx-editor-menu>
+                        <ngx-editor [editor]="editor" formControlName="editorContent" [(ngModel)]="htmlContent"
+                            [placeholder]="'Szerkeszd meg az aktát kedved szerint..'">
+                        </ngx-editor>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="stepper-buttons button-margin">
+            <span class="margin-right-5">
+                <button mat-flat-button color="warn" (click)="navigateToParent()">
+                    <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+                </button>
+            </span>
+            <span class="margin-right-5">
+                <button [disabled]=this.adminFormGroup.invalid mat-flat-button color="primary" (click)="testButton()">
+                    <mat-label [translate]="'action.save'">Create</mat-label>
+                </button>
+            </span>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

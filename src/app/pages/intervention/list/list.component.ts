@@ -54,8 +54,8 @@ export class ListComponent extends BaseList<Intervention, InterventionState, Pag
   }
 
   initDataSource(): void {
-    this.isVeryBig = this.profileService.isVeryBig();
-    this.isSuperAdmin = this.profileService.isSuperAdmin();
+    this.isVeryBig = this.profileService.isDev();
+    this.isSuperAdmin = this.profileService.isAdmin();
 
     this.breadcrumbItemList = [
       { name: 'Bűntények', path: '/intervention', translate: true }

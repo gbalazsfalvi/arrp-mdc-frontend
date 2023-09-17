@@ -45,7 +45,7 @@ export class ListAllComponent extends BaseList<Duty, DutyState, PageDutySearch> 
     return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')
   }
   initDataSource(): void {
-    this.isSuperadmin = this.profileService.isSuperAdmin();
+    this.isSuperadmin = this.profileService.isAdmin();
     this.breadcrumbItemList = [
       { name: 'menu.admin-management.duty', path: '/duty', translate: true }
     ];

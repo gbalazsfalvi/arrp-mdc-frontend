@@ -13,7 +13,7 @@ export class AdminGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    const hasRole = this.adminProfileService.isSuperAdmin();
+    const hasRole = this.adminProfileService.isTag();
     if (hasRole) {
       return true;
     } else {

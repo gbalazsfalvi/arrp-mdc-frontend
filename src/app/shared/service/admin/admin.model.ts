@@ -19,6 +19,8 @@ export interface Admin extends Identifiable<AdminState> {
   ownedPermissions?: OwnedPermission[];
   language?: UiLanguage;
   theme?: string;
+  job?: string;
+  trainer?: boolean;
 }
 export function toAdmins(dtos: AdminDTO[]): Admin[] {
   return dtos.map(dto => toAdmin(dto));
@@ -37,7 +39,9 @@ export function toAdmin(adminDTO: AdminDTO): Admin {
     isPasswordExpired: adminDTO.passwordExpiry != null,
     ownedPermissions: adminDTO.ownedPermissions,
     language: adminDTO.language,
-    theme: adminDTO.language
+    theme: adminDTO.language,
+    job: adminDTO.job,
+    trainer: adminDTO.trainer
   } as Admin;
 }
 

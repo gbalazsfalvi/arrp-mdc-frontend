@@ -23,20 +23,13 @@
                 </ct-search>
 
             </div>
-            <div class="col-lg-2">
-                <ct-search class="col-lg-6 margin-top-10" [control]="firstNameForm"
-                    placeholder="{{'label.first-name' | translate}}">
+            <div class="col-lg-4">
+                <ct-search class="col-lg-6 margin-top-10" [control]="firstNameForm" placeholder="{{'Név' | translate}}">
                 </ct-search>
 
             </div>
             <div class="col-lg-2">
-                <ct-search class="col-lg-6 margin-top-10" [control]="lastNameForm"
-                    placeholder="{{'label.last-name' | translate}}">
-                </ct-search>
-
-            </div>
-            <div class="col-lg-2">
-                <ct-select-box *ngIf="isSuperadmin" class="margin-top-10" [control]="job" [list]="jobList"
+                <ct-select-box  class="margin-top-10" [control]="job" [list]="jobList"
                     name="Frakció">
                 </ct-select-box>
             </div>
@@ -47,7 +40,7 @@
     <ct-page-footer>
         <div class="mat-elevation-z8">
 
-            <mat-table [dataSource]="dataSource.data" [class.isMobile]="isMobile" matSort>
+            <mat-table [dataSource]="dataSource.data" matSort>
                 <!-- Checkbox Column default -->
                 <ng-container matColumnDef="select">
                     <mat-header-cell *matHeaderCellDef>
@@ -66,7 +59,6 @@
                         <mat-label>Személyi azonosító</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'ID'">ID</span>
                         <mat-label><b>{{element.idToShow}}</b></mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -76,7 +68,6 @@
                         <mat-label [translate]="'label.first-name'">FirstName</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.first-name'">FirstName</span>
                         <mat-label>{{element.firstName}}</mat-label>
                         <span class="margin-left-5"></span>
                         <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="primary">person</mat-icon>
@@ -87,7 +78,6 @@
                         <mat-label [translate]="'label.last-name'">Name</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.last-name'">Last</span>
                         <mat-label>{{element.lastName}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -97,7 +87,6 @@
                         <mat-label [translate]="'label.job.title'">Job</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.job.title'">Job title</span>
                         <mat-label>{{element.job}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -116,7 +105,6 @@
                         <mat-label [translate]="'label.permission-level'">Permission level</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.permission-level'">Job title</span>
                         <mat-label>{{element.permissionLevel}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -126,7 +114,6 @@
                         <mat-label [translate]="'label.date-of-birth'">Date of birth</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.date-of-birth'">JDate of birth</span>
                         <mat-label>{{element.dateOfBirth}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -136,7 +123,6 @@
                         <mat-label [translate]="'label.sex'">Sex</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.sex'">Sex</span>
                         <mat-label>{{element.sex == 'm' ? 'Férfi' : ''}}</mat-label>
                         <mat-label>{{element.sex == 'f' ? 'Nő' : ''}}</mat-label>
                         <mat-label>{{element.sex != 'f' && element.sex != 'm' ? 'Ismeretlen' : ''}}</mat-label>
@@ -149,7 +135,6 @@
                         <mat-label>Jogosítványok</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.sex'">Sex</span>
                         <mat-icon *ngIf="element.licenses.includes('drive')"
                             matTooltip="{{'Személygépjármű' | translate }}" matTooltipPosition="above" color="accent"
                             class="fs14 margin-top-5" fontSet="fas" fontIcon="fa-car"></mat-icon>
@@ -173,7 +158,6 @@
                         <mat-label [translate]="'label.money'">Money</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.money'">Money</span>
                         <mat-label>{{formatNumber(element.money)}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -183,7 +167,6 @@
                         <mat-label [translate]="'label.bank'">Bank</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'label.bank'">bank</span>
                         <mat-label>{{formatNumber(element.bank)}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -193,7 +176,6 @@
                         <mat-label>Telefonszám</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <span class="mobile-label" [translate]="'Telefonszám'">Telefonszám</span>
                         <mat-label>{{element.phoneNumber ? element.phoneNumber : '-'}}</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
@@ -204,11 +186,16 @@
                         <mat-label [translate]="'label.actions'">Actions</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let row">
-                        <span class="mobile-label" [translate]="'label.actions'">actions</span>
                         <button mat-icon-button (click)="onCar(row)" matTooltip="{{'Járművek' | translate }}"
                             matTooltipPosition="above">
                             <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5" fontSet="fas"
                                 fontIcon="fa-car-side"></mat-icon>
+
+                        </button>
+                        <button mat-icon-button (click)="showDocs(row)" matTooltip="{{'Dokumentumok' | translate }}"
+                            matTooltipPosition="above">
+                            <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5" fontSet="fas"
+                                fontIcon="fa-scroll"></mat-icon>
 
                         </button>
                     </mat-cell>

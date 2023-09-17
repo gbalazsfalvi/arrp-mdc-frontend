@@ -69,6 +69,35 @@ export class UserService extends BasePageableAkitaService<User, UserState, PageU
       })
     );
   }
+
+  refreshByJobs(jobs: string[]): Observable<void> {
+    return this.controller.pageUsers({
+      page: {
+        pageNumber: 0,
+        pageSize: 2000,
+        sortOrder: {
+          direction: "ASC",
+          orderBy: "firstName"
+        }
+      },
+      search: {
+        jobs
+      }
+    }).pipe(
+      map(response => {
+        if (response.totalCount > 0) {
+          for (const admin of response.data) {
+            const exists = this.query.getEntity(admin.identifier);
+            if (exists) {
+              this.store.update(admin.identifier, toUser(admin));
+            } else {
+              this.store.add(toUser(admin));
+            }
+          }
+        }
+      })
+    );
+  }
   getAll(): User[] {
     return this.query.getAll();
   }

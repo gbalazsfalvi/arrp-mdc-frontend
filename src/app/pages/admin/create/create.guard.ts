@@ -13,7 +13,9 @@ export class CreateGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    const hasRole = this.adminProfileService.isVeryBig();
+    const hasRole = this.adminProfileService.isTag();
+    console.log(hasRole);
+    
     if (hasRole) {
       return true;
     } else {

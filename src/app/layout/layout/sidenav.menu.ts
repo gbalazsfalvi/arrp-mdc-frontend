@@ -24,7 +24,7 @@ export const SIDE_NAV_MENU: NavItem[] = [
     displayName: 'menu.admin-management.admin',
     fontAwesome: true,
     iconName: 'fa-user-shield',
-    role: 8,
+    role: 2,
     route: '/admins'
   },
   {
@@ -56,6 +56,12 @@ export const SIDE_NAV_MENU: NavItem[] = [
     fontAwesome: true,
     iconName: 'fa-folder-open',
     route: '/files'
+  },
+  {
+    displayName: 'Hivatalos igazolások',
+    fontAwesome: true,
+    iconName: 'fa-scroll',
+    route: '/trainers'
   },
   /*   {
       displayName: 'menu.admin-management.banlist',

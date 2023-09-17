@@ -5,26 +5,36 @@
   <ct-page-content>
     <mat-toolbar style="background-color: #f5f5f5;">
       <div class="table-toolbar width-100">
-        <button mat-raised-button color="primary" (click)="onCreate()" class="margin-right-10" [disabled]="!isVeryBig">
+        <button mat-raised-button color="primary" (click)="onCreate()" class="margin-right-10"
+          [disabled]="!profileService.isLeader()">
           <mat-icon>add</mat-icon>
           <mat-label [translate]="'action.new'">New</mat-label>
         </button>
-        <button mat-raised-button color="warn" [disabled]="!hasValue() || disableIfLoggedAdmin() || !isVeryBig"
-          (click)="onDelete()">
-          <mat-icon>delete</mat-icon>
-          <mat-label [translate]="'action.delete'">Delete</mat-label>
-          <ng-container *ngIf="getLengthOfSelected() > 1"> ({{ getLengthOfSelected() }})</ng-container>
-        </button>
+
         <button mat-raised-button (click)="loadDataSource()">
           <mat-icon>refresh</mat-icon>
           <mat-label [translate]="'action.refresh'">Refresh</mat-label>
         </button>
         <span class="fill-remaining-space"></span>
       </div>
+
     </mat-toolbar>
+    <div class="row margin-top-10">
+      <div class="col-lg-2">
+        <ct-search class="col-lg-6 margin-top-10" [control]="searchValueForm"
+          placeholder="{{'Felhasználónév' | translate}}">
+        </ct-search>
+
+      </div>
+      <div class="col-lg-2">
+        <ct-select-box class="margin-top-10" [control]="jobSearchForm" [list]="jobList" name="Frakció">
+        </ct-select-box>
+      </div>
+    </div>
   </ct-page-content>
   <ct-page-footer>
     <div class="example-container mat-elevation-z8">
+
 
       <mat-table [dataSource]="dataSource.data" matSort>
         <!-- Checkbox Column default -->
@@ -58,12 +68,27 @@
           </mat-header-cell>
           <mat-cell *matCellDef="let element">
             <span class="mobile-label" [translate]="'label.username'">username</span>
-            <mat-label>{{element.username}}</mat-label>
+            <mat-label *ngIf="element.username !== 'Benton'">{{element.username}}</mat-label>
+            <mat-label matTooltip="{{'Az oldal fejlesztője' | translate }}" matTooltipPosition="above"
+              *ngIf="element.username === 'Benton'"
+              style="color: rgb(67, 119, 214);"><b>{{element.username}}</b></mat-label>
+
             <span class="margin-left-5"></span>
             <mat-icon *ngIf="disableInRowIfLoggedAdmin(element)" color="primary">person</mat-icon>
+            <mat-icon *ngIf="element.trainer" matTooltip="{{'Kiképző' | translate }}"
+              matTooltipPosition="above">verified_user</mat-icon>
           </mat-cell>
         </ng-container>
-
+        <ng-container matColumnDef="job">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>
+            <mat-label>Munka</mat-label>
+          </mat-header-cell>
+          <mat-cell *matCellDef="let element">
+            <span class="mobile-label">Munka<br></span>
+            <mat-label>{{findMyJob(element.job)}}</mat-label>
+            <span class="margin-left-5"></span>
+          </mat-cell>
+        </ng-container>
         <ng-container matColumnDef="fullName">
           <mat-header-cell *matHeaderCellDef mat-sort-header>
             <mat-label [translate]="'label.name'">Name</mat-label>
@@ -117,25 +142,43 @@
           </mat-header-cell>
           <mat-cell *matCellDef="let row">
             <span class="mobile-label" [translate]="'label.actions'">Actions</span>
-            <button mat-icon-button [disabled]="disableInRowIfLoggedAdmin(row)" [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
+            <button *ngIf="profileService.isLeader()" mat-icon-button
+              [disabled]="disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+              [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
             'action-button' : !disableInRowIfLoggedAdmin(row)}" (click)="onEdit(row)"
               matTooltip="{{'action.edit' | translate }}" matTooltipPosition="above">
-              <mat-icon *ngIf="!disableInRowIfLoggedAdmin(row)" color="accent">edit</mat-icon>
-              <mat-icon *ngIf="disableInRowIfLoggedAdmin(row)" color="disabled">edit</mat-icon>
+              <mat-icon
+                *ngIf="!(disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())) "
+                color="accent">edit</mat-icon>
+              <mat-icon
+                *ngIf="disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+                color="disabled">edit</mat-icon>
 
             </button>
-            <button mat-icon-button [disabled]="disableInRowIfLoggedAdmin(row)" [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
+            <button mat-icon-button
+              [disabled]="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+              [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10),
             'action-button' : !disableInRowIfLoggedAdmin(row)}" (click)="reset(row)"
               matTooltip="{{'action.reset' | translate }}" matTooltipPosition="above">
-              <mat-icon *ngIf="!disableInRowIfLoggedAdmin(row)" color="accent">sync</mat-icon>
-              <mat-icon *ngIf="disableInRowIfLoggedAdmin(row)" color="disabled">sync</mat-icon>
+              <mat-icon
+                *ngIf="!( !profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())) "
+                color="accent">sync</mat-icon>
+              <mat-icon
+                *ngIf="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+                color="disabled">sync</mat-icon>
 
             </button>
-            <button mat-icon-button [disabled]="disableInRowIfLoggedAdmin(row)" [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
+            <button mat-icon-button
+              [disabled]=" !profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+              [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
             'action-button' : !disableInRowIfLoggedAdmin(row)}" (click)="onDeleteRow(row)"
               matTooltip="{{'action.delete' | translate }}" matTooltipPosition="above">
-              <mat-icon *ngIf="!disableInRowIfLoggedAdmin(row)" color="warn">delete</mat-icon>
-              <mat-icon *ngIf="disableInRowIfLoggedAdmin(row)" color="disabled">delete</mat-icon>
+              <mat-icon
+                *ngIf="!(!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role >5 || row.job != profileService.getJob())) "
+                color="warn">delete</mat-icon>
+              <mat-icon
+                *ngIf="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+                color="disabled">delete</mat-icon>
 
             </button>
           </mat-cell>

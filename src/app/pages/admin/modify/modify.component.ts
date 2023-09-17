@@ -28,10 +28,34 @@ export class ModifyComponent extends BaseComponent implements OnInit {
     firstName: new FormControl(null, [Validators.required, Validators.pattern(regexConstants.name)]),
     lastName: new FormControl(null, [Validators.required, Validators.pattern(regexConstants.name)]),
     permission: new FormControl(null, [Validators.required]),
-    email: new FormControl(null, [Validators.required, Validators.pattern(regexConstants.emailPattern)]),
+    job: new FormControl(null),
+    trainer: new FormControl(null),
+    email: new FormControl(null, [Validators.pattern(regexConstants.emailPattern)]),
 
   });
+  isAdmin = false;
+  jobList = [
+    { name: 'Rendőrség', value: 'police' },
+    { name: 'FBI', value: 'fbi' },
+    { name: 'SWAT', value: 'swatty' },
+    { name: 'Noose Police', value: 'noose' },
+    { name: 'Sheriff', value: 'sheriff' },
+    { name: 'Street Patrol Police', value: 'streetpatrol' },
+    { name: 'LS: County Sheriff', value: 'county' },
+    { name: 'San Andreas State Trooper', value: 'sahp' },
+    { name: 'D.O.A', value: 'doa' },
+    { name: 'U.S Rangers', value: 'rangers' },
+    { name: 'C.I.A', value: 'cia' },
 
+  ];
+  jogosultsag = 0;
+  permissionList = [
+    { name: 'Tag (1)', value: 2 },
+    { name: 'Szerkesztő (2)', value: 4 },
+    { name: 'Leader (3)', value: 6 },
+    { name: 'Adminisztrátor (4)', value: 8 },
+    { name: 'DEV (5)', value: 10 },
+  ];
   sources: string[] = [];
   admin: Admin;
   constructor(
@@ -42,7 +66,7 @@ export class ModifyComponent extends BaseComponent implements OnInit {
     private notify: NotificationService,
     private dialog: MatDialog,
     private loaderService: LoaderService,
-    private profileService: AdminProfileService
+    public profileService: AdminProfileService
   ) {
     super();
   }
@@ -66,8 +90,34 @@ export class ModifyComponent extends BaseComponent implements OnInit {
         this.updateForm();
       });
       this.subManager.add(adminSub);
+
     }
-    
+    this.jogosultsag = this.profileService.getRole();
+
+    if (this.jogosultsag === 10) {
+
+      this.permissionList = [
+        { name: 'Tag (1)', value: 2 },
+        { name: 'Szerkesztő (2)', value: 4 },
+        { name: 'Leader (3)', value: 6 },
+        { name: 'Adminisztrátor (4)', value: 8 },
+        { name: 'DEV (5)', value: 10 },
+      ];
+    } else if (this.jogosultsag === 8) {
+      this.permissionList = [
+        { name: 'Tag (1)', value: 2 },
+        { name: 'Szerkesztő (2)', value: 4 },
+        { name: 'Leader (3)', value: 6 },
+      ];
+    } else if (this.jogosultsag === 6) {
+      this.permissionList = [
+        { name: 'Tag (1)', value: 2 },
+        { name: 'Szerkesztő (2)', value: 4 },
+      ];
+    } else {
+
+      this.permissionList = [];
+    }
 
     const ownedPermissions = this.profileService.getOwnedPermissions();
     ownedPermissions.forEach((o) => {
@@ -75,27 +125,48 @@ export class ModifyComponent extends BaseComponent implements OnInit {
         this.availablePermissionList.push(o.project);
       }
     });
+    this.updateForm();
+
   }
+
+
 
   private updateForm() {
     this.adminFormGroup.get('username').setValue(this.admin.username);
     this.adminFormGroup.get('firstName').setValue(this.admin.firstName);
     this.adminFormGroup.get('lastName').setValue(this.admin.lastName);
+    this.adminFormGroup.get('trainer').setValue(this.admin.trainer);
+
     this.adminFormGroup.get('email').setValue(this.admin.email);
-    this.adminFormGroup.get('permission').setValue(this.admin.role);
+    const job = this.jobList.find(ref => ref.value === this.admin.job);
+    this.adminFormGroup.get('job').setValue(job);
+    const role = this.permissionList.find(ref => ref.value === this.admin.role);
+    this.adminFormGroup.get('permission').setValue(role);
+    this.permissionChanged();
   }
 
   public navigateToParent() {
     this.router.navigate(['../../'], { relativeTo: this.route });
   }
 
-  onPermissionChanged(selectedPermissions) {
-    this.selectedPermissionList = Array.from(selectedPermissions) || [];
-    this.adminFormGroup.markAsDirty();
+  permissionChanged() {
+    if (this.adminFormGroup.get('permission').value.value > 7) {
+      this.isAdmin = true;
+    } else {
+      this.isAdmin = false;
+    }
   }
 
 
   onSave() {
+    let job = null;
+    if (this.isAdmin) {
+      job = 'ALL'
+    }
+    if (this.profileService.getRole()===6) {
+      job = this.profileService.getJob();
+    }
+
     const request: ModifyAdminRequest = {
       admin: {
         id: this.admin.id,
@@ -103,8 +174,10 @@ export class ModifyComponent extends BaseComponent implements OnInit {
         firstName: this.adminFormGroup.get('firstName').value,
         lastName: this.adminFormGroup.get('lastName').value,
         email: this.adminFormGroup.get('email').value,
-        role: 1,
-        permissionIds: this.selectedPermissionList.map(p => p.id)
+        permissionIds: this.selectedPermissionList.map(p => p.id),
+        role: this.adminFormGroup.get('permission').value.value,
+        job: job ? job : this.adminFormGroup.get('job').value.value,
+        trainer: this.adminFormGroup.get('trainer').value !== null ? this.adminFormGroup.get('trainer').value : this.admin.trainer
       }
 
     };

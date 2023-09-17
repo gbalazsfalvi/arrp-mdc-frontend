@@ -5,8 +5,7 @@
     <ct-page-content>
         <mat-toolbar style="background-color: #f5f5f5;">
             <div class="table-toolbar width-100">
-                <button mat-raised-button color="primary" (click)="onCreate()" class="margin-right-10"
-                    [disabled]="!isVeryBig">
+                <button mat-raised-button color="primary" (click)="onCreate()" class="margin-right-10">
                     <mat-icon>add</mat-icon>
                     <mat-label [translate]="'action.new'">New</mat-label>
                 </button>
@@ -130,12 +129,24 @@
                             <mat-icon color="accent">info</mat-icon>
                         </button>
                         <button mat-icon-button (click)="onEdit(row)" matTooltip="{{'action.edit' | translate }}"
-                            matTooltipPosition="above">
-                            <mat-icon color="accent">edit</mat-icon>
+                            matTooltipPosition="above"
+                            [disabled]="!profileService.isAdmin() && row.policeman != profileService.getUsername()">
+                            <mat-icon
+                                *ngIf="!(!profileService.isAdmin() && row.policeman != profileService.getUsername())"
+                                color="accent">edit</mat-icon>
+
+                            <mat-icon *ngIf="!profileService.isAdmin() && row.policeman != profileService.getUsername()"
+                                color="disabled">edit</mat-icon>
                         </button>
-                        <button mat-icon-button (click)="onDeleteRow(row)" matTooltip="{{'action.delete' | translate }}"
+                        <button mat-icon-button
+                            [disabled]="!profileService.isAdmin() && row.policeman != profileService.getUsername()"
+                            (click)="onDeleteRow(row)" matTooltip="{{'action.delete' | translate }}"
                             matTooltipPosition="above">
-                            <mat-icon color="warn">delete</mat-icon>
+                            <mat-icon
+                                *ngIf="!(!profileService.isAdmin() && row.policeman != profileService.getUsername())"
+                                color="warn">delete</mat-icon>
+                            <mat-icon *ngIf="!profileService.isAdmin() && row.policeman != profileService.getUsername()"
+                                color="disabled">delete</mat-icon>
 
                         </button>
 

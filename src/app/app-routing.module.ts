@@ -17,6 +17,8 @@ const routes: Routes = [
       { path: 'allomany', loadChildren: () => import('./pages/carshop/carshop.module').then(m => m.CarshopModule) },
       { path: 'cars', loadChildren: () => import('./pages/cars/cars.module').then(m => m.CarsModule) },
       { path: 'intervention', loadChildren: () => import('./pages/intervention/intervention.module').then(m => m.InterventionModule) },
+      { path: 'files', loadChildren: () => import('./pages/files/files.module').then(m => m.FilesModule) },
+      { path: 'trainers', loadChildren: () => import('./pages/trainers/trainers.module').then(m => m.TrainersModule) },
 
       { path: '**', redirectTo: '/home' }
     ],

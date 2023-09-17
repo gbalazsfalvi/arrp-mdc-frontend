@@ -25,9 +25,20 @@
                         <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.email"
                             name="label.email">
                         </ct-input-text>
+                        <ct-select-box class="margin-top-10" [control]="adminFormGroup.controls.permission"
+                            (changeFunction)="permissionChanged()" [list]="permissionList"
+                            name="label.permission-level">
+                        </ct-select-box>
+                        <ct-select-box *ngIf="!isAdmin && profileService.isAdmin()" class="margin-top-10" [control]="adminFormGroup.controls.job"
+                            [list]="jobList" name="Frakció">
+                        </ct-select-box>
+                        <mat-slide-toggle #tooltip="matTooltip" *ngIf="profileService.isAdmin()"
+                            matTooltip="{{'Bekapcsolásával a felhasználó jogosult lesz hivatalos igazolásokat kiadni társai számára.' | translate}}"
+                            matTooltipPosition="above" style="margin-right: 10px;" color="primary"
+                            formControlName="trainer">Kiképző</mat-slide-toggle>
                     </div>
                 </div>
-                
+
 
             </div>
         </form>

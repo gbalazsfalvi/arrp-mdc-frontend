@@ -48,17 +48,11 @@ export interface InterventionDTO {
      * Description to any object with pattern, maximum length is 255. 
      */
     title?: string;
-    /**
-     * Description to any object with pattern, maximum length is 255. 
-     */
     description?: string;
     /**
      * Description to any object with pattern, maximum length is 255. 
      */
     result?: string;
-    /**
-     * Description to any object with pattern, maximum length is 255. 
-     */
     imageLink?: string;
     /**
      * Description to any object with pattern, maximum length is 255. 

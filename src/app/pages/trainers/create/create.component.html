@@ -1,0 +1,62 @@
+<ct-base-page [breadcrumbItemList]="breadcrumbItemList" [allowNavigateBack]="true" (navigateBack)="navigateToParent()">
+    <ct-page-header-title>
+        <span>Új dokumentum</span>
+    </ct-page-header-title>
+    <ct-page-content>
+        <!-- <app-project-list></app-project-list> -->
+        <form [formGroup]="adminFormGroup" class="row">
+            <div class="col-lg-4">
+                <ct-input-text class="margin-top-10" [control]="adminFormGroup.controls.title" name="Dokumentum címe">
+                </ct-input-text>
+
+
+            </div>
+            <div class="col-lg-4">
+                <mat-form-field appearance="outline" class="example-full-width" style="width: 100%;">
+                    <mat-label>Címzett</mat-label>
+                    <input type="text" matInput [formControl]="myControl" [matAutocomplete]="auto">
+                    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+                        <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+                            {{option.name}}
+                        </mat-option>
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+
+        </form>
+        <form class="example-form">
+            
+        </form>
+
+
+        <div class="row padding-10">
+            <div class="border-block col-lg-10 ">
+                <form [formGroup]="form">
+                    <div class="editor">
+                        <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
+                        </ngx-editor-menu>
+                        <ngx-editor [editor]="editor" formControlName="editorContent" [(ngModel)]="htmlContent"
+                            [placeholder]="'Szerkeszd meg a dokumentumot kedved szerint..'">
+                        </ngx-editor>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </ct-page-content>
+    <ct-page-footer>
+        <div class="stepper-buttons button-margin">
+            <span class="margin-right-5">
+                <button mat-flat-button color="warn" (click)="navigateToParent()">
+                    <mat-label [translate]="'action.cancel'">Cancel</mat-label>
+                </button>
+            </span>
+            <span class="margin-right-5">
+                <button [disabled]=this.adminFormGroup.invalid mat-flat-button color="primary" (click)="testButton()">
+                    <mat-label [translate]="'action.save'">Create</mat-label>
+                </button>
+            </span>
+        </div>
+    </ct-page-footer>
+</ct-base-page>

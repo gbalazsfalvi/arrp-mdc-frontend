@@ -48,3 +48,9 @@ html {
   background-color: var(--primary-light);
   cursor: pointer;
 }
+
+.mat-tooltip {
+  color: rgb(255, 255, 255);
+  background-color: var(--primary);
+  font-size: 14px;
+}

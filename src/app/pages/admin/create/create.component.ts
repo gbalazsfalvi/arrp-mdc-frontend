@@ -62,7 +62,7 @@ export class CreateComponent extends BaseComponent implements OnInit {
     private notify: NotificationService,
     private dialog: MatDialog,
     private loaderService: LoaderService,
-    private profileService: AdminProfileService
+    public profileService: AdminProfileService
   ) {
     super();
   }
@@ -117,6 +117,9 @@ export class CreateComponent extends BaseComponent implements OnInit {
     if (this.isAdmin) {
       job = 'ALL'
     }
+    if (this.profileService.getRole()===6) {
+      job = this.profileService.getJob();
+    }
     const request: CreateAdminRequest = {
       admin: {
         username: this.adminFormGroup.get('username').value,
@@ -124,7 +127,8 @@ export class CreateComponent extends BaseComponent implements OnInit {
         lastName: this.adminFormGroup.get('lastName').value,
         password: 'password',
         role: this.adminFormGroup.get('permission').value.value,
-        job: job ? job : this.adminFormGroup.get('job').value.value
+        job: job ? job : this.adminFormGroup.get('job').value.value,
+        trainer: false
       }
     };
     this.loaderService.load(true);

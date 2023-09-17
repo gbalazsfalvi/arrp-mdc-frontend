@@ -28,21 +28,31 @@ export class AdminProfileService {
     this.profileModel = new AdminProfileModel();
     resetStores();
   }
-  public isVeryBig() {
+  public isDev() { //dev
     return this.profileModel.role == 10;
   }
   public getRole() {
     return this.profileModel.role;
   }
 
-  public isSuperAdmin() {
+  public isTrainer() {   
+    console.log(this.profileModel.trainer);
+     
+    return this.profileModel.trainer;
+  }
+
+  public isAdmin() {
     return this.profileModel.role == 10 || this.profileModel.role == 8;
   }
-  public isTucsok() {
+  public isLeader() {
     return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6;
   }
-  public isBirka() {
+  public isSzerkeszto() {
     return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6 || this.profileModel.role == 4;
+  }
+
+  public isTag() {
+    return this.profileModel.role == 10 || this.profileModel.role == 8 || this.profileModel.role == 6 || this.profileModel.role == 4 || this.profileModel.role == 2;
   }
 
   public getAdminId(): number {

@@ -1,0 +1,20 @@
+.mat-column-select {
+    $width: 6%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+}
+
+.mat-column-id {
+    $width: 10%;
+    width: $width !important;
+    flex: 0 0 $width !important;
+    word-wrap: break-word !important;
+    white-space: unset !important;
+}
+
+.blur {
+    filter: blur(3px);
+    -webkit-filter: blur(3px);
+}

@@ -13,7 +13,7 @@ export class DutyGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    const hasRole = this.adminProfileService.isVeryBig();
+    const hasRole = this.adminProfileService.isDev();
     if (hasRole) {
       return true;
     } else {

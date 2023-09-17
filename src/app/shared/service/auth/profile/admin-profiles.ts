@@ -15,6 +15,7 @@ export interface AdminProfile {
   language?: string;
   theme?: string;
   job?: string;
+  trainer?: boolean;
 }
 
 const STORAGE_KEY = 'adminProfile';
@@ -34,6 +35,7 @@ export class AdminProfileModel {
   theme: string;
   role: number;
   job?: string;
+  trainer?: boolean;
 
 
   constructor() {
@@ -59,7 +61,8 @@ export class AdminProfileModel {
       language: this.language,
       theme: this.theme,
       role: this.role,
-      job: this.job
+      job: this.job,
+      trainer: this.trainer
     });
   }
 
@@ -88,6 +91,7 @@ export class AdminProfileModel {
     this.theme = undefined;
     this.role = undefined;
     this.job = undefined;
+    this.trainer = undefined;
   }
 
   isBase64(str): boolean {

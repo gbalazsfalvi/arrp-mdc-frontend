@@ -25,7 +25,7 @@
                             (changeFunction)="permissionChanged()" [list]="permissionList"
                             name="label.permission-level">
                         </ct-select-box>
-                        <ct-select-box *ngIf="!isAdmin" class="margin-top-10" [control]="adminFormGroup.controls.job"
+                        <ct-select-box *ngIf="!isAdmin && profileService.isAdmin()" class="margin-top-10" [control]="adminFormGroup.controls.job"
                             [list]="jobList" name="Frakció">
                         </ct-select-box>
                     </div>

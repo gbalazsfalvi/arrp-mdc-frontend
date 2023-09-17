@@ -191,7 +191,7 @@ export class ModifyComponent extends BaseComponent implements OnInit {
   modifySecret() {
     const dialogRef = this.dialog.open(ChangeSecretCodeComponent, {
       width: '500px',
-      height: '250px',
+      height: '330px',
       disableClose: true,
     });
     const dialogSub = dialogRef.afterClosed().subscribe(respi => {

@@ -143,41 +143,41 @@
           <mat-cell *matCellDef="let row">
             <span class="mobile-label" [translate]="'label.actions'">Actions</span>
             <button *ngIf="profileService.isLeader()" mat-icon-button
-              [disabled]="disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+              [disabled]="disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob())&& !profileService.isAdmin()) || (profileService.getRole()===8 && row.role > 6)"
               [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
             'action-button' : !disableInRowIfLoggedAdmin(row)}" (click)="onEdit(row)"
               matTooltip="{{'action.edit' | translate }}" matTooltipPosition="above">
               <mat-icon
-                *ngIf="!(disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())) "
+                *ngIf="!(disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob()&& !profileService.isAdmin())|| (profileService.getRole()===8 && row.role > 6))) "
                 color="accent">edit</mat-icon>
               <mat-icon
-                *ngIf="disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+                *ngIf="disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob() && !profileService.isAdmin() ) || (profileService.getRole()===8 && row.role > 6))"
                 color="disabled">edit</mat-icon>
 
             </button>
             <button mat-icon-button
-              [disabled]="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+              [disabled]="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob() && !profileService.isAdmin() ) || (profileService.getRole()===8 && row.role > 6))"
               [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10),
             'action-button' : !disableInRowIfLoggedAdmin(row)}" (click)="reset(row)"
               matTooltip="{{'action.reset' | translate }}" matTooltipPosition="above">
               <mat-icon
-                *ngIf="!( !profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())) "
+                *ngIf="!( !profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob() && !profileService.isAdmin() ) || (profileService.getRole()===8 && row.role > 6))) "
                 color="accent">sync</mat-icon>
               <mat-icon
-                *ngIf="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+                *ngIf="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob() && !profileService.isAdmin() ) || (profileService.getRole()===8 && row.role > 6))"
                 color="disabled">sync</mat-icon>
 
             </button>
             <button mat-icon-button
-              [disabled]=" !profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+              [disabled]="!profileService.isLeader() ||  disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob() && !profileService.isAdmin() ) || (profileService.getRole()===8&& row.role > 6))"
               [ngClass]="{'disabled-row' : disableInRowIfLoggedAdmin(row),
             'action-button' : !disableInRowIfLoggedAdmin(row)}" (click)="onDeleteRow(row)"
               matTooltip="{{'action.delete' | translate }}" matTooltipPosition="above">
               <mat-icon
-                *ngIf="!(!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role >5 || row.job != profileService.getJob())) "
+                *ngIf="!(!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role >5 || (row.job != profileService.getJob() && !profileService.isAdmin() ) || (profileService.getRole()===8 && row.role > 6))) "
                 color="warn">delete</mat-icon>
               <mat-icon
-                *ngIf="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (!profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || row.job != profileService.getJob())"
+                *ngIf="!profileService.isLeader() || disableInRowIfLoggedAdmin(row) || (profileService.isDev() && row.role == 10) || (profileService.getRole()===6 && row.role > 5 || (row.job != profileService.getJob() && !profileService.isAdmin() ) || (profileService.getRole()===8 && row.role > 6) )"
                 color="disabled">delete</mat-icon>
 
             </button>

@@ -3,7 +3,7 @@ import { BehaviorSubject } from 'rxjs';
 import { NotificationService } from '../notification.service';
 import { AuthService } from './auth.service';
 
-const MINUTES_UNITL_AUTO_LOGOUT = 30; // in mins
+const MINUTES_UNITL_AUTO_LOGOUT = 60; // in mins
 const CHECK_INTERVAL = 1000; // in ms
 const STORE_KEY = 'lastAction';
 @Injectable()

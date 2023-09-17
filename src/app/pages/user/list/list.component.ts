@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -25,7 +25,7 @@ import { ConfirmSetmoneyComponent } from '../confirm-setmoney/confirm-setmoney.c
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss']
 })
-export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
+export class ListComponent extends BaseList<User, UserState, PageUserSearch> implements OnChanges{
 
   identifierForm: FormControl = new FormControl();
   firstNameForm: FormControl = new FormControl();
@@ -50,7 +50,14 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     super(service, router);
   }
 
-  initColumns(): string[] {
+  ngOnChanges(changes: SimpleChanges): void {
+    const sub = this.service.getDataSource().connect().subscribe((data) => {
+      this.displayedColumns = this.initColumns();
+    });
+    this.subManager.add(sub);
+  }
+
+  initColumns(): string[] {    
     if(this.profileService?.isLeader()){
       return ['select', 'identifier', 'firstName', 'lastName', 'dateOfBirth', 'sex', 'phoneNumber', 'licenses', 'actions'];
 
@@ -78,8 +85,9 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     this.paginator.pageSize = 10;
 
     // this.onLangChange();
-    this.initColumns();
     this.loadDataSource();
+    this.displayedColumns = this.initColumns();
+
   }
 
   onEdit(row: User) {

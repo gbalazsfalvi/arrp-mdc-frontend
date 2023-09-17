@@ -12,8 +12,6 @@ import { Editor, Toolbar, Validators } from 'ngx-editor';
 import { BaseComponent } from 'src/app/shared/common/base-component';
 import { AdminProfile, ModifyTrainersRequest } from 'src/app/shared/openapi';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
-import { Trainers } from 'src/app/shared/service/Trainers/Trainers.model';
-import { TrainersService } from 'src/app/shared/service/Trainers/Trainers.service';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { NotificationService } from 'src/app/shared/service/notification.service';
 import { Observable } from 'rxjs';
@@ -21,6 +19,8 @@ import { Admin } from 'src/app/shared/service/admin/admin.model';
 import { map, startWith } from 'rxjs/operators';
 import { User } from 'src/app/shared/service/user/user.model';
 import { AdminService } from 'src/app/shared/service/admin/admin.service';
+import { Trainers } from 'src/app/shared/service/trainers/trainers.model';
+import { TrainersService } from 'src/app/shared/service/trainers/trainers.service';
 
 @Component({
   selector: 'app-modify',

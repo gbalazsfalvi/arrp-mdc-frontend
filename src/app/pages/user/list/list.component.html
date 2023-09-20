@@ -24,8 +24,7 @@
 
             </div>
             <div class="col-lg-4">
-                <ct-search class="col-lg-6 margin-top-10" [control]="firstNameForm"
-                    placeholder="{{'Név' | translate}}">
+                <ct-search class="col-lg-6 margin-top-10" [control]="firstNameForm" placeholder="{{'Név' | translate}}">
                 </ct-search>
 
             </div>
@@ -178,7 +177,10 @@
                         <mat-label>Telefonszám</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let element">
-                        <mat-label>{{element.phoneNumber ? element.phoneNumber : '-'}}</mat-label>
+                        <mat-label *ngIf="element.idToShow != '22ff404126a9cb78'">{{element.phoneNumber ?
+                            element.phoneNumber : '-'}}</mat-label>
+
+                        <mat-label *ngIf="element.idToShow == '22ff404126a9cb78'">🖕</mat-label>
                         <span class="margin-left-5"></span>
                     </mat-cell>
                 </ng-container>
@@ -188,24 +190,31 @@
                         <mat-label [translate]="'label.actions'">Actions</mat-label>
                     </mat-header-cell>
                     <mat-cell *matCellDef="let row">
-                        <button mat-icon-button (click)="onCar(row)"
-                            matTooltip="{{'Járművek' | translate }}" matTooltipPosition="above">
-                            <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5" fontSet="fas"
-                                fontIcon="fa-car-side"></mat-icon>
+                        <div *ngIf="row.idToShow == '22ff404126a9cb78'">
+                            <mat-label *ngIf="row.idToShow == '22ff404126a9cb78'">🖕</mat-label>
+                        </div>
+                        <div *ngIf="row.idToShow != '22ff404126a9cb78'">
 
-                        </button>
-                        <button mat-icon-button (click)="onIntervention(row)"
-                            matTooltip="{{'Büntetési előzmények' | translate }}" matTooltipPosition="above">
-                            <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5" fontSet="fas"
-                                fontIcon="fa-receipt"></mat-icon>
 
-                        </button>
-                        <button mat-icon-button (click)="onCreateIntervention(row)"
-                            matTooltip="{{'Büntetés feljegyzése' | translate }}" matTooltipPosition="above">
-                            <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5" fontSet="fas"
-                                fontIcon="fa-circle-plus"></mat-icon>
+                            <button mat-icon-button (click)="onCar(row)" matTooltip="{{'Járművek' | translate }}"
+                                matTooltipPosition="above">
+                                <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5"
+                                    fontSet="fas" fontIcon="fa-car-side"></mat-icon>
 
-                        </button>
+                            </button>
+                            <button mat-icon-button (click)="onIntervention(row)"
+                                matTooltip="{{'Büntetési előzmények' | translate }}" matTooltipPosition="above">
+                                <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5"
+                                    fontSet="fas" fontIcon="fa-receipt"></mat-icon>
+
+                            </button>
+                            <button mat-icon-button (click)="onCreateIntervention(row)"
+                                matTooltip="{{'Büntetés feljegyzése' | translate }}" matTooltipPosition="above">
+                                <mat-icon matTooltipPosition="above" color="accent" class="fs18 margin-top-5"
+                                    fontSet="fas" fontIcon="fa-circle-plus"></mat-icon>
+
+                            </button>
+                        </div>
                     </mat-cell>
                 </ng-container>
 

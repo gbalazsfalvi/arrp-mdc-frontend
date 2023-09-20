@@ -41,7 +41,7 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
     { name: 'Rendőrség', value: 'police' },
     { name: 'FBI', value: 'fbi' },
     { name: 'SWAT', value: 'swatty' },
-    { name: 'Noose Police', value: 'noose' },
+    { name: 'ICE Police', value: 'noose' },
     { name: 'Sheriff', value: 'sheriff' },
     { name: 'Street Patrol Police', value: 'streetpatrol' },
     { name: 'LS: County Sheriff', value: 'county' },

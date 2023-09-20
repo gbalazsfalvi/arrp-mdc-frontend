@@ -60,8 +60,8 @@ export class ListComponent extends BaseList<Intervention, InterventionState, Pag
     this.breadcrumbItemList = [
       { name: 'Bűntények', path: '/intervention', translate: true }
     ];
-    this.sort.active = 'username';
-    this.sort.direction = 'asc';
+    this.sort.active = 'id';
+    this.sort.direction = 'desc';
     this.paginator.pageIndex = 0;
     this.paginator.pageSize = 10;
 

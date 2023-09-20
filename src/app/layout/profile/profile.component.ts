@@ -68,14 +68,16 @@ export class ProfileComponent implements OnInit, OnDestroy {
         firstName: this.editForm.get('firstName').value,
         lastName: this.editForm.get('lastName').value,
         email: this.editForm.get('email').value,
-        role: 1
+        role: this.adminProfile.getRole(),
+        trainer: this.adminProfile.isTrainer(),
+        job: this.adminProfile.getJob()
       }
 
     };
     this.loaderService.load(true);
     const createSub = this.adminService.modify(request).subscribe((response: BaseResponse) => {
       if (response.rc === 0) {
-        this.notify.successMessage('notification.admin.create.success');
+        this.notify.successMessage('Sikeres módosítás');
         this.loaderService.load(false);
       } else {
         this.notify.errorMessageWithRc('notification.admin.create.error', response.rc);

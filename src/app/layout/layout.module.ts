@@ -17,27 +17,24 @@ import { PasswordChangeModalComponent } from './password-change-modal/password-c
 
 
 @NgModule({
-  declarations: [
-    LayoutComponent,
-    TopNavbarComponent,
-    MenuItemComponent,
-    SidenavbarComponent,
-    MenuListItemComponent,
-    SafeurlFooterPipe,
-    LayoutHeaderComponent,
-    ChangeLangComponent,
-    ChangeThemeComponent,
-    ProfileComponent,
-    PasswordChangeModalComponent
-  ],
-  imports: [
-    RouterModule,
-    SharedModule,
-    CommonBaseModule
-  ],
-  entryComponents: [
-  ],
-  providers: [
-  ]
+    declarations: [
+        LayoutComponent,
+        TopNavbarComponent,
+        MenuItemComponent,
+        SidenavbarComponent,
+        MenuListItemComponent,
+        SafeurlFooterPipe,
+        LayoutHeaderComponent,
+        ChangeLangComponent,
+        ChangeThemeComponent,
+        ProfileComponent,
+        PasswordChangeModalComponent
+    ],
+    imports: [
+        RouterModule,
+        SharedModule,
+        CommonBaseModule
+    ],
+    providers: []
 })
 export class LayoutModule { }

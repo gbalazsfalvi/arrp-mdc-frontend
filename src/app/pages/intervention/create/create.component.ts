@@ -11,6 +11,7 @@ import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-p
 import { InterventionService } from 'src/app/shared/service/intervention/intervention.service';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { NotificationService } from 'src/app/shared/service/notification.service';
+import { UserService } from 'src/app/shared/service/user/user.service';
 import { regexConstants } from 'src/app/shared/validators/regex.constants';
 
 @Component({
@@ -47,6 +48,8 @@ export class CreateComponent extends BaseComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private service: InterventionService,
+    private userService: UserService,
+
     private translate: TranslateService,
     private notify: NotificationService,
     private dialog: MatDialog,
@@ -68,9 +71,15 @@ export class CreateComponent extends BaseComponent implements OnInit {
     const fixedId = this.route.snapshot.paramMap.get('id');
     if (fixedId) {
       this.adminFormGroup.get('idcard').setValue(fixedId);
+
     }
+    const user = this.userService.getByLicId(fixedId);
+    this.adminFormGroup.get('name').setValue(user.firstName + ' ' + user.lastName);
+
 
   }
+
+
 
   public navigateToParent() {
     this.router.navigate(['../'], { relativeTo: this.route });
@@ -83,7 +92,12 @@ export class CreateComponent extends BaseComponent implements OnInit {
       this.isAdmin = false;
     }
   }
-
+  ensureHttps(url) {
+    if (!url.startsWith('https://')) {
+      return 'https://' + url;
+    }
+    return url;
+  }
 
   onSave() {
     let job = null;

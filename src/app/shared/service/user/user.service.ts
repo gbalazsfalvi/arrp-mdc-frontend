@@ -106,6 +106,10 @@ export class UserService extends BasePageableAkitaService<User, UserState, PageU
     return this.query.getEntity(userId);
   }
 
+  getByLicId(id: string): User {
+    return this.query.getAll().find(a => a.idToShow === id);
+  }
+
   modify(request: ModifyUserRequest) {
     return this.controller.modifyUser(request).pipe();
   }

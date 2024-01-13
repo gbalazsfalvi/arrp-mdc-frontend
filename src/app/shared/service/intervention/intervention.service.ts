@@ -80,6 +80,41 @@ export class InterventionService extends BasePageableAkitaService<Intervention, 
     return this.query.getEntity(id.toString());
   }
 
+
+  refreshByLicIds(ids: string): Observable<void> {
+    return this.controller.pageInterventions({
+      page: {
+        pageNumber: 0,
+        pageSize: 1,
+        sortOrder: {
+          direction: "ASC",
+          orderBy: "name"
+        }
+      },
+      search: {
+        idcard: ids
+      }
+    }).pipe(
+      map(response => {
+        if (response.totalCount > 0) {
+          for (const bank of response.data) {
+            const exists = this.query.getEntity(bank.id);
+            if (exists) {
+              this.store.update(bank.id, toIntervention(bank));
+            } else {
+              this.store.add(toIntervention(bank));
+            }
+          }
+        }
+      })
+    );
+  }
+  
+
+  getByLicId(id: string): Intervention {
+    return this.query.getAll().find(a => a.idcard === id);
+  }
+
   create(request: CreateInterventionRequest) {
     return this.controller.createIntervention(request).pipe();
   }

@@ -20,4 +20,11 @@ export class ShowInterventionComponent implements OnInit {
 
 
   }
+
+  ensureHttps(url) {
+    if (!url.startsWith('https://')) {
+      return 'https://' + url;
+    }
+    return url;
+  }
 }

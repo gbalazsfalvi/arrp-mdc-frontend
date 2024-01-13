@@ -45,7 +45,7 @@
                         name="Leírás">
                     </ct-input-textarea>
                     <img *ngIf="isImage(adminFormGroup.controls.imageLink.value)" style="height: 30vmin;width:  60vmin;"
-                        [src]="adminFormGroup.controls.imageLink.value" alt="Kiválasztott kép">
+                        [src]="ensureHttps(adminFormGroup.controls.imageLink.value)" alt="Kiválasztott kép">
                 </div>
 
             </div>

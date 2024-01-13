@@ -96,6 +96,13 @@ export class ModifyComponent extends BaseComponent implements OnInit {
     this.router.navigate(['../../'], { relativeTo: this.route });
   }
 
+  ensureHttps(url) {
+    if (!url.startsWith('https://')) {
+      return 'https://' + url;
+    }
+    return url;
+  }
+
   permissionChanged() {
     if (this.adminFormGroup.get('permission').value.value > 7) {
       this.isAdmin = true;

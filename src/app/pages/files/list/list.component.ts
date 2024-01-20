@@ -49,6 +49,8 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
     { name: 'D.O.A', value: 'doa' },
     { name: 'U.S Rangers', value: 'rangers' },
     { name: 'C.I.A', value: 'cia' },
+    { name: 'American Correctional Association (ACA)', value: 'aca' },
+    { name: 'A.T.F', value: 'atf' },
     { name: 'Admin', value: 'ALL' },
   ];
 

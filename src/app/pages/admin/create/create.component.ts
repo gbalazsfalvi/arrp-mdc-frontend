@@ -50,7 +50,8 @@ export class CreateComponent extends BaseComponent implements OnInit {
     { name: 'D.O.A', value: 'doa' },
     { name: 'U.S Rangers', value: 'rangers' },
     { name: 'C.I.A', value: 'cia' },
-
+    { name: 'American Correctional Association (ACA)', value: 'aca' },
+    { name: 'A.T.F', value: 'atf' },
   ];
   isAdmin = false;
   jogosultsag = 0;

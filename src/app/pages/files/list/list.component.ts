@@ -30,6 +30,7 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
   searchValueForm: FormControl = new FormControl();
   policeSearchValueForm: FormControl = new FormControl();
   jobSearchValueForm: FormControl = new FormControl();
+  titleValueForm: FormControl = new FormControl();
 
   initSearch: PageFilesSearch = null;
   detailedSearch = false;
@@ -118,7 +119,7 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
       ids: this.searchValueForm.value ? [this.searchValueForm.value] : null,
       job: this.jobSearchValueForm.value ? this.jobSearchValueForm.value : null,
       policeman: this.policeSearchValueForm.value ? this.policeSearchValueForm.value : null,
-
+      title: this.titleValueForm.value ? this.titleValueForm.value : null,
     }
   }
 
@@ -126,6 +127,7 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
     this.searchControlInit(this.searchValueForm);
     this.searchControlInit(this.jobSearchValueForm);
     this.searchControlInit(this.policeSearchValueForm);
+    this.searchControlInit(this.titleValueForm);
 
   }
   filterValueChange($event) {
@@ -140,7 +142,7 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
 
   onShow(row) {
     this.service.checkSecret({ id: row.id }).subscribe((checkResp) => {
-      if (checkResp.rc != 0 ) {
+      if (checkResp.rc != 0) {
         const dialogRef = this.dialog.open(AddCodeModalComponent, {
           width: '500px',
           height: '250px',

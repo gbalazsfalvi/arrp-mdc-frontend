@@ -37,16 +37,19 @@ export class ModifyComponent extends BaseComponent implements OnInit {
   jobList = [
     { name: 'Rendőrség', value: 'police' },
     { name: 'FBI', value: 'fbi' },
-    { name: 'SWAT', value: 'swatty' },
+    { name: 'D.I.A.', value: 'swatty' },
     { name: 'ICE Police', value: 'noose' },
     { name: 'Sheriff', value: 'sheriff' },
     { name: 'Street Patrol Police', value: 'streetpatrol' },
     { name: 'LS: County Sheriff', value: 'county' },
-    { name: 'San Andreas State Trooper', value: 'sahp' },
+    { name: 'S.W.A.T.', value: 'sahp' },
     { name: 'D.O.A', value: 'doa' },
     { name: 'U.S Rangers', value: 'rangers' },
     { name: 'C.I.A', value: 'cia' },
     { name: 'American Correctional Association (ACA)', value: 'aca' },
+    { name: 'San Andreas Highway Patrol', value: 'honweed' },
+    { name: 'Raccoon Police Department', value: 'cirmi' },
+    { name: 'Tartalék 1', value: 'tartalek' },
     { name: 'A.T.F', value: 'atf' },
   ];
   jogosultsag = 0;
@@ -164,7 +167,7 @@ export class ModifyComponent extends BaseComponent implements OnInit {
     if (this.isAdmin) {
       job = 'ALL'
     }
-    if (this.profileService.getRole()===6) {
+    if (this.profileService.getRole() === 6) {
       job = this.profileService.getJob();
     }
 

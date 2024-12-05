@@ -4,8 +4,6 @@
     </ct-page-header-title>
     <ct-page-content>
         <form [formGroup]="adminFormGroup">
-
-
             <div class="row">
                 <div class="col-lg-6">
                     <div class="border-block">
@@ -25,12 +23,11 @@
                             (changeFunction)="permissionChanged()" [list]="permissionList"
                             name="label.permission-level">
                         </ct-select-box>
-                        <ct-select-box *ngIf="!isAdmin && profileService.isAdmin()" class="margin-top-10" [control]="adminFormGroup.controls.job"
-                            [list]="jobList" name="Frakció">
+                        <ct-select-box *ngIf="!isAdmin && profileService.isAdmin()" class="margin-top-10"
+                            [control]="adminFormGroup.controls.job" [list]="jobList" name="Frakció">
                         </ct-select-box>
                     </div>
                 </div>
-
             </div>
         </form>
     </ct-page-content>

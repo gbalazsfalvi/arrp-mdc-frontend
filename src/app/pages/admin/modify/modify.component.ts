@@ -38,8 +38,8 @@ export class ModifyComponent extends BaseComponent implements OnInit {
     { name: 'Rendőrség', value: 'police' },
     { name: 'FBI', value: 'fbi' },
     { name: 'D.I.A.', value: 'swatty' },
-    { name: 'ICE Police', value: 'noose' },
-    { name: 'Sheriff', value: 'sheriff' },
+    { name: 'Special Task Force', value: 'noose' },
+    { name: 'B.C.S.O', value: 'sheriff' },
     { name: 'Street Patrol Police', value: 'streetpatrol' },
     { name: 'LS: County Sheriff', value: 'county' },
     { name: 'S.W.A.T.', value: 'sahp' },
@@ -48,9 +48,9 @@ export class ModifyComponent extends BaseComponent implements OnInit {
     { name: 'C.I.A', value: 'cia' },
     { name: 'American Correctional Association (ACA)', value: 'aca' },
     { name: 'San Andreas Highway Patrol', value: 'honweed' },
-    { name: 'Raccoon Police Department', value: 'cirmi' },
+    { name: 'National Security Agency', value: 'cirmi' },
     { name: 'Tartalék 1', value: 'tartalek' },
-    { name: 'A.T.F', value: 'atf' },
+    { name: 'US. Marshal', value: 'atf' },
   ];
   jogosultsag = 0;
   permissionList = [

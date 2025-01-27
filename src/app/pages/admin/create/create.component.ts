@@ -54,7 +54,7 @@ export class CreateComponent extends BaseComponent implements OnInit {
     { name: 'San Andreas Highway Patrol', value: 'honweed' },
     { name: 'National Security Agency', value: 'cirmi' },
     { name: 'US. Marshal', value: 'atf' },
-    { name: 'Tartalék 1', value: 'tartalek' },
+    { name: 'Interpol', value: 'luxierend' },
   ];
   isAdmin = false;
   jogosultsag = 0;

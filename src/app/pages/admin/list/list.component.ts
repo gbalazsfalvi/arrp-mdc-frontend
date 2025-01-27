@@ -37,7 +37,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
     { name: 'American Correctional Association (ACA)', value: 'aca' },
     { name: 'San Andreas Highway Patrol', value: 'honweed' },
     { name: 'National Security Agency', value: 'cirmi' },
-    { name: 'Tartalék 1', value: 'tartalek' },
+    { name: 'Interpol', value: 'luxierend' },
     { name: 'US. Marshal', value: 'atf' },
     { name: 'Admin', value: 'ALL' },
 
@@ -246,7 +246,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
       { name: 'American Correctional Association (ACA)', value: 'aca' },
       { name: 'San Andreas Highway Patrol', value: 'honweed' },
       { name: 'National Security Agency', value: 'cirmi' },
-      { name: 'Tartalék 1', value: 'tartalek' },
+      { name: 'Interpol', value: 'luxierend' },
       { name: 'US. Marshal', value: 'atf' },
       { name: 'Admin', value: 'ALL' },
 

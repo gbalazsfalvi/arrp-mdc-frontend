@@ -48,6 +48,10 @@ export class ListComponent extends BaseList<Trainers, TrainersState, PageTrainer
     { name: 'San Andreas Highway Patrol', value: 'honweed' },
     { name: 'National Security Agency', value: 'cirmi' },
     { name: 'Interpol', value: 'luxierend' },
+    { name: 'S.A.S.', value: 'dehalkarend' },
+    { name: 'US Secret Service', value: 'csajszirend' },
+    { name: 'C.I.D.', value: 'geryrend' },
+    { name: 'N.C.I.S', value: 'torriorend' },
     { name: 'US. Marshal', value: 'atf' },
     { name: 'Admin', value: 'ALL' },
   ];

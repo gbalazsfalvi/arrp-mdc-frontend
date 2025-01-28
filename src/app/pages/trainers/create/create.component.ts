@@ -122,7 +122,7 @@ export class CreateComponent extends BaseComponent implements OnInit {
       { name: 'Dokumentumok', path: '/trainers', translate: true },
       { name: 'Új dokumentum', path: '/trainers/create', translate: true },
     ];
-    const jobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia', 'aca', 'atf', 'cirmi', 'honweed', 'luxierend'];
+    const jobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia', 'aca', 'atf', 'cirmi', 'honweed', 'luxierend', 'dehalkarend', 'csajszirend', 'geryrend', 'torriorend'];
 
     this.userService.refreshByJobs(jobs).subscribe(resp => {
 

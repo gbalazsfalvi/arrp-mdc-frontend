@@ -67,6 +67,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     { name: 'US Secret Service', value: 'csajszirend' },
     { name: 'C.I.D.', value: 'geryrend' },
     { name: 'N.C.I.S', value: 'torriorend' },
+    { name: 'C.L.A', value: 'patrikrend' },
     { name: 'US. Marshal', value: 'atf' },
   ];
   allowedJobs = [];
@@ -85,7 +86,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     this.isSuperadmin = this.profileService.isAdmin();
     this.isTucsok = this.profileService.isLeader();
 
-    this.allowedJobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia', 'aca', 'atf', 'honweed', 'cirmi', 'luxierend', 'dehalkarend', 'csajszirend', 'geryrend', 'torriorend'];
+    this.allowedJobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia', 'aca', 'atf', 'honweed', 'cirmi', 'luxierend', 'dehalkarend', 'csajszirend', 'geryrend', 'torriorend', 'patrikrend'];
 
     this.breadcrumbItemList = [
       { name: 'Állomány tagok', path: '/users', translate: true }

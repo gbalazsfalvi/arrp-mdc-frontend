@@ -67,7 +67,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     { name: 'US Secret Service', value: 'csajszirend' },
     { name: 'C.I.D.', value: 'geryrend' },
     { name: 'N.C.I.S', value: 'torriorend' },
-    { name: 'C.L.A', value: 'patrikrend' },
+    { name: 'D.L.A', value: 'patrikrend' },
     { name: 'US. Marshal', value: 'atf' },
   ];
   allowedJobs = [];

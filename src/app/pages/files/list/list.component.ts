@@ -19,6 +19,7 @@ import { FilesState } from 'src/app/shared/service/files/files.store';
 import { FilesService } from 'src/app/shared/service/files/files.service';
 import { ShowFilesComponent } from '../show-files/show-files.component';
 import { AddCodeModalComponent } from '../add-code-modal/add-code-modal.component';
+import { JOB_OPTIONS_WITH_ADMIN, getJobLabel } from 'src/app/shared/service/jobs/job-options';
 
 @Component({
   selector: 'app-list',
@@ -38,30 +39,7 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
   isVeryBig;
   isSuperAdmin: boolean;
   myJob;
-  jobList = [
-    { name: 'Rendőrség', value: 'police' },
-    { name: 'FBI', value: 'fbi' },
-    { name: 'D.I.A.', value: 'swatty' },
-    { name: 'Special Task Force', value: 'noose' },
-    { name: 'B.C.S.O', value: 'sheriff' },
-    { name: 'Street Patrol Police', value: 'streetpatrol' },
-    { name: 'LS: County Sheriff', value: 'county' },
-    { name: 'S.W.A.T.', value: 'sahp' },
-    { name: 'D.O.A', value: 'doa' },
-    { name: 'U.S Rangers', value: 'rangers' },
-    { name: 'C.I.A', value: 'cia' },
-    { name: 'American Correctional Association (ACA)', value: 'aca' },
-    { name: 'San Andreas Highway Patrol', value: 'honweed' },
-    { name: 'National Security Agency', value: 'cirmi' },
-    { name: 'Interpol', value: 'luxierend' },
-    { name: 'S.A.S.', value: 'dehalkarend' },
-    { name: 'US Secret Service', value: 'csajszirend' },
-    { name: 'C.I.D.', value: 'geryrend' },
-    { name: 'N.C.I.S', value: 'torriorend' },
-    { name: 'D.L.A', value: 'patrikrend' },
-    { name: 'US. Marshal', value: 'atf' },
-    { name: 'Admin', value: 'ALL' },
-  ];
+  jobList = JOB_OPTIONS_WITH_ADMIN;
 
   constructor(
     private service: FilesService,
@@ -84,7 +62,7 @@ export class ListComponent extends BaseList<Files, FilesState, PageFilesSearch> 
   }
 
   getLabelByJob(job: string) {
-    return this.jobList.find(ref => ref.value === job).name;
+    return getJobLabel(job);
   }
 
   makeid(result) {

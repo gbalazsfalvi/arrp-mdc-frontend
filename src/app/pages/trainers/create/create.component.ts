@@ -21,6 +21,7 @@ import { NotificationService } from 'src/app/shared/service/notification.service
 import { TrainersService } from 'src/app/shared/service/trainers/trainers.service';
 import { User } from 'src/app/shared/service/user/user.model';
 import { UserService } from 'src/app/shared/service/user/user.service';
+import { JOB_VALUES } from 'src/app/shared/service/jobs/job-options';
 
 @Component({
   selector: 'app-create',
@@ -122,7 +123,7 @@ export class CreateComponent extends BaseComponent implements OnInit {
       { name: 'Dokumentumok', path: '/trainers', translate: true },
       { name: 'Új dokumentum', path: '/trainers/create', translate: true },
     ];
-    const jobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia', 'aca', 'atf', 'cirmi', 'honweed', 'luxierend', 'dehalkarend', 'csajszirend', 'geryrend', 'torriorend', 'patrikrend'];
+    const jobs = JOB_VALUES;
 
     this.userService.refreshByJobs(jobs).subscribe(resp => {
 

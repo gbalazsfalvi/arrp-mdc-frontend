@@ -10,6 +10,7 @@ import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-p
 import { BanListService } from 'src/app/shared/service/banlist/banlist.service';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { NotificationService } from 'src/app/shared/service/notification.service';
+import { JOB_OPTIONS_WITH_ADMIN, JOB_VALUES } from 'src/app/shared/service/jobs/job-options';
 import { User } from 'src/app/shared/service/user/user.model';
 import { UserService } from 'src/app/shared/service/user/user.service';
 import { UserState } from 'src/app/shared/service/user/user.store';
@@ -47,29 +48,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     super(service, router);
   }
 
-  jobList = [
-    { name: 'Rendőrség', value: 'police' },
-    { name: 'FBI', value: 'fbi' },
-    { name: 'D.I.A.', value: 'swatty' },
-    { name: 'Special Task Force', value: 'noose' },
-    { name: 'B.C.S.O', value: 'sheriff' },
-    { name: 'Street Patrol Police', value: 'streetpatrol' },
-    { name: 'LS: County Sheriff', value: 'county' },
-    { name: 'S.W.A.T.', value: 'sahp' },
-    { name: 'D.O.A', value: 'doa' },
-    { name: 'U.S Rangers', value: 'rangers' },
-    { name: 'C.I.A', value: 'cia' },
-    { name: 'American Correctional Association (ACA)', value: 'aca' },
-    { name: 'San Andreas Highway Patrol', value: 'honweed' },
-    { name: 'National Security Agency', value: 'cirmi' },
-    { name: 'Interpol', value: 'luxierend' },
-    { name: 'S.A.S.', value: 'dehalkarend' },
-    { name: 'US Secret Service', value: 'csajszirend' },
-    { name: 'C.I.D.', value: 'geryrend' },
-    { name: 'N.C.I.S', value: 'torriorend' },
-    { name: 'D.L.A', value: 'patrikrend' },
-    { name: 'US. Marshal', value: 'atf' },
-  ];
+  jobList = JOB_OPTIONS_WITH_ADMIN;
   allowedJobs = [];
 
   initColumns(): string[] {
@@ -86,11 +65,7 @@ export class ListComponent extends BaseList<User, UserState, PageUserSearch> {
     this.isSuperadmin = this.profileService.isAdmin();
     this.isTucsok = this.profileService.isLeader();
 
-    this.allowedJobs = ['police', 'fbi', 'swatty', 'noose', 'sheriff', 'streetpatrol', 'county', 'sahp', 'doa', 'rangers', 'cia', 'aca', 'atf', 'honweed', 'cirmi', 'luxierend', 'dehalkarend', 'csajszirend', 'geryrend', 'torriorend', 'patrikrend'];
-
-    this.breadcrumbItemList = [
-      { name: 'Állomány tagok', path: '/users', translate: true }
-    ];
+    this.allowedJobs = JOB_VALUES;
     this.sort.active = 'identifier';
     this.sort.direction = 'asc';
     this.paginator.pageIndex = 0;

@@ -12,6 +12,7 @@ import { AdminService } from 'src/app/shared/service/admin/admin.service';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { NotificationService } from 'src/app/shared/service/notification.service';
+import { JOB_OPTIONS } from 'src/app/shared/service/jobs/job-options';
 import { regexConstants } from 'src/app/shared/validators/regex.constants';
 
 @Component({
@@ -38,29 +39,7 @@ export class CreateComponent extends BaseComponent implements OnInit {
     { name: 'Adminisztrátor (4)', value: 8 },
     { name: 'DEV (5)', value: 10 },
   ];
-  jobList = [
-    { name: 'Rendőrség', value: 'police' },
-    { name: 'FBI', value: 'fbi' },
-    { name: 'D.I.A.', value: 'swatty' },
-    { name: 'Special Task Force', value: 'noose' },
-    { name: 'B.C.S.O', value: 'sheriff' },
-    { name: 'Street Patrol Police', value: 'streetpatrol' },
-    { name: 'LS: County Sheriff', value: 'county' },
-    { name: 'S.W.A.T.', value: 'sahp' },
-    { name: 'D.O.A', value: 'doa' },
-    { name: 'U.S Rangers', value: 'rangers' },
-    { name: 'C.I.A', value: 'cia' },
-    { name: 'American Correctional Association (ACA)', value: 'aca' },
-    { name: 'San Andreas Highway Patrol', value: 'honweed' },
-    { name: 'National Security Agency', value: 'cirmi' },
-    { name: 'US. Marshal', value: 'atf' },
-    { name: 'Interpol', value: 'luxierend' },
-    { name: 'S.A.S.', value: 'dehalkarend' },
-    { name: 'US Secret Service', value: 'csajszirend' },
-    { name: 'C.I.D.', value: 'geryrend' },
-    { name: 'N.C.I.S', value: 'torriorend' },
-    { name: 'D.L.A', value: 'patrikrend' },
-  ];
+  jobList = JOB_OPTIONS;
   isAdmin = false;
   jogosultsag = 0;
   constructor(

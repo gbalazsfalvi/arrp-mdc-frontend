@@ -12,6 +12,7 @@ import { AdminState } from 'src/app/shared/service/admin/admin.store';
 import { AdminProfileService } from 'src/app/shared/service/auth/profile/admin-profile.service';
 import { LoaderService } from 'src/app/shared/service/loader.service';
 import { NotificationService } from 'src/app/shared/service/notification.service';
+import { JOB_OPTIONS_WITH_ADMIN, getJobLabel } from 'src/app/shared/service/jobs/job-options';
 
 @Component({
   selector: 'app-list',
@@ -22,31 +23,7 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
 
   searchValueForm: FormControl = new FormControl();
   jobSearchForm: FormControl = new FormControl();
-  jobList = [
-    { name: 'Rendőrség', value: 'police' },
-    { name: 'FBI', value: 'fbi' },
-    { name: 'D.I.A.', value: 'swatty' },
-    { name: 'Special Task Force', value: 'noose' },
-    { name: 'B.C.S.O', value: 'sheriff' },
-    { name: 'Street Patrol Police', value: 'streetpatrol' },
-    { name: 'LS: County Sheriff', value: 'county' },
-    { name: 'S.W.A.T.', value: 'sahp' },
-    { name: 'D.O.A', value: 'doa' },
-    { name: 'U.S Rangers', value: 'rangers' },
-    { name: 'C.I.A', value: 'cia' },
-    { name: 'American Correctional Association (ACA)', value: 'aca' },
-    { name: 'San Andreas Highway Patrol', value: 'honweed' },
-    { name: 'National Security Agency', value: 'cirmi' },
-    { name: 'Interpol', value: 'luxierend' },
-    { name: 'S.A.S.', value: 'dehalkarend' },
-    { name: 'US Secret Service', value: 'csajszirend' },
-    { name: 'C.I.D.', value: 'geryrend' },
-    { name: 'N.C.I.S', value: 'torriorend' },
-    { name: 'D.L.A', value: 'patrikrend' },
-    { name: 'US. Marshal', value: 'atf' },
-    { name: 'Admin', value: 'ALL' },
-
-  ];
+  jobList = JOB_OPTIONS_WITH_ADMIN;
   initSearch: PageAdminSearch = null;
   detailedSearch = false;
   detailedSearchParams: PageAdminSearch = null;
@@ -236,31 +213,6 @@ export class ListComponent extends BaseList<Admin, AdminState, PageAdminSearch> 
   } */
 
   findMyJob(jobValue) {
-    const jobList = [
-      { name: 'Rendőrség', value: 'police' },
-      { name: 'FBI', value: 'fbi' },
-      { name: 'D.I.A.', value: 'swatty' },
-      { name: 'Special Task Force', value: 'noose' },
-      { name: 'B.C.S.O', value: 'sheriff' },
-      { name: 'Street Patrol Police', value: 'streetpatrol' },
-      { name: 'LS: County Sheriff', value: 'county' },
-      { name: 'S.W.A.T.', value: 'sahp' },
-      { name: 'D.O.A', value: 'doa' },
-      { name: 'U.S Rangers', value: 'rangers' },
-      { name: 'C.I.A', value: 'cia' },
-      { name: 'American Correctional Association (ACA)', value: 'aca' },
-      { name: 'San Andreas Highway Patrol', value: 'honweed' },
-      { name: 'National Security Agency', value: 'cirmi' },
-      { name: 'Interpol', value: 'luxierend' },
-      { name: 'S.A.S.', value: 'dehalkarend' },
-      { name: 'US Secret Service', value: 'csajszirend' },
-      { name: 'C.I.D.', value: 'geryrend' },
-      { name: 'N.C.I.S', value: 'torriorend' },
-      { name: 'D.L.A', value: 'patrikrend' },
-      { name: 'US. Marshal', value: 'atf' },
-      { name: 'Admin', value: 'ALL' },
-
-    ];
-    return jobList.find(j => jobValue == j.value).name
+    return getJobLabel(jobValue);
   }
 }

@@ -6,7 +6,7 @@ export interface JobOption {
 export const JOB_OPTIONS: JobOption[] = [
   { name: 'Rendőrség', value: 'police' },
   { name: 'FBI', value: 'fbi' },
-  { name: 'D.I.A.', value: 'swatty' },
+  { name: 'EKO Cobra', value: 'swatty' },
   { name: 'Special Task Force', value: 'noose' },
   { name: 'B.C.S.O', value: 'sheriff' },
   { name: 'Street Patrol Police', value: 'streetpatrol' },
@@ -32,6 +32,8 @@ export const JOB_OPTIONS: JobOption[] = [
   { name: 'U.S. Customs and Border Protection', value: 'madarirend' },
   { name: 'VETERÁN KOMMANDÓ', value: 'centrend' },
   { name: 'US. Marshal', value: 'atf' },
+  { name: 'Special Operations Team', value: 'gaborrendvedelem' },
+
 ];
 
 export const ADMIN_JOB_OPTION: JobOption = { name: 'Admin', value: 'ALL' };

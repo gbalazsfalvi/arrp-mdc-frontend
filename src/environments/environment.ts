@@ -6,7 +6,7 @@ export const environment = {
   production: false,
   defaultLanguage: 'hu',
   defaultTheme: 'purple',
-  dbSchemaName: 'translatorDb',
+  dbSchemaName: 'arrpMdcDb',
   apiBaseUrl: 'service',
   version: 1.0,
   brand: "AR - MDC",

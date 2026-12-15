@@ -6,7 +6,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "rendvedelem-client": {
+    "arrp-mdc-frontend": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -42,17 +42,17 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/rendvedelem-client",
+            "outputPath": "dist/arrp-mdc-frontend",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              "src/assets/translator",
+              "src/assets/brand",
               {
                 "glob": "favicon.ico",
-                "input": "src/assets/translator",
+                "input": "src/assets/brand",
                 "output": "/"
               },
               "src/assets"
@@ -98,19 +98,19 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "rendvedelem-client:build",
+            "browserTarget": "arrp-mdc-frontend:build",
                 "host": "0.0.0.0",
               "port": 4300
           },
           "configurations": {
             "production": {
-              "browserTarget": "rendvedelem-client:build:production"
+              "browserTarget": "arrp-mdc-frontend:build:production"
             },
             "development": {
-              "browserTarget": "rendvedelem-client:build:development"
+              "browserTarget": "arrp-mdc-frontend:build:development"
             },
             "local_backend": {
-              "browserTarget": "rendvedelem-client:build:development",
+              "browserTarget": "arrp-mdc-frontend:build:development",
               "proxyConfig": "proxy-conf.json"
             }
           },
@@ -119,7 +119,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "rendvedelem-client:build"
+            "browserTarget": "arrp-mdc-frontend:build"
           }
         },
         "test": {
@@ -143,5 +143,5 @@
       }
     }
   },
-  "defaultProject": "rendvedelem-client"
+  "defaultProject": "arrp-mdc-frontend"
 }

@@ -25,7 +25,7 @@ module.exports = function (config) {
       suppressAll: true // removes the duplicated traces
     },
     coverageReporter: {
-      dir: require('path').join(__dirname, './coverage/rendvedelem-client'),
+      dir: require('path').join(__dirname, './coverage/arrp-mdc-frontend'),
       subdir: '.',
       reporters: [
         { type: 'html' },

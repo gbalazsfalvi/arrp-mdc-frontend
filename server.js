@@ -5,7 +5,7 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 const app = express();
 
 // Szolgáld ki az Angular statikus fájljait
-app.use(express.static(__dirname + '/dist/translator-client'));
+app.use(express.static(__dirname + '/dist/arrp-mdc-frontend'));
 
 // Proxy beállítás az API-ra
 app.use('/service', createProxyMiddleware({
@@ -22,7 +22,7 @@ app.use('/service', createProxyMiddleware({
 
 // Minden más kérést a kezdőoldalra irányít (Angular routing)
 app.get('/*', (req, res) => {
-    res.sendFile(path.join(__dirname + '/dist/translator-client/index.html'));
+    res.sendFile(path.join(__dirname + '/dist/arrp-mdc-frontend/index.html'));
 });
 
 // Indítsd el a szervert a megfelelő porton
